@@ -1,0 +1,246 @@
+import {S,h,$,val,nval,btn,input,select,area,check,ck,modal,close,notice,refresh,go,setting,copy,section,empty} from './ui.mjs';
+import {adjust,convert,norm,recipe,parseImport,fields,ratings,uid,signature,today} from './core.mjs';
+import {write,saveBatch} from './db.mjs';
+const blank=()=>({name:'',servings:1,ingredients:[{name:'',amount:null,unit:setting('defaultUnit','g')}],steps:[{instruction:''}],nutrition:{},rating:{},tags:[],category:[],cookingMethods:[]});
+let d,waiting,saveQueue=Promise.resolve(),pendingPhoto;
+export async function flushDraft(){
+  if(!d)return;
+  clearTimeout(waiting);
+  const row={id:'editor',payload:structuredClone(d)};
+  saveQueue=saveQueue.catch(()=>{}).then(()=>write([['drafts','put',row]]));
+  await saveQueue
+}
+export function openEdit(r,duplicate=false){
+  if((d||S.data.drafts.some(x=>x.id==='editor'))&&!confirm('現在の下書きを置き換えますか？'))return;
+  d={mode:'manual',r:structuredClone(r)};
+  if(duplicate){
+    d.r.parentRecipeId=r.id;
+    d.r.id=uid();
+    d.r.name+='（アレンジ）';
+    delete d.r.revision;
+    d.copy=true
+  }else d.edit=true;
+  pendingPhoto=undefined;
+  flushDraft().then(()=>go('add')).catch(e=>notice(e.message))
+}
+function init(){
+  d??=structuredClone(S.data.drafts.find(x=>x.id==='editor')?.payload??{mode:'manual',r:blank(),raw:''});
+  d.r??=blank()
+}
+function ingRow(i,n){
+  return '<fieldset><legend>材料 '+(n+1)+'</legend>'+input('食材名','in'+n,i.name,'text','list="foods"')+'<div class="formgrid">'
+    +input('使用量','ia'+n,i.amount,'number','step="any" min="0"')
+    +input('単位','iu'+n,i.unit)+'</div>'
+    +check('任意の材料','io'+n,i.optional)+'<div class="row">'
+    +btn('上へ','ing-up',n)
+    +btn('下へ','ing-down',n)
+    +btn('削除','ing-del',n)+'</div></fieldset>'
+}
+function contents(){
+  const r=d.r;
+  return '<div class="stack">'+input('料理名','ename',r.name)+ '<div class="formgrid">'
+    +input('基準人数','eserv',r.servings,'number','step="any" min=".01"')
+    +input('調理時間（分）','etime',r.cookingTimeMinutes,'number','step="any" min="0"')+'</div>'
+    +input('カテゴリ（カンマ区切り）','ecat',r.category?.join(', '))
+    +input('タグ・食事区分','etag',r.tags?.join(', '))
+    +input('調理法','emethod',r.cookingMethods?.join(', '))+'<h3>材料</h3><datalist id="foods">'
+    +S.data.foods.map(f=>'<option>'+h(f.name)+'</option>').join('')+'</datalist>'
+    +r.ingredients.map(ingRow).join('')
+    +btn('＋ 材料を追加','ing-add')
+    +btn('食材マスターから成分・原価を計算','apply-master')+'<h3>作り方</h3>'
+    +r.steps.map((s,n)=>'<fieldset>'+area('工程 '+(n+1),'step'+n,s.instruction)
+    +input('タイマー（秒）','dur'+n,s.durationSeconds,'number','min="0"')+'<div class="row">'
+    +btn('上へ','step-up',n)
+    +btn('下へ','step-down',n)
+    +btn('削除','step-del',n)+'</div></fieldset>').join('')
+    +btn('＋ 工程を追加','step-add')+'<details><summary>栄養・原価・評価</summary><div class="formgrid">'
+    +Object.entries(fields).map(([k,l])=>input(l+'（全量・'+(k==='kcal'?'kcal':'g')+'）','nut'+k,r.nutrition[k],'number','step="any" min="0"')).join('')
+    +input('原価（全量・円）','ecost',r.costJPY,'number','step="any" min="0"')
+    +Object.entries(ratings).map(([k,l])=>select(l,'rate'+k,[['','未評価'],1,2,3,4,5],r.rating[k])).join('')+'</div>'
+    +check('栄養値は概算','est',r.nutrition.estimated)
+    +input('栄養値の根拠','esource',r.nutrition.source)+'</details>'
+    +area('メモ','enotes',r.notes)
+    +input('写真を選ぶ・撮影','epic','','file','accept="image/jpeg,image/png,image/webp"')+'<span id="picstatus">'+(pendingPhoto?'写真を選択済み':'')+'</span>'
+    +btn('登録内容を確認','preview','','primary')+'</div>'
+}
+export function editor(){
+  init();
+  return '<h1>レシピ登録</h1><div class="chips">'+btn('手動入力','mode','manual',d.mode==='manual'?'active':'')
+    +btn('AI JSON・ファイル','mode','json',d.mode==='json'?'active':'')
+    +btn('食材マスター','foods')
+    +btn('下書きを破棄','discard')+'</div>'
+    +section(d.mode==='manual'?(d.edit?'レシピを編集':'材料と作り方'):'JSONを取り込む','<div class="panel">'+(d.mode==='manual'?contents():'<div class="stack">'+btn('ChatGPT用プロンプトをコピー','prompt')+area('JSONを貼り付け','raw',d.raw)
+    +input('JSONファイル','jsonfile','','file','accept=".json,application/json"')
+    +btn('取込内容を確認','preview','','primary')+'</div>')+'</div>')
+}
+const split=v=>v.split(/[,、]/).map(s=>s.trim()).filter(Boolean);
+function capture(){
+  if(!d)return;
+  if($('raw')){
+    d.raw=val('raw');
+    return
+  }
+  if(!$('ename'))return;
+  const r=d.r;
+  r.name=val('ename');
+  r.servings=nval('eserv');
+  r.cookingTimeMinutes=nval('etime');
+  r.category=split(val('ecat'));
+  r.tags=split(val('etag'));
+  r.cookingMethods=split(val('emethod'));
+  r.costJPY=nval('ecost');
+  r.notes=val('enotes');
+  for(const k in fields)r.nutrition[k]=nval('nut'+k);
+  r.nutrition.estimated=ck('est');
+  r.nutrition.source=val('esource');
+  for(const k in ratings)r.rating[k]=nval('rate'+k);
+  r.ingredients.forEach((i,n)=>Object.assign(i,{name:val('in'+n),amount:nval('ia'+n),unit:val('iu'+n),optional:ck('io'+n)}));
+  r.steps.forEach((s,n)=>Object.assign(s,{instruction:val('step'+n),durationSeconds:nval('dur'+n)}))
+}
+function updateTotals(){
+  const r=d.r;
+  const calc=adjust({...r,nutrition:r.nutrition,ingredients:r.ingredients.map(i=>({...i,nutrition:i.nutrition??{}}))},{});
+  r.nutrition=calc.nutrition;r.costJPY=null;delete r.costSubtotal;delete r.costMissing;
+  for(const k in fields)if($('nut'+k))$('nut'+k).value=r.nutrition[k]??'';
+  if($('est'))$('est').checked=true;
+  if($('ecost'))$('ecost').value='';
+  if($('esource'))$('esource').value=r.nutrition.source;
+}
+async function photo(file){
+  if(!file||file.size>30e6||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('JPEG・PNG・WebP（30MB以内）を選択してください');
+  const img=await createImageBitmap(file,{imageOrientation:'from-image'});
+  const f=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(img.width*f));
+  c.height=Math.max(1,Math.round(img.height*f));
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  img.close();
+  return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('画像を変換できません')),'image/jpeg',.84))
+}
+export function bindEditor(){
+  const panel=$('app');
+  panel.oninput=e=>{
+    const ingredient=e.target.id.match(/^(in|ia|iu|io)(\d+)$/);
+    const before=ingredient?structuredClone(d.r.ingredients[Number(ingredient[2])]):null;
+    capture();
+    if(before){
+      const i=d.r.ingredients[Number(ingredient[2])];
+      if(before.name!==i.name||before.unit!==i.unit){i.nutrition={};delete i.conversion;delete i.referenceNutrition}
+      else if(before.amount!==i.amount&&i.nutrition){for(const k in fields)i.nutrition[k]=before.amount>0&&i.amount!=null&&i.nutrition[k]!=null?i.nutrition[k]*i.amount/before.amount:null}
+      updateTotals();
+    }
+    clearTimeout(waiting);
+    waiting=setTimeout(()=>flushDraft().catch(e=>notice(e.message)),200)
+  };
+  if($('epic'))$('epic').onchange=async e=>{
+    try{
+      pendingPhoto=await photo(e.target.files[0]);
+      $('picstatus').textContent='写真を選択済み'
+    }catch(e){
+      notice(e.message)
+    }
+  };
+  if($('jsonfile'))$('jsonfile').onchange=async e=>{
+    const f=e.target.files[0];
+    if(!f)return;
+    if(f.size>10e6)return notice('10MBまでです');
+    $('raw').value=d.raw=await f.text();
+    await flushDraft()
+  }
+}
+let batch;
+export async function editAction(a,id){
+  if(a==='apply-master'){
+    capture();
+    const r=d.r;
+    let total=0,missing=0;
+    for(const i of r.ingredients){
+      const f=S.data.foods.find(x=>[x.name,...x.aliases].some(n=>norm(n)===norm(i.name)));
+      const used=f?convert(i.amount,i.unit,f.basisUnit,i.conversion):null;
+      if(f&&used!=null){
+        i.referenceNutrition=structuredClone(f);
+        i.brand=f.brand;
+        i.nutrition={...Object.fromEntries(Object.keys(fields).map(k=>[k,f.nutrition[k]==null?null:f.nutrition[k]*used/f.basisAmount])),estimated:true,source:f.source};
+        i.costJPY=f.price==null?null:f.price*used/f.basisAmount
+      }else i.costJPY=null;
+      if(!i.optional){
+        if(i.costJPY==null)missing++;else total+=i.costJPY
+      }
+    }
+    const x=adjust(recipe(r),{});
+    r.nutrition=x.nutrition;
+    r.costJPY=missing?null:total;
+    r.costSubtotal=total;
+    r.costMissing=missing;
+    await flushDraft();
+    S.draw();
+    notice('既知原価 '+Math.round(total)+'円 ／ 未計測 '+missing+'材料');
+    return true
+  }
+  if(a==='prompt'){
+    await copy('指定した料理のみを recipe-lab-v1 / schemaVersion:1 のJSONで出力。idは指定値かnull、name、servingsは正の基準人数。ingredientsにname,amount,unit,optional,nutrition（使用量の成分）、stepsにinstruction,durationSeconds。nutritionBasisはrecipeTotal、nutritionは全量のkcal/protein/fat/carbohydrate/sugar/fiber/salt、kcal以外g。不明null、確認済みゼロのみ0、概算estimated:true、根拠source。category,tags,任意評価rating、全量costJPYを含め、推測で埋めない。JSONのみ。');
+    return true
+  }
+  if(a==='discard'){
+    if(confirm('入力中の下書きを破棄しますか？')){
+      clearTimeout(waiting);
+      await saveQueue;
+      await write([['drafts','delete','editor']]);
+      d=undefined;
+      pendingPhoto=undefined;
+      await refresh();
+      S.draw()
+    }
+    return true
+  }
+  if(a==='mode'||/^(ing|step)-(add|del|up|down)$/.test(a)){
+    capture();
+    if(a==='mode')d.mode=id;else{
+      const [kind,op]=a.split('-'),list=kind==='ing'?d.r.ingredients:d.r.steps,n=Number(id);
+      if(op==='add')list.push(kind==='ing'?{name:'',unit:setting('defaultUnit','g'),amount:null}:{instruction:''});
+      if(op==='del')list.splice(n,1);
+      if(kind==='ing'&&['add','del'].includes(op))updateTotals();
+      const j=n+(op==='up'?-1:1);
+      if(['up','down'].includes(op)&&j>=0&&j<list.length)[list[n],list[j]]=[list[j],list[n]]
+    }
+    await flushDraft();
+    S.draw();
+    return true
+  }
+  if(a==='preview'){
+    capture();
+    await flushDraft();
+    batch=d.mode==='json'?parseImport(d.raw):[{r:recipe(d.r)}];
+    const known=[...S.data.recipes];
+    let dup=0;
+    const html=batch.map((b,i)=>{
+      if(b.error)return '<p>'+h(b.error)+'</p>';
+      const r=b.r,old=known.find(x=>x.id===r.id||signature(x)===signature(r));
+      known.push(r);
+      if(old)dup++;
+      return '<fieldset><legend>'+h(r.name)+'</legend><p>'+r.servings+'人分 ／ '+r.ingredients.length+'材料 ／ '+r.steps.length+'工程</p><p>'
+        +r.ingredients.map(i=>h(i.name)+' '+h(i.amount??'')+h(i.unit)).join('、')+'</p><p>'
+        +Object.entries(fields).map(([k,l])=>l+' '+h(r.nutrition[k]??'不明')+(r.nutrition[k]==null?'':k==='kcal'?'kcal':'g')).join(' ／ ')+'</p>'+(old?select('重複候補','dup'+i,[['skip','スキップ'],['update','更新'],['copy','別レシピとして保存']],d.edit&&d.mode==='manual'?'update':'skip'):'')+'</fieldset>'
+    }).join('');
+    modal('保存前の確認','<p>有効 '+batch.filter(b=>b.r).length+'件 ／ 無効 '+batch.filter(b=>b.error).length+'件 ／ 重複 '+dup+'件</p>'+html+(batch.some(b=>b.r)?btn('有効なレシピを確定','save-import','','primary'):''));
+    return true
+  }
+  if(a==='save-import'){
+    const rows=batch.flatMap((b,i)=>b.r?[{r:b.r,mode:val('dup'+i)||'skip',expected:d.edit&&d.mode==='manual'&&val('dup'+i)==='update'?d.r.revision:undefined}]:[]);
+    const extras=[['drafts','delete','editor']];
+    if(d.mode==='manual'&&pendingPhoto)rows[0].photo=pendingPhoto;
+    await saveQueue;
+    await saveBatch(rows,extras);
+    d=undefined;
+    pendingPhoto=undefined;
+    await refresh();
+    close();
+    go('recipes');
+    notice('取込処理が完了しました');
+    return true
+  }
+  return false
+}
+export function resetEditor(){
+  d=undefined;
+  pendingPhoto=undefined
+}

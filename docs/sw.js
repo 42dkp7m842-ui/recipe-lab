@@ -1,0 +1,5 @@
+const prefix='RecipeLab-'+self.registration.scope+'-',cache=prefix+"80b2b471f00e",assets=["./app.mjs", "./assets/dish.svg", "./assets/icon180.png", "./assets/icon192.png", "./assets/icon512.png", "./assets/leaf.svg", "./assets/seed.json", "./collection.mjs", "./core.mjs", "./db.mjs", "./detail.mjs", "./editor.mjs", "./index.html", "./manage.mjs", "./manifest.webmanifest", "./planner.mjs", "./style.css", "./ui.mjs"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(assets.map(url=>new Request(url,{cache:'reload'}))))));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==cache)await caches.delete(k);await clients.claim()})()));
+self.addEventListener('message',e=>{if(e.data==='activate')self.skipWaiting()});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;e.respondWith((async()=>{const c=await caches.open(cache);return await c.match(e.request.mode==='navigate'&&new URL(e.request.url).pathname===new URL(self.registration.scope).pathname?'./index.html':e.request)||fetch(e.request)})())});

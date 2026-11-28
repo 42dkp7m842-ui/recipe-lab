@@ -1,0 +1,4 @@
+.openai/
+docs/qa-*/
+__pycache__/
+Recipe-Lab-backup*.json

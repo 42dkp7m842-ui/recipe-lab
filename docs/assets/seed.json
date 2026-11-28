@@ -1,0 +1,265 @@
+{
+  "schema": "recipe-lab-v1",
+  "schemaVersion": 1,
+  "recipes": [
+    {
+      "id": "R001",
+      "name": "韓国風キムチチーズオートミールリゾット",
+      "category": [
+        "減量",
+        "韓国風",
+        "主食"
+      ],
+      "tags": [
+        "高タンパク",
+        "レンジ調理",
+        "簡単",
+        "油なし",
+        "オートミール"
+      ],
+      "servings": 1,
+      "cookingTimeMinutes": 5,
+      "cookingMethods": [
+        "電子レンジ"
+      ],
+      "ingredients": [
+        {
+          "name": "オートミール",
+          "amount": 30,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": 111,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": true,
+            "source": "従前の会話の概算（商品別成分未確認）",
+            "calculationStatus": "partial"
+          }
+        },
+        {
+          "name": "ノンオイルツナ",
+          "amount": 70,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": 52,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": true,
+            "source": "従前の会話の概算（商品別成分未確認）",
+            "calculationStatus": "partial"
+          },
+          "conversion": {
+            "amount": 1,
+            "unit": "缶",
+            "equivalentAmount": 70,
+            "equivalentUnit": "g"
+          }
+        },
+        {
+          "name": "白菜キムチ",
+          "amount": 25,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": 7,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": true,
+            "source": "従前の会話の概算（商品別成分未確認）",
+            "calculationStatus": "partial"
+          }
+        },
+        {
+          "name": "卵",
+          "amount": 50,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": 71,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": true,
+            "source": "従前の会話の概算（商品別成分未確認）",
+            "calculationStatus": "partial"
+          },
+          "conversion": {
+            "amount": 1,
+            "unit": "個",
+            "equivalentAmount": 50,
+            "equivalentUnit": "g"
+          }
+        },
+        {
+          "name": "ピザ用チーズ",
+          "amount": 10,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": 34,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": true,
+            "source": "従前の会話の概算（商品別成分未確認）",
+            "calculationStatus": "partial"
+          }
+        },
+        {
+          "name": "鶏ガラスープの素",
+          "amount": 1.5,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": 5,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": true,
+            "source": "従前の会話の概算（商品別成分未確認）",
+            "calculationStatus": "partial"
+          }
+        },
+        {
+          "name": "水",
+          "amount": 150,
+          "unit": "ml",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": 0,
+            "protein": 0,
+            "fat": 0,
+            "carbohydrate": 0,
+            "sugar": 0,
+            "fiber": 0,
+            "salt": 0,
+            "estimated": false,
+            "source": "水",
+            "calculationStatus": "complete"
+          }
+        },
+        {
+          "name": "ニンニクチューブ",
+          "amount": 1,
+          "unit": "cm",
+          "optional": true,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": true,
+            "source": null,
+            "calculationStatus": "unknown"
+          }
+        },
+        {
+          "name": "黒胡椒",
+          "amount": null,
+          "unit": "適量",
+          "optional": true,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": true,
+            "source": null,
+            "calculationStatus": "unknown"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "深めの耐熱容器に卵とチーズ以外の必須材料を入れる。ニンニクは好みで加える。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "電子レンジ600Wで2分加熱する。",
+          "durationSeconds": 120,
+          "powerWatts": 600
+        },
+        {
+          "instruction": "溶き卵とチーズを加えてよく混ぜる。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "600Wで1〜2分追加加熱し、卵に十分火を通す。必要に応じて黒胡椒を加える。",
+          "durationSeconds": null,
+          "durationRangeSeconds": [
+            60,
+            120
+          ],
+          "powerWatts": 600
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": 280,
+        "protein": 25.8,
+        "fat": 10.3,
+        "carbohydrate": 23.5,
+        "sugar": 19.1,
+        "fiber": 4.4,
+        "salt": 2.0,
+        "estimated": true,
+        "source": "従前の会話の概算（商品別成分未確認、任意調味料除外）",
+        "calculationStatus": "reported"
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "キムチ25g版。調理油なし。ニンニク・黒胡椒は任意で栄養値に含めない。卵は十分加熱する。人数変更時は加熱時間を別途調整。",
+      "source": {
+        "type": "chat",
+        "description": "2026-11-28 レシピ一覧プロジェクト内の相談"
+      },
+      "createdAt": "2026-11-28",
+      "updatedAt": "2026-11-28"
+    }
+  ]
+}

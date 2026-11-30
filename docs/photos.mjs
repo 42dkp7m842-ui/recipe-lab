@@ -22,13 +22,13 @@ export async function compressed(file){
 }
 export function imagePrompt(r){
   return ['次のレシピの完成写真を1枚生成してください。','料理名：'+r.name,
-    '材料と分量：'+r.ingredients.map(i=>i.name+' '+(i.amount??'')+(i.unit??'')).join('、'),
+    '材料と分量：'+(r.ingredients||[]).map(i=>i.name+' '+(i.amount??'')+(i.unit??'')+(i.optional?'（任意：基本は使用しない）':'')).join('、'),
     '基準人数：'+(r.servings??'掲載不明')+'。材料の分量に見合う量を写してください。',
     'ジャンル：'+([].concat(r.category||[],r.tags||[]).join('、')||'料理名・工程に従う'),
-    '調理方法：'+[...(r.cookingMethods||[]),...r.steps.map(s=>s.instruction)].join('。'),
-    '仕上がり・盛り付け：'+[r.description,r.notes,r.presentation].filter(Boolean).join('。'),
+    '調理方法：'+[...(r.cookingMethods||[]),...(r.steps||[]).map(s=>typeof s==='string'?s:s.instruction)].join('。'),
+    '仕上がり・盛り付け：'+([r.description,r.presentation].filter(Boolean).join('。')||'調理工程から自然な完成状態を再現'),
     '工程に沿った色、形、食感を再現し、盛り付け指定がなければ無地の器にシンプルに盛る。',
-    '写実的な正方形の料理写真。柔らかな自然光、清潔な背景、斜め上から料理を主役に。材料にないトッピングや付け合わせ、文字・ロゴ・透かし、過度な演出は加えない。'].join('\n')
+    '写実的な正方形（1:1）の料理写真。柔らかな自然光、清潔でシンプルな背景、斜め上から料理を主役に。器の縁と料理全体が画面内に収まるようにする。材料にないトッピングや付け合わせ、文字・ロゴ・透かし、過度な演出は加えない。','説明文やレシピの再掲ではなく、完成料理の画像を実際に1枚生成してください。'].join('\n')
 }
 
 // One instance per recipe in the confirmation sheet, also used by the detail editor.
@@ -41,7 +41,7 @@ export function bindPhotoPanel(index,r,initialBlob){
   let blob=initialBlob,remote=webURL(view.url),objectURL,dirty=!!blob,seq=0,loading=false,ai=false;
   let candidates=Array.isArray(r.imageCandidates)?r.imageCandidates:[];
   const kind=blob?'実物写真':view.kind||((remote&&!oldPic)?'参考写真':'実物写真');
-  panel.innerHTML=btn('AIで料理画像を作る','image-ai')+'<div class="ai-guide stack" hidden>'+area('画像生成の指示文',id('prompt'),'')+chatGPTLink+'<small>生成した画像を保存し、ここに戻って選択してください。</small></div>'
+  panel.innerHTML=btn('AI画像生成プロンプトを表示','image-ai')+'<div class="ai-guide stack" hidden><p>① 指示文をコピー → ② ChatGPTを開いて貼り付け・送信 → ③ 生成された画像を保存して下から登録</p>'+area('画像生成プロンプト（編集できます）',id('prompt'),imagePrompt(r))+'<div class="chips">'+btn('プロンプトをコピー','image-prompt-copy','','primary')+chatGPTLink+'</div><small class="ai-copy-status" role="status" aria-live="polite"></small><small>生成した画像を選択すると「AI生成画像」として登録されます。元の写真は保存を確定するまで変更されません。</small></div>'
     +input('写真ライブラリから選択',id('file'),'','file','accept="'+formats+'"')
     +'<details><summary>その他の取り込み方法</summary><div class="stack">'+input('ファイルから選択',id('disk'),'','file','accept="'+formats+'"')
     +input('カメラで撮影',id('camera'),'','file','accept="image/*" capture="environment"')+btn('画像を貼り付け','image-paste')
@@ -96,15 +96,26 @@ export function bindPhotoPanel(index,r,initialBlob){
     if(!root.isConnected||token!==seq)return;
     candidates=fresh.imageCandidates;showCandidates();status.textContent=candidates.length?'使う画像を選択してください。':'画像候補がありません。AI生成や手動追加を利用できます。'
   }catch{status.textContent='直接取得できません。AI生成や手動追加を利用できます。'}});
-  action('ai',async()=>{
-    ai=true;const prompt=imagePrompt(r);el('prompt').value=prompt;
-    root.querySelector('.ai-guide').hidden=false;
-    try{
-      const copying=navigator.clipboard.writeText(prompt);
-      window.open('https://chatgpt.com/','_blank','noopener,noreferrer');
-      await copying;status.textContent='指示文をコピーしました。ChatGPTに貼り付けてください。'
-    }catch{el('prompt').select();status.textContent='指示文をコピーして「ChatGPTを開く」を押してください。'}
+  const aiGuide=root.querySelector('.ai-guide'),aiStatus=aiGuide.querySelector('.ai-copy-status');
+  action('ai',()=>{
+    ai=true;
+    aiGuide.hidden=false;
+    aiStatus.textContent='プロンプトをコピーしてからChatGPTを開いてください。';
   });
+  action('prompt-copy',async()=>{
+    ai=true;
+    const prompt=el('prompt').value.trim();
+    if(!prompt){aiStatus.textContent='画像生成プロンプトを入力してください。';return}
+    try{
+      await navigator.clipboard.writeText(prompt);
+      aiStatus.textContent='コピーしました。ChatGPTを開き、貼り付けて送信してください。';
+    }catch{
+      el('prompt').focus();el('prompt').select();
+      el('prompt').setSelectionRange(0,el('prompt').value.length);
+      aiStatus.textContent='自動コピーできませんでした。選択された文章をコピーし、ChatGPTに貼り付けてください。';
+    }
+  });
+  aiGuide.querySelector('a').addEventListener('click',()=>{ai=true});
   img.referrerPolicy='no-referrer';paint();showCandidates();
   if(!remote&&!objectURL)root.querySelector('.image-options').open=true;
   $('dialog').addEventListener('close',release,{once:true});

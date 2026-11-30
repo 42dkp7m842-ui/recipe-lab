@@ -41,7 +41,8 @@ export function bindPhotoPanel(index,r,initialBlob){
   let blob=initialBlob,remote=webURL(view.url),objectURL,dirty=!!blob,seq=0,loading=false,ai=false;
   let candidates=Array.isArray(r.imageCandidates)?r.imageCandidates:[];
   const kind=blob?'実物写真':view.kind||((remote&&!oldPic)?'参考写真':'実物写真');
-  panel.innerHTML=btn('AI画像生成プロンプトを表示','image-ai')+'<div class="ai-guide stack" hidden><p>① 指示文をコピー → ② ChatGPTを開いて貼り付け・送信 → ③ 生成された画像を保存して下から登録</p>'+area('画像生成プロンプト（編集できます）',id('prompt'),imagePrompt(r))+'<div class="chips">'+btn('プロンプトをコピー','image-prompt-copy','','primary')+chatGPTLink+'</div><small class="ai-copy-status" role="status" aria-live="polite"></small><small>生成した画像を選択すると「AI生成画像」として登録されます。元の写真は保存を確定するまで変更されません。</small></div>'
+  panel.innerHTML=btn('AI画像生成プロンプトを表示','image-ai')+'<div class="ai-guide stack" hidden><p>① 指示文をコピー → ② ChatGPTを開いて貼り付け・送信 → ③ 生成画像のURLを貼り付けるか、画像を保存して登録</p>'+area('画像生成プロンプト（編集できます）',id('prompt'),imagePrompt(r))+'<div class="chips">'+btn('プロンプトをコピー','image-prompt-copy','','primary')+chatGPTLink+'</div><small class="ai-copy-status" role="status" aria-live="polite"></small><small>生成した画像を選択すると「AI生成画像」として登録されます。元の写真は保存を確定するまで変更されません。</small></div>'
+    +'<div class="stack">'+input('AI生成画像のURL',id('ai-url'),'','url','placeholder="https://…"')+btn('AI画像URLを取り込む','image-ai-url','','primary')+'<small>画像そのもののURLを使用してください。ChatGPTの会話・共有リンクや期限切れURLは取り込めない場合があります。端末保存を優先し、不可の場合は画像URLで登録できます。</small><small class="ai-url-status" role="status" aria-live="polite"></small></div>'
     +input('写真ライブラリから選択',id('file'),'','file','accept="'+formats+'"')
     +'<details><summary>その他の取り込み方法</summary><div class="stack">'+input('ファイルから選択',id('disk'),'','file','accept="'+formats+'"')
     +input('カメラで撮影',id('camera'),'','file','accept="image/*" capture="environment"')+btn('画像を貼り付け','image-paste')
@@ -96,6 +97,48 @@ export function bindPhotoPanel(index,r,initialBlob){
     if(!root.isConnected||token!==seq)return;
     candidates=fresh.imageCandidates;showCandidates();status.textContent=candidates.length?'使う画像を選択してください。':'画像候補がありません。AI生成や手動追加を利用できます。'
   }catch{status.textContent='直接取得できません。AI生成や手動追加を利用できます。'}});
+  const urlStatus=root.querySelector('.ai-url-status');
+  action('ai-url',async()=>{
+    const url=webURL(el('ai-url').value);
+    if(!url){urlStatus.textContent='有効な画像URL（https:// または http://）を入力してください。';return}
+    const parsed=new URL(url);
+    if((parsed.hostname==='chatgpt.com'||parsed.hostname==='chat.openai.com'||parsed.hostname==='www.chatgpt.com')&&/^\/(?:share|c|g|s)(?:\/|$)/.test(parsed.pathname)){
+      urlStatus.textContent='これはChatGPTの会話・共有ページです。画像そのもののURLをコピーするか、画像を保存して写真ライブラリから選択してください。';return;
+    }
+    const token=++seq;loading=true;urlStatus.textContent='画像を確認しています…';
+    const valid=()=>token===seq&&root.isConnected;
+    try{
+      let photo=null;
+      try{
+        const response=await fetch(url,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+        if(!response.ok)throw Error('取得できません');
+        const type=response.headers.get('content-type')||'';
+        const size=Number(response.headers.get('content-length'));
+        if(!/^image\//i.test(type)||size>30e6)throw Error('画像ではありません');
+        photo=await compressed(await response.blob());
+      }catch{}
+      if(!valid())return;
+      if(!photo){
+        const probe=new Image();probe.referrerPolicy='no-referrer';
+        await new Promise((resolve,reject)=>{
+          const timer=setTimeout(()=>{probe.src='';reject(Error('画像URLを読み込めません'))},10000);
+          probe.onload=()=>{clearTimeout(timer);probe.naturalWidth?resolve():reject(Error('画像ではありません'))};
+          probe.onerror=()=>{clearTimeout(timer);reject(Error('画像URLを読み込めません'))};
+          probe.src=url;
+        });
+        if(!valid())return;
+        if(!confirm('画像は表示できますが、端末に保存できません。URLで登録しますか？ 期限切れの場合は表示できなくなります。')){
+          urlStatus.textContent='画像を保存して写真ライブラリから選択すると、端末内で保持できます。';return;
+        }
+      }
+      if(!valid())return;
+      dirty=true;ai=true;blob=photo;remote=photo?'':url;local(photo);
+      el('url').value=remote;el('cache').checked=false;el('kind').value='AI生成画像';el('source').value='';el('site').value='AI生成';
+      paint();urlStatus.textContent=photo?'画像を取り込みました。保存すると端末内に保持されます。':'画像URLを取り込みました。リンクが有効な間は表示できます。';
+    }catch{
+      if(valid())urlStatus.textContent='画像を取得できませんでした。共有ページ・期限切れ・アクセス制限の可能性があります。画像を保存して写真ライブラリから選択してください。';
+    }finally{if(token===seq)loading=false}
+  });
   const aiGuide=root.querySelector('.ai-guide'),aiStatus=aiGuide.querySelector('.ai-copy-status');
   action('ai',()=>{
     ai=true;

@@ -35,7 +35,7 @@ function collectImages(root,graphs,recipe,title,page){
     for(const item of [].concat(value??[])){
       const obj=nodes.get(item?.['@id'])??item;
       const url=webURL(typeof obj==='string'?obj:obj?.contentUrl||obj?.url,page);
-      if(url&&!unrelated.test(new URL(url).pathname)&&!candidates.has(url)&&candidates.size<16)candidates.set(url,{url,label})
+      if(url&&!['yt3.ggpht.com','yt3.googleusercontent.com'].includes(new URL(url).hostname)&&!unrelated.test(new URL(url).pathname)&&!candidates.has(url)&&candidates.size<16)candidates.set(url,{url,label})
     }
   }
   add(recipe.image,'レシピ画像');
@@ -71,7 +71,11 @@ export function extract(html,page){
   const root=template.content,meta=k=>root.querySelector('meta[property="'+k+'"]')?.content||'';
   const graphs=[];
   for(const el of root.querySelectorAll('script[type="application/ld+json"]')){
-    try{graphs.push(JSON.parse(el.textContent))}catch{}
+    try{graphs.push(JSON.parse(el.textContent))}catch{
+      // Some publishers include literal newlines inside instruction strings.
+      const repaired=el.textContent.replace(/"(?:[^"\\]|\\[\s\S])*"/g,s=>s.replace(/[\r\n\t]/g,c=>JSON.stringify(c).slice(1,-1)));
+      try{graphs.push(JSON.parse(repaired))}catch{}
+    }
   }
   const r=findRecipe(graphs)??{};
   const title=text(r.name)||meta('og:title')||root.querySelector('title')?.textContent;

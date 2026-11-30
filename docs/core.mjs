@@ -60,7 +60,16 @@ export function parseImport(raw,{allowMissingServings=false}={}){
   let v;
   try{v=JSON.parse(cleaned)}catch{
     const blocks=[...cleaned.matchAll(/\x60{3}(?:json)?[ \t]*\r?\n([\s\S]*?)\x60{3}/gi)];
-    if(blocks.length===1){try{v=JSON.parse(blocks[0][1].trim())}catch{}}
+    const candidate=blocks.length===1?blocks[0][1].trim():cleaned;
+    try{v=JSON.parse(candidate)}catch{
+      // Repair Markdown clipboard formatting only after strict JSON parsing fails.
+      // Decode indentation entities only outside quoted content, never in recipe text.
+      const repaired=candidate
+        .replace(/^[ \t]*(?:(?:&#x20;|&#32;|&nbsp;|&#xA0;|&#160;)[ \t]*)+/gim,' ')
+        .replace(/\\[ \t]*(?=\r?$)/gm,'')
+        .replace(/(https?)\\:(?=\/\/)/gi,'$1:');
+      try{v=JSON.parse(repaired)}catch{}
+    }
     if(v===undefined)throw Error(/^(出典|指定した料理|次のレシピ|以下のURL)/.test(cleaned)
       ?'ChatGPT用の指示文が貼り付けられています。指示文はChatGPTへ送り、回答のJSONだけを貼り付けてください。'
       :'JSONを読み取れません。ChatGPTの回答のJSONコードをコピーし直してください。');

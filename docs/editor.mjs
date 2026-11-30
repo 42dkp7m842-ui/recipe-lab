@@ -78,12 +78,12 @@ export function editor(){
     +(d.jsonError?'<p role="alert">'+h(d.jsonError)+'</p>':'')
     +btn('貼り付け欄をクリア','clear-json')
     +input('JSONファイル','jsonfile','','file','accept=".json,application/json"')
-    +btn('取込内容を確認','preview','','primary')+'</div>')+'</div>')
+    +'<small>人数の記載がない場合は、確認画面で入力できます。栄養値の不明項目は空欄のまま登録できます。</small>'+btn('取込内容を確認','preview','','primary')+'</div>')+'</div>')
 }
 const split=v=>v.split(/[,、]/).map(s=>s.trim()).filter(Boolean);
 function urlPrompt(url){
   return '以下のURLを開き、掲載サイトの利用条件に従って確認できるレシピ情報を抽出してください。出典URL：'+url+
-    '\n回答はrecipe-lab-v1の有効なJSONオブジェクト1個のみ。説明やMarkdownは付けない。schema:"recipe-lab-v1", schemaVersion:1, name, servings（正の数）, ingredients（name, amount:数値またはnull, unit:文字列）, steps（instruction）, cookingTimeMinutes, source（url,description）, photoInfo（url,sourceURL,site,kind:"参考写真",remote:true）, nutritionBasis:"recipeTotal", nutrition（kcal,protein,fat,carbohydrate,sugar,fiber,salt）を含める。掲載栄養値を優先し、全量へ換算。栄養値はkcal以外g。不明はnull、推測で補わない。閲覧不能または料理名・人数・材料・工程を確認できない場合は、{"error":"確認できなかった理由"} のJSONのみを返す。';
+    '\n回答はrecipe-lab-v1の有効なJSONオブジェクト1個のみ。説明やMarkdownは付けない。schema:"recipe-lab-v1", schemaVersion:1, name, servings（掲載人数が明記されていれば正の数、不明ならnull。人数不明でも必ず取得済み情報を返す）, ingredients（name, amount:数値またはnull, unit:文字列）, steps（instruction）, cookingTimeMinutes, source（url,description）, photoInfo（url,sourceURL,site,kind:"参考写真",remote:true）, nutritionBasis:"recipeTotal", nutrition（kcal,protein,fat,carbohydrate,sugar,fiber,salt）を含める。掲載栄養値を優先し、全量と確認できる値のみnutritionに入れる。1人前の値しかなく人数不明の場合は全量へ換算せずnullとし、元の値と単位をnotesに記録する。栄養値はkcal以外g。不明はnull、推測で補わない。人数・栄養・写真・所要時間の欠落で抽出を中止しない。閲覧不能または料理名・材料・工程を確認できずレシピとして成立しない場合のみ、{"error":"確認できなかった理由"} のJSONのみを返す。';
 }
 function urlPanel(){
   const r=d.extracted;
@@ -222,7 +222,7 @@ export async function editAction(a,id){
     capture();
     const url=webURL(d.url);
     if(url){await copy(urlPrompt(url),true);return true}
-    await copy('指定した料理のみを recipe-lab-v1 / schemaVersion:1 のJSONで出力。idは指定値かnull、name、servingsは正の基準人数。ingredientsにname,amount,unit,optional,nutrition（使用量の成分）、stepsにinstruction,durationSeconds。nutritionBasisはrecipeTotal、nutritionは全量のkcal/protein/fat/carbohydrate/sugar/fiber/salt、kcal以外g。不明null、確認済みゼロのみ0、概算estimated:true、根拠source。category,tags,任意評価rating、全量costJPYを含め、推測で埋めない。JSONのみ。',true);
+    await copy('指定した料理のみを recipe-lab-v1 / schemaVersion:1 のJSONで出力。idは指定値かnull、name、servingsは正の基準人数、不明ならnull（人数不明だけで抽出を中止しない）。ingredientsにname,amount,unit,optional,nutrition（使用量の成分）、stepsにinstruction,durationSeconds。nutritionBasisはrecipeTotal、nutritionは全量のkcal/protein/fat/carbohydrate/sugar/fiber/salt、kcal以外g。不明null、確認済みゼロのみ0、概算estimated:true、根拠source。category,tags,任意評価rating、全量costJPYを含め、推測で埋めない。JSONのみ。',true);
     return true
   }
   if(a==='discard'){
@@ -255,7 +255,7 @@ export async function editAction(a,id){
     capture();
     await flushDraft();
     if(d.mode==='json'){
-      try{batch=parseImport(d.raw);d.jsonError=''}
+      try{batch=parseImport(d.raw,{allowMissingServings:true});d.jsonError=''}
       catch(err){batch=undefined;d.jsonError=err.message;S.draw();await flushDraft();return true}
     }else batch=[{r:recipe(d.r)}];
     const known=[...S.data.recipes];
@@ -265,7 +265,9 @@ export async function editAction(a,id){
       const r=b.r,old=known.find(x=>x.id===r.id)??known.find(x=>duplicate(x,r));
       known.push(r);
       if(old)dup++;
-      return '<fieldset><legend>'+h(r.name)+'</legend><p>'+r.servings+'人分 ／ '+r.ingredients.length+'材料 ／ '+r.steps.length+'工程</p><p>'
+      return '<fieldset><legend>'+h(r.name)+'</legend><p>'+(r.servings==null?'掲載人数：不明':h(r.servings)+'人分')+' ／ '+r.ingredients.length+'材料 ／ '+r.steps.length+'工程</p>'
+        +(r.servings==null?'<p>人数が不明です。材料全量を何人で食べるか指定してください（出典の人数ではありません）。</p>'+input('基準人数（必須）','ai-serv'+i,'','number','step="any" min=".01" required'):'')
+        +'<p>'
         +r.ingredients.map(i=>h(i.name)+' '+h(i.amount??'')+h(i.unit)).join('、')+'</p><p>'
         +Object.entries(fields).map(([k,l])=>l+' '+h(r.nutrition[k]??'不明')+(r.nutrition[k]==null?'':k==='kcal'?'kcal':'g')).join(' ／ ')+'</p>'+(old?select('重複候補','dup'+i,[['skip','スキップ'],['update','更新'],['copy','別レシピとして保存']],d.edit&&d.mode==='manual'?'update':'skip'):'')+'</fieldset>'
     }).join('');
@@ -273,7 +275,19 @@ export async function editAction(a,id){
     return true
   }
   if(a==='save-import'){
-    const rows=batch.flatMap((b,i)=>b.r?[{r:b.r,preservePersonal:!d.edit,mode:val('dup'+i)||'skip',expected:d.edit&&d.mode==='manual'&&val('dup'+i)==='update'?d.r.revision:undefined}]:[]);
+    if(!batch)throw Error('取込内容を確認してください');
+    const rows=batch.flatMap((b,i)=>{
+      if(!b.r)return [];
+      const r=b.r;
+      if(r.servings==null){
+        const servings=nval('ai-serv'+i);
+        if(!(servings>0)||!Number.isFinite(servings)||servings>1e8){
+          $('ai-serv'+i)?.focus();throw Error(r.name+'：基準人数を入力してください');
+        }
+        return [{r:recipe({...r,servings,sourceServingsUnknown:true}),preservePersonal:!d.edit,mode:val('dup'+i)||'skip'}]
+      }
+      return [{r,preservePersonal:!d.edit,mode:val('dup'+i)||'skip',expected:d.edit&&d.mode==='manual'&&val('dup'+i)==='update'?d.r.revision:undefined}]
+    });
     const extras=[['drafts','delete','editor']];
     if(d.mode==='manual'&&pendingPhoto){rows[0].photo=pendingPhoto;rows[0].r.photoInfo={kind:'実物写真',remote:false}}
     await saveQueue;

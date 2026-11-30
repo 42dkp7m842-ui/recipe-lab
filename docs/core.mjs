@@ -55,7 +55,18 @@ export function recipe(v){
 }
 export function parseImport(raw){
   if(new Blob([raw]).size>10e6)fail('サイズ（10MBまで）');
-  const v=JSON.parse(raw.trim().replace(/^\x60{3}(?:json)?\s*/i,'').replace(/\s*\x60{3}$/,''));
+  const cleaned=raw.trim();
+  if(!cleaned)throw Error('ChatGPTの回答JSONを貼り付けてください。');
+  let v;
+  try{v=JSON.parse(cleaned)}catch{
+    const blocks=[...cleaned.matchAll(/\x60{3}(?:json)?[ \t]*\r?\n([\s\S]*?)\x60{3}/gi)];
+    if(blocks.length===1){try{v=JSON.parse(blocks[0][1].trim())}catch{}}
+    if(v===undefined)throw Error(/^(出典|指定した料理|次のレシピ|以下のURL)/.test(cleaned)
+      ?'ChatGPT用の指示文が貼り付けられています。指示文はChatGPTへ送り、回答のJSONだけを貼り付けてください。'
+      :'JSONを読み取れません。ChatGPTの回答のJSONコードをコピーし直してください。');
+  }
+  if(v?.error&&typeof v.error==='string')throw Error('レシピを取得できませんでした：'+v.error);
+  if(!v||typeof v!=='object')throw Error('レシピのJSONオブジェクトまたは配列を貼り付けてください。');
   if(v?.schema&&v.schema!=='recipe-lab-v1'||v?.schemaVersion!=null&&v.schemaVersion!==1)fail('未対応の形式');
   const a=Array.isArray(v)?v:v?.recipes??[v];
   if(!Array.isArray(a)||!a.length)fail('recipes');

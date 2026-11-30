@@ -72,18 +72,18 @@ export function editor(){
     +btn('食材マスター','foods')
     +btn('下書きを破棄','discard')+'</div>'
     +section(d.mode==='manual'?(d.edit?'レシピを編集':'材料と作り方'):d.mode==='url'?'レシピサイトから取得':'JSONを取り込む','<div class="panel">'+(d.mode==='url'?urlPanel():d.mode==='manual'?contents():'<div class="stack">'+(d.url?'<small>出典：'+h(d.url)+'</small>':'')
-    +'<p>① 指示文をコピーしChatGPTへ送信 → ② ChatGPTの回答のJSONをコピー → ③ ここに貼り付けて確認</p>'
+    +'<p>① 指示文をコピーしChatGPTへ送信 → ② ChatGPTのJSONコード欄のコピーボタンを押す → ③ ここに貼り付けて確認</p>'
     +btn(d.url?'URLの抽出指示文をコピー':'ChatGPT用プロンプトをコピー','prompt')+chatGPTLink
     +area('ChatGPTの回答JSON（指示文ではありません）','raw',d.raw)
     +(d.jsonError?'<p role="alert">'+h(d.jsonError)+'</p>':'')
     +btn('貼り付け欄をクリア','clear-json')
     +input('JSONファイル','jsonfile','','file','accept=".json,application/json"')
-    +'<small>人数の記載がない場合は、確認画面で入力できます。栄養値の不明項目は空欄のまま登録できます。</small>'+btn('取込内容を確認','preview','','primary')+'</div>')+'</div>')
+    +'<small>人数の記載がない場合は、確認画面で入力できます。栄養値の不明項目は空欄のまま登録できます。コピー時に混入する改行記号やHTML形式の空白は自動補正します。</small>'+btn('取込内容を確認','preview','','primary')+'</div>')+'</div>')
 }
 const split=v=>v.split(/[,、]/).map(s=>s.trim()).filter(Boolean);
 function urlPrompt(url){
   return '以下のURLを開き、掲載サイトの利用条件に従って確認できるレシピ情報を抽出してください。出典URL：'+url+
-    '\n回答はrecipe-lab-v1の有効なJSONオブジェクト1個のみ。説明やMarkdownは付けない。schema:"recipe-lab-v1", schemaVersion:1, name, servings（掲載人数が明記されていれば正の数、不明ならnull。人数不明でも必ず取得済み情報を返す）, ingredients（name, amount:数値またはnull, unit:文字列）, steps（instruction）, cookingTimeMinutes, source（url,description）, photoInfo（url,sourceURL,site,kind:"参考写真",remote:true）, nutritionBasis:"recipeTotal", nutrition（kcal,protein,fat,carbohydrate,sugar,fiber,salt）を含める。掲載栄養値を優先し、全量と確認できる値のみnutritionに入れる。1人前の値しかなく人数不明の場合は全量へ換算せずnullとし、元の値と単位をnotesに記録する。栄養値はkcal以外g。不明はnull、推測で補わない。人数・栄養・写真・所要時間の欠落で抽出を中止しない。閲覧不能または料理名・材料・工程を確認できずレシピとして成立しない場合のみ、{"error":"確認できなかった理由"} のJSONのみを返す。';
+    '\n回答はrecipe-lab-v1の有効なJSONオブジェクト1個をjson指定のコードブロック1個に入れる。コードブロックの外に説明を書かない。改行末尾のバックスラッシュ、HTMLエンティティ、URLのコロンのエスケープは入れない。schema:"recipe-lab-v1", schemaVersion:1, name, servings（掲載人数が明記されていれば正の数、不明ならnull。人数不明でも必ず取得済み情報を返す）, ingredients（name, amount:数値またはnull, unit:文字列）, steps（instruction）, cookingTimeMinutes, source（url,description）, photoInfo（url,sourceURL,site,kind:"参考写真",remote:true）, nutritionBasis:"recipeTotal", nutrition（kcal,protein,fat,carbohydrate,sugar,fiber,salt）を含める。掲載栄養値を優先し、全量と確認できる値のみnutritionに入れる。1人前の値しかなく人数不明の場合は全量へ換算せずnullとし、元の値と単位をnotesに記録する。栄養値はkcal以外g。不明はnull、推測で補わない。人数・栄養・写真・所要時間の欠落で抽出を中止しない。閲覧不能または料理名・材料・工程を確認できずレシピとして成立しない場合のみ、{"error":"確認できなかった理由"} のJSONを同じコードブロック形式で返す。';
 }
 function urlPanel(){
   const r=d.extracted;
@@ -222,7 +222,7 @@ export async function editAction(a,id){
     capture();
     const url=webURL(d.url);
     if(url){await copy(urlPrompt(url),true);return true}
-    await copy('指定した料理のみを recipe-lab-v1 / schemaVersion:1 のJSONで出力。idは指定値かnull、name、servingsは正の基準人数、不明ならnull（人数不明だけで抽出を中止しない）。ingredientsにname,amount,unit,optional,nutrition（使用量の成分）、stepsにinstruction,durationSeconds。nutritionBasisはrecipeTotal、nutritionは全量のkcal/protein/fat/carbohydrate/sugar/fiber/salt、kcal以外g。不明null、確認済みゼロのみ0、概算estimated:true、根拠source。category,tags,任意評価rating、全量costJPYを含め、推測で埋めない。JSONのみ。',true);
+    await copy('指定した料理のみを recipe-lab-v1 / schemaVersion:1 のJSONで出力。idは指定値かnull、name、servingsは正の基準人数、不明ならnull（人数不明だけで抽出を中止しない）。ingredientsにname,amount,unit,optional,nutrition（使用量の成分）、stepsにinstruction,durationSeconds。nutritionBasisはrecipeTotal、nutritionは全量のkcal/protein/fat/carbohydrate/sugar/fiber/salt、kcal以外g。不明null、確認済みゼロのみ0、概算estimated:true、根拠source。category,tags,任意評価rating、全量costJPYを含め、推測で埋めない。有効なJSONをjson指定のコードブロック1個に入れ、外に説明を書かない。',true);
     return true
   }
   if(a==='discard'){

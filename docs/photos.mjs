@@ -101,7 +101,7 @@ export function bindPhotoPanel(index,r,initialBlob){
     return ['chatgpt.com','chat.openai.com','www.chatgpt.com'].includes(u.hostname)&&!u.pathname.startsWith('/backend-api/');
   }
   function pagePrompt(url){
-    return '次の公開レシピページを開き、利用条件に従って、対象の完成料理写真そのものの直接URLを確認してください。料理名：'+r.name+'\\nページURL：'+url+'\\nRecipe.image、OGP、対象の動画サムネイルを確認し、投稿者写真、ロゴ、広告を除外してください。確認できた画像ファイルのhttps URLを1行のみ返してください。会話の共有URLやページURL、推測したURLは返さないでください。確認できない場合は取得不可と答えてください。';
+    return '次の公開レシピページを開き、利用条件に従って、対象の完成料理写真そのものの直接URLを確認してください。料理名：'+r.name+'\nページURL：'+url+'\nRecipe.image、OGP、対象の動画サムネイルを確認し、投稿者写真、ロゴ、広告を除外してください。確認できた画像ファイルのhttps URLを1行のみ返してください。会話の共有URLやページURL、推測したURLは返さないでください。確認できない場合は取得不可と答えてください。';
   }
   async function fetchPage(raw){
     const url=webURL(raw);
@@ -142,7 +142,6 @@ export function bindPhotoPanel(index,r,initialBlob){
     const feedback=asAI?urlStatus:pageStatus;
     const url=webURL(raw);
     if(!url){feedback.textContent='有効な画像URL（https:// または http://）を入力してください。';return}
-    const parsed=new URL(url);
     if(isChatPage(url)){
       feedback.textContent='これはChatGPTの会話・共有ページです。画像そのもののURLをコピーするか、画像を保存して写真ライブラリから選択してください。';return;
     }
@@ -166,9 +165,7 @@ export function bindPhotoPanel(index,r,initialBlob){
           probe.onload=()=>{clearTimeout(timer);probe.naturalWidth?resolve():reject(Error('画像ではありません'))};
           probe.onerror=()=>{clearTimeout(timer);reject(Error('画像URLを読み込めません'))};
           probe.src=url;
-        }
-  action('ai-url',()=>importImageURL(el('ai-url').value,true));
-  action('site-url',()=>importImageURL(el('site-image-url').value,false));
+        });
         if(!valid())return;
         if(asAI&&!confirm('画像は表示できますが、端末に保存できません。URLで登録しますか？ 期限切れの場合は表示できなくなります。')){
           feedback.textContent='画像を保存して写真ライブラリから選択すると、端末内で保持できます。';return;
@@ -181,7 +178,9 @@ export function bindPhotoPanel(index,r,initialBlob){
     }catch{
       if(valid())feedback.textContent='画像を取得できませんでした。共有ページ・期限切れ・アクセス制限の可能性があります。画像を保存して写真ライブラリから選択してください。';
     }finally{if(token===seq)loading=false}
-  });
+  }
+  action('ai-url',()=>importImageURL(el('ai-url').value,true));
+  action('site-url',()=>importImageURL(el('site-image-url').value,false));
   const aiGuide=root.querySelector('.ai-guide'),aiStatus=aiGuide.querySelector('.ai-copy-status');
   action('ai',()=>{
     ai=true;

@@ -38,7 +38,8 @@ export function notice(m){
   clearTimeout(timeout);
   timeout=setTimeout(()=>$('notice').textContent='',4000)
 }
-export const chatGPTLink='<a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPTを開く ↗</a>';
+// Keep app launch and web fallback separate: a web page cannot reliably detect whether iOS opened another app.
+export const chatGPTLink='<a class="btn primary" href="chatgpt://">ChatGPTアプリを開く ↗</a><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Web版を開く</a>';
 export async function copy(text,chatGPT=false){
   try{
     await navigator.clipboard.writeText(text);

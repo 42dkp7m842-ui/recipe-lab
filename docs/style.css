@@ -8,3 +8,12 @@
 @media(min-width:701px) and (max-width:940px){.brand{font-size:1.2rem}.brand span{width:27px;height:32px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}[data-reduced=true] *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 .photo-edit{width:100%;padding:0;border:0;display:block;overflow:hidden;border-radius:12px}.photo-preview{height:200px;background:var(--tint);overflow:hidden;border-radius:12px}.photo-preview img{width:100%;height:100%;object-fit:cover}.art:has(small) img[data-recipe-photo],.detailart:has(small) img[data-recipe-photo]{object-fit:cover}.art img[src$="dish.svg"],.detailart img[src$="dish.svg"]{object-fit:contain!important}.art small,.detailart small{background:#f7f7f2ed;border-radius:4px;padding:2px 6px}
+
+.image-choice { min-width:0; margin-block:1rem }
+.image-choice [hidden] { display:none }
+.image-choice .photo-preview { height:auto; width:min(100%,14rem); aspect-ratio:1 }
+.image-choice .candidate-list { display:flex; gap:.4rem; overflow:auto }
+.candidate-list button { padding:3px }
+.candidate-list img { width:64px; height:52px; object-fit:cover; border-radius:5px }
+.meal-art .art { position:relative; overflow:hidden; width:115px; height:80px; border-radius:8px; margin-block:.5rem }
+.meal-art .art small { left:2px; bottom:2px }

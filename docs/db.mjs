@@ -37,10 +37,10 @@ export async function write(ops){
   await end
 }
 export async function saveBatch(rows,extra=[]){
-  const t=db.transaction([...new Set(['recipes','revisions',...(rows.some(row=>row.photo)?['images']:[]),...extra.map(x=>x[0])])],'readwrite'),end=done(t);
+  const t=db.transaction([...new Set(['recipes','revisions',...(rows.some(row=>row.photo||row.clearPhoto)?['images']:[]),...extra.map(x=>x[0])])],'readwrite'),end=done(t);
   try{
     const rs=t.objectStore('recipes'),existing=await req(rs.getAll());
-    for(const {r:input,mode='skip',expected,photo,preservePersonal} of rows){
+    for(const {r:input,mode='skip',expected,photo,photoChanged,clearPhoto,preservePersonal} of rows){
       let r=structuredClone(input);
       const prev=existing.find(x=>x.id===r.id)??existing.find(x=>duplicate(x,r));
       if(prev&&mode==='skip')continue;
@@ -51,7 +51,7 @@ export async function saveBatch(rows,extra=[]){
         r.id=old.id;
         if(preservePersonal){
           for(const key of ['rating','favorite','deletedAt'])if(key in old)r[key]=old[key];
-          if(!photo)r.photoInfo=old.photoInfo;
+          if(!photo&&!photoChanged)r.photoInfo=old.photoInfo;
         }
         t.objectStore('revisions').add({id:uid(),recipeId:old.id,snapshot:old,createdAt:new Date().toISOString()})
       }
@@ -59,10 +59,10 @@ export async function saveBatch(rows,extra=[]){
       r.updatedAt=new Date().toISOString();
       r.revision=(old?.revision??0)+1;
       rs.put(r);
-      if(photo){
+      if(photo||clearPhoto){
         const images=t.objectStore('images');
         for(const pic of await req(images.getAll()))if(pic.recipeId===r.id)images.delete(pic.id);
-        images.add({id:uid(),recipeId:r.id,blob:photo})
+        if(photo)images.add({id:uid(),recipeId:r.id,blob:photo})
       }
       const idx=existing.findIndex(x=>x.id===r.id);
       if(idx<0)existing.push(r);else existing[idx]=r

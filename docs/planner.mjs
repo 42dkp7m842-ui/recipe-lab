@@ -1,4 +1,4 @@
-import {S,h,$,val,nval,ck,btn,input,select,area,check,modal,close,notice,refresh,commit,copy,section,empty,setting,pref,live,change,current} from './ui.mjs';
+import {S,h,$,val,nval,ck,btn,input,select,area,check,modal,close,notice,refresh,commit,copy,section,empty,setting,pref,live,change,current,art} from './ui.mjs';
 import {today,uid,scale,fmt,fields,shopping,stock,convert,amountText,norm,foodName,search,copyMeal} from './core.mjs';
 let date=today(),weekly=false,optional=false,deduct=false,editId;
 const slots=['朝食','昼食','夕食','間食'];
@@ -21,7 +21,7 @@ export function totals(rows){
 }
 export function planRow(p){
   return '<div class="line"><div class="between"><small>'+h(p.localDate)+'　'+h(p.slot)+'</small><small>'
-    +fmt(p.servings)+'人分</small></div><strong>'
+    +fmt(p.servings)+'人分</small></div><div class="meal-art">'+art(current(p.recipeId)??p.snapshot)+'</div><strong>'
     +h(p.snapshot.name)+'</strong><div class="chips">'
     +btn('変更','plan-edit',p.id)
     +btn('複製','plan-copy',p.id)

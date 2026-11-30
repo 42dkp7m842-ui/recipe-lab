@@ -1,5 +1,5 @@
 import {duplicate,fetchRecipe,webURL} from './external.mjs';
-import {compressed} from './photos.mjs';
+import {compressed,photoPanel,bindPhotoPanel} from './photos.mjs';
 import {S,h,$,val,nval,btn,input,select,area,check,ck,modal,close,notice,refresh,go,setting,copy,chatGPTLink,section,empty} from './ui.mjs';
 import {adjust,convert,norm,recipe,parseImport,fields,ratings,uid,signature,today} from './core.mjs';
 import {write,saveBatch} from './db.mjs';
@@ -83,7 +83,7 @@ export function editor(){
 const split=v=>v.split(/[,、]/).map(s=>s.trim()).filter(Boolean);
 function urlPrompt(url){
   return '以下のURLを開き、掲載サイトの利用条件に従って確認できるレシピ情報を抽出してください。出典URL：'+url+
-    '\n回答はrecipe-lab-v1の有効なJSONオブジェクト1個をjson指定のコードブロック1個に入れる。コードブロックの外に説明を書かない。改行末尾のバックスラッシュ、HTMLエンティティ、URLのコロンのエスケープは入れない。schema:"recipe-lab-v1", schemaVersion:1, name, servings（掲載人数が明記されていれば正の数、不明ならnull。人数不明でも必ず取得済み情報を返す）, ingredients（name, amount:数値またはnull, unit:文字列）, steps（instruction）, cookingTimeMinutes, source（url,description）, photoInfo（url,sourceURL,site,kind:"参考写真",remote:true）, nutritionBasis:"recipeTotal", nutrition（kcal,protein,fat,carbohydrate,sugar,fiber,salt）を含める。掲載栄養値を優先し、全量と確認できる値のみnutritionに入れる。1人前の値しかなく人数不明の場合は全量へ換算せずnullとし、元の値と単位をnotesに記録する。栄養値はkcal以外g。不明はnull、推測で補わない。人数・栄養・写真・所要時間の欠落で抽出を中止しない。閲覧不能または料理名・材料・工程を確認できずレシピとして成立しない場合のみ、{"error":"確認できなかった理由"} のJSONを同じコードブロック形式で返す。';
+    '\n回答はrecipe-lab-v1の有効なJSONオブジェクト1個をjson指定のコードブロック1個に入れる。コードブロックの外に説明を書かない。改行末尾のバックスラッシュ、HTMLエンティティ、URLのコロンのエスケープは入れない。schema:"recipe-lab-v1", schemaVersion:1, name, servings（掲載人数が明記されていれば正の数、不明ならnull。人数不明でも必ず取得済み情報を返す）, ingredients（name, amount:数値またはnull, unit:文字列）, steps（instruction）, cookingTimeMinutes, source（url,description）, photoInfo（url,sourceURL,site,kind:"参考写真",remote:true）, nutritionBasis:"recipeTotal", nutrition（kcal,protein,fat,carbohydrate,sugar,fiber,salt）を含める。photoInfo.urlには対象料理のRecipe.image、OGP、または対応する動画サムネイルで確認できた画像の直接URLを入れる。ページURLはsourceURLに入れ、画像URLを確認できないときは推測せずnullにする。掲載栄養値を優先し、全量と確認できる値のみnutritionに入れる。1人前の値しかなく人数不明の場合は全量へ換算せずnullとし、元の値と単位をnotesに記録する。栄養値はkcal以外g。不明はnull、推測で補わない。人数・栄養・写真・所要時間の欠落で抽出を中止しない。閲覧不能または料理名・材料・工程を確認できずレシピとして成立しない場合のみ、{"error":"確認できなかった理由"} のJSONを同じコードブロック形式で返す。';
 }
 function urlPanel(){
   const r=d.extracted;
@@ -161,7 +161,7 @@ export function bindEditor(){
     await flushDraft()
   }
 }
-let batch;
+let batch,photoReaders;
 export async function editAction(a,id){
   if(a==='url-fetch'){
     capture();d.extracted=null;d.error='';const url=webURL(d.url);if(!url)throw Error('有効なURLを入力してください');
@@ -266,30 +266,33 @@ export async function editAction(a,id){
       known.push(r);
       if(old)dup++;
       return '<fieldset><legend>'+h(r.name)+'</legend><p>'+(r.servings==null?'掲載人数：不明':h(r.servings)+'人分')+' ／ '+r.ingredients.length+'材料 ／ '+r.steps.length+'工程</p>'
-        +(r.servings==null?'<p>人数が不明です。材料全量を何人で食べるか指定してください（出典の人数ではありません）。</p>'+input('基準人数（必須）','ai-serv'+i,'','number','step="any" min=".01" required'):'')
         +'<p>'
         +r.ingredients.map(i=>h(i.name)+' '+h(i.amount??'')+h(i.unit)).join('、')+'</p><p>'
-        +Object.entries(fields).map(([k,l])=>l+' '+h(r.nutrition[k]??'不明')+(r.nutrition[k]==null?'':k==='kcal'?'kcal':'g')).join(' ／ ')+'</p>'+(old?select('重複候補','dup'+i,[['skip','スキップ'],['update','更新'],['copy','別レシピとして保存']],d.edit&&d.mode==='manual'?'update':'skip'):'')+'</fieldset>'
+        +r.steps.map(s=>h(s.instruction)).join(' → ')+'</p>'+photoPanel(i)
+        +(r.servings==null?'<p>人数が不明です。材料全量を何人で食べるか指定してください（出典の人数ではありません）。</p>'+input('基準人数（必須）','ai-serv'+i,'','number','step="any" min=".01" required'):'')
+        +'<p>'+Object.entries(fields).map(([k,l])=>l+' '+h(r.nutrition[k]??'不明')+(r.nutrition[k]==null?'':k==='kcal'?'kcal':'g')).join(' ／ ')+'</p>'+(old?select('重複候補','dup'+i,[['skip','スキップ'],['update','更新'],['copy','別レシピとして保存']],d.edit&&d.mode==='manual'?'update':'skip'):'')+'</fieldset>'
     }).join('');
     modal('保存前の確認','<p>有効 '+batch.filter(b=>b.r).length+'件 ／ 無効 '+batch.filter(b=>b.error).length+'件 ／ 重複 '+dup+'件</p>'+html+(batch.some(b=>b.r)?btn('有効なレシピを確定','save-import','','primary'):''));
+    photoReaders=batch.map((b,i)=>b.r?bindPhotoPanel(i,b.r,d.mode==='manual'?pendingPhoto:null):null);
     return true
   }
   if(a==='save-import'){
     if(!batch)throw Error('取込内容を確認してください');
-    const rows=batch.flatMap((b,i)=>{
-      if(!b.r)return [];
-      const r=b.r;
+    const rows=[];
+    for(const [i,b] of batch.entries()){
+      if(!b.r)continue;
+      let r=b.r;
       if(r.servings==null){
         const servings=nval('ai-serv'+i);
-        if(!(servings>0)||!Number.isFinite(servings)||servings>1e8){
-          $('ai-serv'+i)?.focus();throw Error(r.name+'：基準人数を入力してください');
-        }
-        return [{r:recipe({...r,servings,sourceServingsUnknown:true}),preservePersonal:!d.edit,mode:val('dup'+i)||'skip'}]
+        if(!(servings>0)||!Number.isFinite(servings)||servings>1e8){$('ai-serv'+i)?.focus();throw Error(r.name+'：基準人数を入力してください')}
+        r=recipe({...r,servings,sourceServingsUnknown:true})
       }
-      return [{r,preservePersonal:!d.edit,mode:val('dup'+i)||'skip',expected:d.edit&&d.mode==='manual'&&val('dup'+i)==='update'?d.r.revision:undefined}]
-    });
+      const mode=val('dup'+i)||'skip';
+      const change=await photoReaders[i]();
+      if(change.photoChanged)r={...r,photoInfo:change.photoInfo};
+      rows.push({...change,r,mode,preservePersonal:!d.edit,expected:d.edit&&d.mode==='manual'&&mode==='update'?d.r.revision:undefined})
+    }
     const extras=[['drafts','delete','editor']];
-    if(d.mode==='manual'&&pendingPhoto){rows[0].photo=pendingPhoto;rows[0].r.photoInfo={kind:'実物写真',remote:false}}
     await saveQueue;
     await saveBatch(rows,extras);
     d=undefined;

@@ -80,7 +80,7 @@ export function art(r,detail=false){
     if(!urls.has(pic.id))urls.set(pic.id,URL.createObjectURL(pic.blob));
     src=urls.get(pic.id)
   }else if(external)src=external;
-  const label=src==='./assets/dish.svg'?'写真未登録':info.kind??'実物写真';
+  const label=src==='./assets/dish.svg'?(detail?'写真を追加':'写真未登録'):info.kind==='参考写真'?'サイト参考画像':info.kind??'実物写真';
   const pos=(k,def,max)=>Number.isFinite(info[k])?Math.max(0,Math.min(max,info[k])):def;
   const position=pos('x',50,100)+'% '+pos('y',50,100)+'%';
   return '<div class="'+(detail?'detailart':'art')+'"><img referrerpolicy="no-referrer" data-recipe-photo alt="'+h(r.name)+'" loading="lazy" src="'+h(src)+'" style="object-position:'+position+';transform-origin:'+position+';transform:scale('+Math.max(1,pos('zoom',100,250)/100)+')"><small>'+h(label)+'</small></div>'

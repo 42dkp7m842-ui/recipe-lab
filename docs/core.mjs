@@ -17,12 +17,12 @@ function nutrient(v={},p){
   if(!v||typeof v!=='object'||Array.isArray(v))fail(p);
   return {...v,...Object.fromEntries(Object.keys(fields).map(k=>[k,number(v[k],p+'.'+k)]))}
 }
-export function recipe(v){
+export function recipe(v,{allowMissingServings=false}={}){
   if(!v||typeof v!=='object')fail('recipe');
   if(v.schemaVersion!=null&&v.schemaVersion!==1)fail('schemaVersion');
   if(v.nutritionBasis&&v.nutritionBasis!=='recipeTotal')fail('nutritionBasis');
   const r={...v,name:string(v.name,'name'),id:v.id==null?uid():string(v.id,'id'),servings:number(v.servings,'servings')};
-  if(!r.servings)fail('servings');
+  if(!r.servings&&!(allowMissingServings&&r.servings===null))fail('servings');
   for(const k of ['ingredients','steps'])if(!Array.isArray(v[k])||!v[k].length)fail(k);
   r.ingredients=v.ingredients.map((i,n)=>{
     const p='ingredients['+n+']';
@@ -53,7 +53,7 @@ export function recipe(v){
   }
   return r;
 }
-export function parseImport(raw){
+export function parseImport(raw,{allowMissingServings=false}={}){
   if(new Blob([raw]).size>10e6)fail('サイズ（10MBまで）');
   const cleaned=raw.trim();
   if(!cleaned)throw Error('ChatGPTの回答JSONを貼り付けてください。');
@@ -72,7 +72,7 @@ export function parseImport(raw){
   if(!Array.isArray(a)||!a.length)fail('recipes');
   return a.map((x,n)=>{
     try{
-      return {r:recipe(x)}
+      return {r:recipe(x,{allowMissingServings})}
     }catch(e){
       return {error:'recipes['+n+'] '+e.message}
     }

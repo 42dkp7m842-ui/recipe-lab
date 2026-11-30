@@ -53,7 +53,7 @@ function nutritionImportDialog(raw=''){
 }
 function nutrition(r){
   const n=scale(r,S.basis==='portion'?1:S.portions),energy=[n.protein,n.fat,n.carbohydrate];
-  return '<div class="panel stack"><div class="chips">'+btn('1食分','basis','portion',S.basis==='portion'?'active':'')
+  return '<div class="panel stack nutrition-summary"><div class="chips">'+btn('1食分','basis','portion',S.basis==='portion'?'active':'')
     +btn('全量（'+fmt(S.portions)+'人分）','basis','all',S.basis==='all'?'active':'')+'</div><div class="stats">'
     +Object.entries(n).map(([k,v])=>'<div><small>'+fields[k]+'</small><b>'+fmt(v,k)+'</b><small>'+(k==='kcal'?'kcal':'g')+'</small></div>').join('')+'</div><small>'+(r.nutrition.estimatedFields&&Object.keys(r.nutrition.estimatedFields).length?'AI推定を含む ／ ':r.nutrition.estimated?'概算 ／ ':'')
     +h(r.nutrition.source??'出典未登録')+'</small>'+(r.nutrition.calculationStatus==='partial'?'<small>未計測あり。既知分の小計：'
@@ -65,12 +65,12 @@ export function detail(){
   if(!r||r.deletedAt)return empty('レシピが見つかりません。');
   const logs=S.data.cookLogs.filter(l=>l.recipeId===r.id);
   return link('一覧へ戻る','recipes')+'<div class="section"><small>'+h(r.category.join(' ／ '))+'</small><h1>'+h(r.name)+'</h1></div>'
-    +'<button class="photo-edit" data-act="photo-edit" aria-label="写真を登録・変更">'+art(r,true)+'</button>'+(sourceLink(r)?'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+h(sourceLink(r))+'">'+h(r.source.description||'出典サイト')+'を開く</a>':'')+'<div class="chips section">'
+    +'<button class="photo-edit" data-act="photo-edit" aria-label="写真を登録・変更">'+art(r,true)+'</button>'+(sourceLink(r)?'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+h(sourceLink(r))+'">'+h(r.source.description||'出典サイト')+'を開く</a>':'')+'<div class="detail-actions">'
     +btn('調理開始・再開','start-cook','','primary')
     +btn('カロミルコピー','calcopy')
     +btn(r.favorite?'お気に入り済み':'お気に入り','favorite',r.id)
     +btn('献立に追加','plan-new',r.id)+'</div>'
-    +section('栄養成分',nutrition(r)+'<div class="panel stack"><h3>AI栄養補完</h3><small>1. プロンプトをコピーしてChatGPTに送信　2. 回答JSONを貼り付けて確認・反映</small><div class="chips">'+btn('栄養補完プロンプト','nut-prompt')+chatGPTLink+btn('回答JSONを貼り付け','nut-import','','primary')+'</div></div>')
+    +section('栄養成分',nutrition(r)+'<details class="ai-nutrition" '+(Object.keys(fields).some(k=>r.nutrition[k]==null)||r.ingredients.some(i=>Object.keys(fields).some(k=>i.nutrition?.[k]==null))?'open':'')+'><summary>AI栄養補完</summary><div class="stack"><small>1. プロンプトをコピーしてChatGPTに送信　2. 回答JSONを貼り付けて確認・反映</small><div class="chips">'+btn('指示文をコピー','nut-prompt')+chatGPTLink+btn('回答JSONを貼り付け','nut-import','','primary')+'</div></div></details>')
     +'<p class="meta">1食の原価 '+(r.costJPY!=null?fmt(r.costJPY/r.servings)+'円':r.costSubtotal!=null?'既知分 '+fmt(r.costSubtotal/r.servings)+'円 ／ 未計測 '+h(r.costMissing)+'材料':'未計測')+'</p>'
     +section('材料','<div class="panel">'+input('表示人数（基準 '+r.servings+'人分）','serv',S.portions,'number','min=".01" step="any"')+'<small>調理時間 '
     +h(r.cookingTimeMinutes??'不明')+'分 ／ '

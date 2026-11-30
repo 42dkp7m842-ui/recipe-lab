@@ -1,15 +1,61 @@
 import {photoDialog,savePhoto} from './photos.mjs';
 import {sourceLink} from './external.mjs';
-import {S,h,$,val,nval,ck,btn,input,select,area,check,modal,close,notice,refresh,copy,section,empty,setting,pref,change,art,link,go,current,live} from './ui.mjs';
-import {fields,ratings,fmt,scale,adjust,uid,today,amountText,copyMeal,remaining,convert,norm,foodName} from './core.mjs';
+import {S,h,$,val,nval,ck,btn,input,select,area,check,modal,close,notice,refresh,copy,chatGPTLink,section,empty,setting,pref,change,art,link,go,current,live} from './ui.mjs';
+import {fields,ratings,fmt,scale,adjust,uid,today,amountText,copyMeal,remaining,convert,norm,foodName,parseImport} from './core.mjs';
 import {saveBatch,write} from './db.mjs';
 import {openEdit} from './editor.mjs';
 const working=()=>Object.keys(S.amounts).length?adjust(current(),S.amounts):current();
+export function mergeNutrition(base,incoming){
+  const key=i=>JSON.stringify([norm(i.name),i.amount??null,norm(i.unit),!!i.optional]);
+  if(norm(base.name)!==norm(incoming.name)||base.servings!==incoming.servings||base.ingredients.length!==incoming.ingredients.length||base.ingredients.some((i,n)=>key(i)!==key(incoming.ingredients[n])))throw Error('料理名・基準人数・材料名・分量・単位・順序が元レシピと一致しません。元のプロンプトからやり直してください。');
+  const r=structuredClone(base),changes=[];
+  function merge(target,source,label){
+    for(const k in fields){
+      const v=source?.[k];
+      if(target[k]!=null||v==null)continue;
+      if(typeof v!=='number'||!Number.isFinite(v)||v<0||v>1e8)throw Error(label+'の栄養値が不正です');
+      target[k]=v;target.estimated=true;
+      target.estimatedFields={...(target.estimatedFields??{}),[k]:true};
+      const evidence=source?.estimateSources?.[k]??source?.source??source?.reason;
+      target.estimateSources={...(target.estimateSources??{}),[k]:typeof evidence==='string'?evidence.slice(0,2000):'AI推定（根拠の記載なし）'};
+      changes.push({label,k,value:v,source:target.estimateSources[k]});
+    }
+  }
+  r.ingredients.forEach((i,n)=>{i.nutrition??={};merge(i.nutrition,incoming.ingredients[n].nutrition,i.name+'（'+(n+1)+'）')});
+  r.nutrition??={};merge(r.nutrition,incoming.nutrition,'レシピ全量');
+  const required=r.ingredients.filter(i=>!i.optional),subtotal={};
+  for(const k in fields){
+    const values=required.map(i=>i.nutrition?.[k]);
+    subtotal[k]=values.some(v=>v!=null)?values.reduce((s,v)=>s+(v??0),0):null;
+    if(required.length&&values.every(v=>v!=null)&&r.nutrition[k]==null)merge(r.nutrition,{[k]:subtotal[k],source:'必須材料の登録分量から合計（AI補完を含む場合あり）'},'レシピ全量');
+  }
+  if(changes.length){
+    r.nutrition.knownSubtotal=subtotal;
+    r.nutrition.calculationStatus=Object.keys(fields).some(k=>r.nutrition[k]==null)?'partial':'complete';
+  }
+  return {r,changes};
+}
+let nutPreview=null;
+function originalForNutrition(){
+  if(Object.keys(S.amounts).length)throw Error('分量の試算中です。試算を保存するか、元の分量へ戻してから栄養補完してください。');
+  const r=current();
+  if(!r||r.deletedAt)throw Error('レシピが見つかりません');
+  return r;
+}
+function nutritionPrompt(r){
+  const data={schema:'recipe-lab-v1',schemaVersion:1,name:r.name,servings:r.servings,ingredients:r.ingredients.map(i=>({name:i.name,amount:i.amount,unit:i.unit,optional:!!i.optional,nutritionBasis:'ingredientAmount',nutrition:i.nutrition})),steps:r.steps.map(s=>({instruction:s.instruction})),nutritionBasis:'recipeTotal',nutrition:r.nutrition};
+  return '次のレシピの未計測栄養素を根拠付きで推定してください。既存の数値（0を含む）は変更しない。料理名・人数・材料の順序・名前・分量・単位・任意区分を維持。材料栄養は登録分量、全量栄養は基準人数分（任意材料を除く）。推定値はestimated:true、estimateSourcesに栄養素ごとの根拠を文字列で記載し、不明はnull。recipe-lab-v1 JSONオブジェクト1個をJSONコードブロックで返す。\n'+JSON.stringify(data);
+}
+function nutritionImportDialog(raw=''){
+  const r=originalForNutrition();
+  nutPreview=null;
+  modal('栄養補完JSONを貼り付け','<p>'+h(r.name)+' ／ 基準 '+h(r.servings)+'人分</p><p>ChatGPTの回答を貼り付けてください。登録済みの値（0を含む）は変更しません。</p>'+area('ChatGPTの回答JSON','nut-json',raw)+btn('補完結果を確認','nut-preview','','primary')+'<small>料理名・材料・分量・人数が異なるJSONは反映できません。</small>');
+}
 function nutrition(r){
   const n=scale(r,S.basis==='portion'?1:S.portions),energy=[n.protein,n.fat,n.carbohydrate];
   return '<div class="panel stack"><div class="chips">'+btn('1食分','basis','portion',S.basis==='portion'?'active':'')
     +btn('全量（'+fmt(S.portions)+'人分）','basis','all',S.basis==='all'?'active':'')+'</div><div class="stats">'
-    +Object.entries(n).map(([k,v])=>'<div><small>'+fields[k]+'</small><b>'+fmt(v,k)+'</b><small>'+(k==='kcal'?'kcal':'g')+'</small></div>').join('')+'</div><small>'+(r.nutrition.estimated?'概算 ／ ':'')
+    +Object.entries(n).map(([k,v])=>'<div><small>'+fields[k]+'</small><b>'+fmt(v,k)+'</b><small>'+(k==='kcal'?'kcal':'g')+'</small></div>').join('')+'</div><small>'+(r.nutrition.estimatedFields&&Object.keys(r.nutrition.estimatedFields).length?'AI推定を含む ／ ':r.nutrition.estimated?'概算 ／ ':'')
     +h(r.nutrition.source??'出典未登録')+'</small>'+(r.nutrition.calculationStatus==='partial'?'<small>未計測あり。既知分の小計：'
     +Object.entries(r.nutrition.knownSubtotal??{}).filter(([,v])=>v!=null).map(([k,v])=>fields[k]+' '+fmt(v*(S.basis==='portion'?1:S.portions)/r.servings,k)+(k==='kcal'?'kcal':'g')).join(' ／ ')+'</small>':'')+(energy.every(v=>v!=null)&&energy.some(v=>v>0)?'<small>PFCエネルギー比（参考）　'
     +energy.map((v,i)=>Math.round(100*v*[4,9,4][i]/(energy[0]*4+energy[1]*9+energy[2]*4))+'%').join(' ／ ')+'</small>':'')+'</div>'
@@ -24,7 +70,7 @@ export function detail(){
     +btn('カロミルコピー','calcopy')
     +btn(r.favorite?'お気に入り済み':'お気に入り','favorite',r.id)
     +btn('献立に追加','plan-new',r.id)+'</div>'
-    +section('栄養成分',nutrition(r),btn('栄養補完プロンプト','nut-prompt'))
+    +section('栄養成分',nutrition(r)+'<div class="panel stack"><h3>AI栄養補完</h3><small>1. プロンプトをコピーしてChatGPTに送信　2. 回答JSONを貼り付けて確認・反映</small><div class="chips">'+btn('栄養補完プロンプト','nut-prompt')+chatGPTLink+btn('回答JSONを貼り付け','nut-import','','primary')+'</div></div>')
     +'<p class="meta">1食の原価 '+(r.costJPY!=null?fmt(r.costJPY/r.servings)+'円':r.costSubtotal!=null?'既知分 '+fmt(r.costSubtotal/r.servings)+'円 ／ 未計測 '+h(r.costMissing)+'材料':'未計測')+'</p>'
     +section('材料','<div class="panel">'+input('表示人数（基準 '+r.servings+'人分）','serv',S.portions,'number','min=".01" step="any"')+'<small>調理時間 '
     +h(r.cookingTimeMinutes??'不明')+'分 ／ '
@@ -89,7 +135,26 @@ export async function detailAction(a,id){
   const r=current(id||S.id);
   if(a==='photo-edit')photoDialog(current());
  else if(a==='photo-save')await savePhoto();
- else if(a==='nut-prompt')await copy('次のレシピの未計測栄養素を根拠付きで推定し、既存の掲載値は維持してください。推定はestimated:true、根拠不足はnull。nutritionは基準人数分の全量。recipe-lab-v1 JSONのみ。\n'+JSON.stringify(working()),true);
+ else if(a==='nut-prompt')await copy(nutritionPrompt(originalForNutrition()),true);
+ else if(a==='nut-import')nutritionImportDialog();
+ else if(a==='nut-preview'){
+    const base=originalForNutrition(),raw=val('nut-json'),rows=parseImport(raw);
+    if(rows.length!==1||!rows[0].r)throw Error(rows[0]?.error??'1件分のレシピJSONを貼り付けてください');
+    const result=mergeNutrition(base,rows[0].r);
+    nutPreview={id:base.id,revision:base.revision,raw,...result};
+    modal('栄養補完の確認','<p>'+h(base.name)+' ／ 基準 '+h(base.servings)+'人分</p><p>'+result.changes.length+'項目を補完します。登録済みの値・写真・評価・調理履歴は維持します。</p>'
+      +result.changes.map(x=>'<div class="line"><b>'+h(x.label)+' ／ '+h(fields[x.k])+'</b><p>不明 → '+fmt(x.value,x.k)+' '+(x.k==='kcal'?'kcal':'g')+'（推定・計算）</p><small>'+h(x.source)+'</small></div>').join('')
+      +(result.changes.length?btn('既存レシピに反映する','nut-apply','','primary'):'<p>新しく補完できる栄養値はありません。</p>')+btn('貼り付け画面へ戻る','nut-back'));
+  }
+ else if(a==='nut-back')nutritionImportDialog(nutPreview?.raw??'');
+ else if(a==='nut-apply'){
+    const base=originalForNutrition(),p=nutPreview;
+    if(!p||p.id!==base.id||p.revision!==base.revision||!p.changes.length)throw Error('レシピが変更されました。もう一度確認してください');
+    await saveBatch([{r:p.r,mode:'update',expected:base.revision,preservePersonal:true}]);
+    nutPreview=null;
+    await refresh();
+    close();S.draw();notice('栄養値を'+p.changes.length+'項目補完しました');
+  }
  else if(a==='favorite'){
     await saveBatch([{r:{...r,favorite:!r.favorite},mode:'update',expected:r.revision}]);
     await refresh();

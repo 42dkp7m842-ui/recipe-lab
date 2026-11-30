@@ -38,12 +38,14 @@ export function notice(m){
   clearTimeout(timeout);
   timeout=setTimeout(()=>$('notice').textContent='',4000)
 }
-export async function copy(text){
+export const chatGPTLink='<a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPTを開く ↗</a>';
+export async function copy(text,chatGPT=false){
   try{
     await navigator.clipboard.writeText(text);
-    notice('コピーしました')
+    if(chatGPT)modal('プロンプトをコピーしました','<p>ChatGPTに貼り付けて送信してください。</p>'+chatGPTLink);
+    else notice('コピーしました')
   }catch{
-    modal('選択してコピー',area('コピー用テキスト','fallback',text));
+    modal('選択してコピー',area('コピー用テキスト','fallback',text)+(chatGPT?chatGPTLink:''));
     $('fallback').select()
   }
 }

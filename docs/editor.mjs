@@ -1,6 +1,6 @@
 import {duplicate,fetchRecipe,webURL} from './external.mjs';
 import {compressed} from './photos.mjs';
-import {S,h,$,val,nval,btn,input,select,area,check,ck,modal,close,notice,refresh,go,setting,copy,section,empty} from './ui.mjs';
+import {S,h,$,val,nval,btn,input,select,area,check,ck,modal,close,notice,refresh,go,setting,copy,chatGPTLink,section,empty} from './ui.mjs';
 import {adjust,convert,norm,recipe,parseImport,fields,ratings,uid,signature,today} from './core.mjs';
 import {write,saveBatch} from './db.mjs';
 const blank=()=>({name:'',servings:1,ingredients:[{name:'',amount:null,unit:setting('defaultUnit','g')}],steps:[{instruction:''}],nutrition:{},rating:{},tags:[],category:[],cookingMethods:[]});
@@ -71,7 +71,7 @@ export function editor(){
     +btn('AI登録','mode','json',d.mode==='json'?'active':'')
     +btn('食材マスター','foods')
     +btn('下書きを破棄','discard')+'</div>'
-    +section(d.mode==='manual'?(d.edit?'レシピを編集':'材料と作り方'):d.mode==='url'?'レシピサイトから取得':'JSONを取り込む','<div class="panel">'+(d.mode==='url'?urlPanel():d.mode==='manual'?contents():'<div class="stack">'+btn('ChatGPT用プロンプトをコピー','prompt')+area('JSONを貼り付け','raw',d.raw)
+    +section(d.mode==='manual'?(d.edit?'レシピを編集':'材料と作り方'):d.mode==='url'?'レシピサイトから取得':'JSONを取り込む','<div class="panel">'+(d.mode==='url'?urlPanel():d.mode==='manual'?contents():'<div class="stack">'+btn('ChatGPT用プロンプトをコピー','prompt')+chatGPTLink+area('JSONを貼り付け','raw',d.raw)
     +input('JSONファイル','jsonfile','','file','accept=".json,application/json"')
     +btn('取込内容を確認','preview','','primary')+'</div>')+'</div>')
 }
@@ -86,7 +86,7 @@ function urlPanel(){
       +'<p>掲載栄養値　'+(Object.entries(r.published.values).map(([k,v])=>fields[k]+' '+v+(k==='kcal'?'kcal':'g')).join(' ／ ')||'記載なし')+'</p>'
       +select('掲載栄養値の対象（'+(r.published.size||'単位記載なし')+'）','import-basis',[['unknown','基準不明・計算に使用しない'],['portion','1人前'],['total','レシピ全量']],r.published.basis)
       +btn('内容を編集して登録','url-use','','primary'):'')
-    +btn('ChatGPT用の抽出文をコピーしてAI登録へ','url-ai')+'</div>'
+    +btn('ChatGPT用の抽出文をコピーしてAI登録へ','url-ai')+chatGPTLink+'</div>'
 }
 function capture(){
   if(!d)return;
@@ -162,7 +162,7 @@ export async function editAction(a,id){
   if(a==='url-ai'){
     capture();const url=webURL(d.url);if(!url)throw Error('有効なURLを入力してください');
     d.mode='json';await flushDraft();S.draw();
-    await copy('出典 '+url+' の利用条件に従い、取得可能な料理情報をrecipe-lab-v1 JSONで返してください。アクセス不能なら推測しない。name,servings,ingredients[{name,amount,unit}],steps[{instruction}],source:{url,description},photoInfo:{url,sourceURL,site,kind:"参考写真",remote:true}を含める。掲載栄養値を優先し、nutritionはレシピ全量に換算。kcal,protein,fat,carbohydrate,sugar,fiber,salt。不明はnull。');return true
+    await copy('出典 '+url+' の利用条件に従い、取得可能な料理情報をrecipe-lab-v1 JSONで返してください。アクセス不能なら推測しない。name,servings,ingredients[{name,amount,unit}],steps[{instruction}],source:{url,description},photoInfo:{url,sourceURL,site,kind:"参考写真",remote:true}を含める。掲載栄養値を優先し、nutritionはレシピ全量に換算。kcal,protein,fat,carbohydrate,sugar,fiber,salt。不明はnull。',true);return true
   }
   if(a==='url-use'){
     capture();const r=d.extracted;if(!r)throw Error('URLを再取得してください');const servings=nval('import-serv');if(!(servings>0))throw Error('人数を指定してください');
@@ -201,7 +201,7 @@ export async function editAction(a,id){
     return true
   }
   if(a==='prompt'){
-    await copy('指定した料理のみを recipe-lab-v1 / schemaVersion:1 のJSONで出力。idは指定値かnull、name、servingsは正の基準人数。ingredientsにname,amount,unit,optional,nutrition（使用量の成分）、stepsにinstruction,durationSeconds。nutritionBasisはrecipeTotal、nutritionは全量のkcal/protein/fat/carbohydrate/sugar/fiber/salt、kcal以外g。不明null、確認済みゼロのみ0、概算estimated:true、根拠source。category,tags,任意評価rating、全量costJPYを含め、推測で埋めない。JSONのみ。');
+    await copy('指定した料理のみを recipe-lab-v1 / schemaVersion:1 のJSONで出力。idは指定値かnull、name、servingsは正の基準人数。ingredientsにname,amount,unit,optional,nutrition（使用量の成分）、stepsにinstruction,durationSeconds。nutritionBasisはrecipeTotal、nutritionは全量のkcal/protein/fat/carbohydrate/sugar/fiber/salt、kcal以外g。不明null、確認済みゼロのみ0、概算estimated:true、根拠source。category,tags,任意評価rating、全量costJPYを含め、推測で埋めない。JSONのみ。',true);
     return true
   }
   if(a==='discard'){

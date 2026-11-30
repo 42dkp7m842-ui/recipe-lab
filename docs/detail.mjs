@@ -89,7 +89,7 @@ export async function detailAction(a,id){
   const r=current(id||S.id);
   if(a==='photo-edit')photoDialog(current());
  else if(a==='photo-save')await savePhoto();
- else if(a==='nut-prompt')await copy('次のレシピの未計測栄養素を根拠付きで推定し、既存の掲載値は維持してください。推定はestimated:true、根拠不足はnull。nutritionは基準人数分の全量。recipe-lab-v1 JSONのみ。\n'+JSON.stringify(working()));
+ else if(a==='nut-prompt')await copy('次のレシピの未計測栄養素を根拠付きで推定し、既存の掲載値は維持してください。推定はestimated:true、根拠不足はnull。nutritionは基準人数分の全量。recipe-lab-v1 JSONのみ。\n'+JSON.stringify(working()),true);
  else if(a==='favorite'){
     await saveBatch([{r:{...r,favorite:!r.favorite},mode:'update',expected:r.revision}]);
     await refresh();

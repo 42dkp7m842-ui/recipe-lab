@@ -67,14 +67,14 @@ function contents(){
 }
 export function editor(){
   init();
-  return '<h1>レシピ登録</h1><div class="chips">'+btn('URL登録','mode','url',d.mode==='url'?'active':'')+btn('手動登録','mode','manual',d.mode==='manual'?'active':'')
+  return '<h1>レシピ登録</h1><div class="mode-switch" aria-label="登録方法">'+btn('URL登録','mode','url',d.mode==='url'?'active':'')+btn('手動登録','mode','manual',d.mode==='manual'?'active':'')
     +btn('AI登録','mode','json',d.mode==='json'?'active':'')
-    +btn('食材マスター','foods')
+    +'</div><div class="chips editor-tools">'+btn('食材マスター','foods')
     +btn('下書きを破棄','discard')+'</div>'
     +section(d.mode==='manual'?(d.edit?'レシピを編集':'材料と作り方'):d.mode==='url'?'レシピサイトから取得':'JSONを取り込む','<div class="panel">'+(d.mode==='url'?urlPanel():d.mode==='manual'?contents():'<div class="stack">'+(d.url?'<small>出典：'+h(d.url)+'</small>':'')
-    +'<p>① 指示文をコピーしChatGPTへ送信 → ② ChatGPTのJSONコード欄のコピーボタンを押す → ③ ここに貼り付けて確認</p>'
-    +btn(d.url?'URLの抽出指示文をコピー':'ChatGPT用プロンプトをコピー','prompt')+chatGPTLink
-    +area('ChatGPTの回答JSON（指示文ではありません）','raw',d.raw)
+    +'<div class="ai-guide"><div><h3>1. 指示文をコピー</h3>'
+    +btn(d.url?'URLの抽出指示文をコピー':'ChatGPT用プロンプトをコピー','prompt','','primary')+'</div><div><h3>2. ChatGPTで回答を作成</h3><p class="muted">指示文を送信し、回答のJSONコード欄からコピーしてください。</p>'+chatGPTLink+'</div><div><h3>3. 回答を貼り付け</h3>'
+    +area('ChatGPTの回答JSON（指示文ではありません）','raw',d.raw)+'</div></div>'
     +(d.jsonError?'<p role="alert">'+h(d.jsonError)+'</p>':'')
     +btn('貼り付け欄をクリア','clear-json')
     +input('JSONファイル','jsonfile','','file','accept=".json,application/json"')

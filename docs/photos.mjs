@@ -39,10 +39,12 @@ export function bindPhotoPanel(index,r,initialBlob){
   const el=k=>$(id(k));
   const view=r.photoInfo||{},oldPic=S.data.images.find(p=>p.recipeId===r.id);
   let blob=initialBlob,remote=webURL(view.url),objectURL,dirty=!!blob,seq=0,loading=false,ai=false;
-  let candidates=Array.isArray(r.imageCandidates)?r.imageCandidates:[];
+  let candidates=Array.isArray(r.imageCandidates)?r.imageCandidates:[],candidateSource=r.source?.url||view.sourceURL||'',candidateSite=r.source?.description||view.site||'';
   const kind=blob?'実物写真':view.kind||((remote&&!oldPic)?'参考写真':'実物写真');
   panel.innerHTML=btn('AI画像生成プロンプトを表示','image-ai')+'<div class="ai-guide stack" hidden><p>① 指示文をコピー → ② ChatGPTを開いて貼り付け・送信 → ③ 生成画像のURLを貼り付けるか、画像を保存して登録</p>'+area('画像生成プロンプト（編集できます）',id('prompt'),imagePrompt(r))+'<div class="chips">'+btn('プロンプトをコピー','image-prompt-copy','','primary')+chatGPTLink+'</div><small class="ai-copy-status" role="status" aria-live="polite"></small><small>生成した画像を選択すると「AI生成画像」として登録されます。元の写真は保存を確定するまで変更されません。</small></div>'
     +'<div class="stack">'+input('AI生成画像のURL',id('ai-url'),'','url','placeholder="https://…"')+btn('AI画像URLを取り込む','image-ai-url','','primary')+'<small>画像そのもののURLを使用してください。ChatGPTの会話・共有リンクや期限切れURLは取り込めない場合があります。端末保存を優先し、不可の場合は画像URLで登録できます。</small><small class="ai-url-status" role="status" aria-live="polite"></small></div>'
+    +'<div class="stack">'+input('レシピ掲載サイトのURL',id('page-url'),r.source?.url??view.sourceURL??'','url','placeholder="https://…"')+btn('サイトから料理画像を取得','image-page-fetch','','primary')+'<small class="page-status" role="status" aria-live="polite"></small><div class="page-fallback stack" hidden><p>サイトの制限などで直接取得できない場合は、ChatGPTに掲載画像の直接URLを調べてもらえます。</p>'+area('画像URL取得プロンプト',id('page-prompt'),'')+'<div class="chips">'+btn('取得プロンプトをコピー','image-page-copy')+chatGPTLink+'</div>'+input('取得した画像の直接URL',id('site-image-url'),'','url')+btn('サイト参考画像として取り込む','image-site-url','','primary')+'</div></div>'
+    +'<div class="chips">'+btn('生成画像を貼り付け','image-ai-paste')+'</div>'
     +input('写真ライブラリから選択',id('file'),'','file','accept="'+formats+'"')
     +'<details><summary>その他の取り込み方法</summary><div class="stack">'+input('ファイルから選択',id('disk'),'','file','accept="'+formats+'"')
     +input('カメラで撮影',id('camera'),'','file','accept="image/*" capture="environment"')+btn('画像を貼り付け','image-paste')
@@ -72,7 +74,7 @@ export function bindPhotoPanel(index,r,initialBlob){
       const url=webURL(c?.url);if(!url)continue;
       const button=document.createElement('button'),thumb=new Image();
       button.type='button';button.title=c.label||'サイト画像';thumb.alt=button.title;thumb.referrerPolicy='no-referrer';thumb.src=url;thumb.onerror=()=>button.hidden=true;
-      button.append(thumb);button.onclick=()=>setRemote(url);list.append(button)
+      button.append(thumb);button.onclick=()=>{setRemote(url);el('source').value=candidateSource;el('site').value=candidateSite;status.textContent='サイト参考画像を選択しました。保存で確定します。'};list.append(button)
     }
   }
   async function choose(f,camera=false){
@@ -89,23 +91,62 @@ export function bindPhotoPanel(index,r,initialBlob){
   for(const k of ['x','y','z','kind','site','source','cache'])el(k).oninput=()=>{dirty=true;paint()};
   const action=(name,fn)=>{const b=root.querySelector('[data-act="image-'+name+'"]');if(b)b.onclick=e=>{e.stopPropagation();fn()}};
   action('none',()=>{setRemote('');el('url').value='';paint()});
-  action('paste',async()=>{try{for(const item of await navigator.clipboard.read()){
+  async function pasteImage(asAI=false){if(asAI)ai=true;try{for(const item of await navigator.clipboard.read()){
     const t=item.types.find(t=>t.startsWith('image/'));if(t){await choose(await item.getType(t));return}
-  }}catch{}status.textContent='画像をコピーし、この枠に貼り付けてください。'});
-  action('fetch',async()=>{const token=seq;try{
-    const fresh=await fetchRecipe(r.source?.url||view.sourceURL);
-    if(!root.isConnected||token!==seq)return;
-    candidates=fresh.imageCandidates;showCandidates();status.textContent=candidates.length?'使う画像を選択してください。':'画像候補がありません。AI生成や手動追加を利用できます。'
-  }catch{status.textContent='直接取得できません。AI生成や手動追加を利用できます。'}});
-  const urlStatus=root.querySelector('.ai-url-status');
-  action('ai-url',async()=>{
-    const url=webURL(el('ai-url').value);
-    if(!url){urlStatus.textContent='有効な画像URL（https:// または http://）を入力してください。';return}
-    const parsed=new URL(url);
-    if((parsed.hostname==='chatgpt.com'||parsed.hostname==='chat.openai.com'||parsed.hostname==='www.chatgpt.com')&&/^\/(?:share|c|g|s)(?:\/|$)/.test(parsed.pathname)){
-      urlStatus.textContent='これはChatGPTの会話・共有ページです。画像そのもののURLをコピーするか、画像を保存して写真ライブラリから選択してください。';return;
+  }}catch{}status.textContent='画像をコピーし、この枠に貼り付けるか、写真ライブラリから選択してください。';}
+  action('paste',()=>pasteImage());action('ai-paste',()=>pasteImage(true));
+  const pageStatus=root.querySelector('.page-status'),pageFallback=root.querySelector('.page-fallback');
+  function isChatPage(url){
+    const u=new URL(url);
+    return ['chatgpt.com','chat.openai.com','www.chatgpt.com'].includes(u.hostname)&&!u.pathname.startsWith('/backend-api/');
+  }
+  function pagePrompt(url){
+    return '次の公開レシピページを開き、利用条件に従って、対象の完成料理写真そのものの直接URLを確認してください。料理名：'+r.name+'\\nページURL：'+url+'\\nRecipe.image、OGP、対象の動画サムネイルを確認し、投稿者写真、ロゴ、広告を除外してください。確認できた画像ファイルのhttps URLを1行のみ返してください。会話の共有URLやページURL、推測したURLは返さないでください。確認できない場合は取得不可と答えてください。';
+  }
+  async function fetchPage(raw){
+    const url=webURL(raw);
+    if(!url){pageStatus.textContent='有効な掲載ページURLを入力してください。';return}
+    if(isChatPage(url)){
+      pageStatus.textContent='ChatGPTの会話・共有URLから画像本体は直接取得できません。生成画像をコピーして「生成画像を貼り付け」、または写真ライブラリから選択してください。';
+      pageFallback.hidden=true;return;
     }
-    const token=++seq;loading=true;urlStatus.textContent='画像を確認しています…';
+    const token=++seq;loading=true;pageStatus.textContent='ページから料理画像を探しています…';pageFallback.hidden=true;
+    el('page-prompt').value=pagePrompt(url);
+    try{
+      const fresh=await fetchRecipe(url);
+      if(!root.isConnected||token!==seq)return;
+      candidates=fresh.imageCandidates||[];candidateSource=fresh.source?.url||url;candidateSite=fresh.source?.description||new URL(url).hostname;showCandidates();
+      if(candidates.length){
+        pageStatus.textContent=candidates.length+'件の画像候補を取得しました。上の画像候補から料理写真を選んでください。';
+        root.querySelector('.candidate-list').scrollIntoView({block:'nearest'});
+      }else{
+        pageStatus.textContent='料理画像を確認できませんでした。下のChatGPT連携を利用してください。';
+      }
+      pageFallback.hidden=false;
+    }catch{
+      if(!root.isConnected||token!==seq)return;
+      pageStatus.textContent='このサイトは直接読み込めないか、アクセスが制限されています。下のChatGPT連携で画像URLを取得できます。';
+      pageFallback.hidden=false;
+    }finally{if(token===seq)loading=false}
+  }
+  action('fetch',()=>fetchPage(el('page-url').value||r.source?.url||view.sourceURL));
+  action('page-fetch',()=>fetchPage(el('page-url').value));
+  action('page-copy',async()=>{
+    const prompt=el('page-prompt').value.trim();
+    if(!prompt)return;
+    try{await navigator.clipboard.writeText(prompt);pageStatus.textContent='コピーしました。ChatGPTに貼り付け、回答の画像URLを下へ貼り付けてください。'}
+    catch{el('page-prompt').focus();el('page-prompt').select();pageStatus.textContent='選択された指示文を手動でコピーしてください。'}
+  });
+  const urlStatus=root.querySelector('.ai-url-status');
+  async function importImageURL(raw,asAI=true){
+    const feedback=asAI?urlStatus:pageStatus;
+    const url=webURL(raw);
+    if(!url){feedback.textContent='有効な画像URL（https:// または http://）を入力してください。';return}
+    const parsed=new URL(url);
+    if(isChatPage(url)){
+      feedback.textContent='これはChatGPTの会話・共有ページです。画像そのもののURLをコピーするか、画像を保存して写真ライブラリから選択してください。';return;
+    }
+    const token=++seq;loading=true;feedback.textContent='画像を確認しています…';
     const valid=()=>token===seq&&root.isConnected;
     try{
       let photo=null;
@@ -115,7 +156,7 @@ export function bindPhotoPanel(index,r,initialBlob){
         const type=response.headers.get('content-type')||'';
         const size=Number(response.headers.get('content-length'));
         if(!/^image\//i.test(type)||size>30e6)throw Error('画像ではありません');
-        photo=await compressed(await response.blob());
+        if(asAI)photo=await compressed(await response.blob());
       }catch{}
       if(!valid())return;
       if(!photo){
@@ -125,18 +166,20 @@ export function bindPhotoPanel(index,r,initialBlob){
           probe.onload=()=>{clearTimeout(timer);probe.naturalWidth?resolve():reject(Error('画像ではありません'))};
           probe.onerror=()=>{clearTimeout(timer);reject(Error('画像URLを読み込めません'))};
           probe.src=url;
-        });
+        }
+  action('ai-url',()=>importImageURL(el('ai-url').value,true));
+  action('site-url',()=>importImageURL(el('site-image-url').value,false));
         if(!valid())return;
-        if(!confirm('画像は表示できますが、端末に保存できません。URLで登録しますか？ 期限切れの場合は表示できなくなります。')){
-          urlStatus.textContent='画像を保存して写真ライブラリから選択すると、端末内で保持できます。';return;
+        if(asAI&&!confirm('画像は表示できますが、端末に保存できません。URLで登録しますか？ 期限切れの場合は表示できなくなります。')){
+          feedback.textContent='画像を保存して写真ライブラリから選択すると、端末内で保持できます。';return;
         }
       }
       if(!valid())return;
-      dirty=true;ai=true;blob=photo;remote=photo?'':url;local(photo);
-      el('url').value=remote;el('cache').checked=false;el('kind').value='AI生成画像';el('source').value='';el('site').value='AI生成';
-      paint();urlStatus.textContent=photo?'画像を取り込みました。保存すると端末内に保持されます。':'画像URLを取り込みました。リンクが有効な間は表示できます。';
+      dirty=true;ai=asAI;blob=photo;remote=photo?'':url;local(photo);
+      el('url').value=remote;el('cache').checked=false;el('kind').value=asAI?'AI生成画像':'参考写真';el('source').value=asAI?'':webURL(el('page-url').value);el('site').value=asAI?'AI生成':(el('source').value?new URL(el('source').value).hostname:'');
+      paint();feedback.textContent=photo?'画像を取り込みました。保存すると端末内に保持されます。':'画像URLを取り込みました。リンクが有効な間は表示できます。';
     }catch{
-      if(valid())urlStatus.textContent='画像を取得できませんでした。共有ページ・期限切れ・アクセス制限の可能性があります。画像を保存して写真ライブラリから選択してください。';
+      if(valid())feedback.textContent='画像を取得できませんでした。共有ページ・期限切れ・アクセス制限の可能性があります。画像を保存して写真ライブラリから選択してください。';
     }finally{if(token===seq)loading=false}
   });
   const aiGuide=root.querySelector('.ai-guide'),aiStatus=aiGuide.querySelector('.ai-copy-status');

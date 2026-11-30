@@ -1,3 +1,5 @@
+import {duplicate,fetchRecipe,webURL} from './external.mjs';
+import {compressed} from './photos.mjs';
 import {S,h,$,val,nval,btn,input,select,area,check,ck,modal,close,notice,refresh,go,setting,copy,section,empty} from './ui.mjs';
 import {adjust,convert,norm,recipe,parseImport,fields,ratings,uid,signature,today} from './core.mjs';
 import {write,saveBatch} from './db.mjs';
@@ -65,17 +67,30 @@ function contents(){
 }
 export function editor(){
   init();
-  return '<h1>レシピ登録</h1><div class="chips">'+btn('手動入力','mode','manual',d.mode==='manual'?'active':'')
-    +btn('AI JSON・ファイル','mode','json',d.mode==='json'?'active':'')
+  return '<h1>レシピ登録</h1><div class="chips">'+btn('URL登録','mode','url',d.mode==='url'?'active':'')+btn('手動登録','mode','manual',d.mode==='manual'?'active':'')
+    +btn('AI登録','mode','json',d.mode==='json'?'active':'')
     +btn('食材マスター','foods')
     +btn('下書きを破棄','discard')+'</div>'
-    +section(d.mode==='manual'?(d.edit?'レシピを編集':'材料と作り方'):'JSONを取り込む','<div class="panel">'+(d.mode==='manual'?contents():'<div class="stack">'+btn('ChatGPT用プロンプトをコピー','prompt')+area('JSONを貼り付け','raw',d.raw)
+    +section(d.mode==='manual'?(d.edit?'レシピを編集':'材料と作り方'):d.mode==='url'?'レシピサイトから取得':'JSONを取り込む','<div class="panel">'+(d.mode==='url'?urlPanel():d.mode==='manual'?contents():'<div class="stack">'+btn('ChatGPT用プロンプトをコピー','prompt')+area('JSONを貼り付け','raw',d.raw)
     +input('JSONファイル','jsonfile','','file','accept=".json,application/json"')
     +btn('取込内容を確認','preview','','primary')+'</div>')+'</div>')
 }
 const split=v=>v.split(/[,、]/).map(s=>s.trim()).filter(Boolean);
+function urlPanel(){
+  const r=d.extracted;
+  return '<div class="stack">'+input('レシピページのURL','page-url',d.url,'url')+btn('取得する','url-fetch','','primary')+'<small>掲載サイトの利用条件に従ってください。公開ページが直接取得を許可する場合に読み込みます。</small>'
+    +(d.error?'<p role="status">'+h(d.error)+'</p>':'')
+    +(r?'<h3>'+h(r.name)+'</h3><p>'+h(r.source.description)+' ／ 材料 '+r.ingredients.length+'件 ／ 工程 '+r.steps.length+'件</p>'
+      +(r.photoInfo.url?'<img style="max-width:100%;max-height:160px" referrerpolicy="no-referrer" src="'+h(r.photoInfo.url)+'" alt="サイトの代表画像">':'')
+      +input('掲載人数を確認（'+(r.published.yieldText||'記載なし')+'）','import-serv',r.servings,'number','step="any" min=".01"')
+      +'<p>掲載栄養値　'+(Object.entries(r.published.values).map(([k,v])=>fields[k]+' '+v+(k==='kcal'?'kcal':'g')).join(' ／ ')||'記載なし')+'</p>'
+      +select('掲載栄養値の対象（'+(r.published.size||'単位記載なし')+'）','import-basis',[['unknown','基準不明・計算に使用しない'],['portion','1人前'],['total','レシピ全量']],r.published.basis)
+      +btn('内容を編集して登録','url-use','','primary'):'')
+    +btn('ChatGPT用の抽出文をコピーしてAI登録へ','url-ai')+'</div>'
+}
 function capture(){
   if(!d)return;
+  if($('page-url')){if(d.url!==val('page-url')){d.extracted=null;d.error=''}d.url=val('page-url');return}
   if($('raw')){
     d.raw=val('raw');
     return
@@ -106,16 +121,6 @@ function updateTotals(){
   if($('ecost'))$('ecost').value='';
   if($('esource'))$('esource').value=r.nutrition.source;
 }
-async function photo(file){
-  if(!file||file.size>30e6||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('JPEG・PNG・WebP（30MB以内）を選択してください');
-  const img=await createImageBitmap(file,{imageOrientation:'from-image'});
-  const f=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');
-  c.width=Math.max(1,Math.round(img.width*f));
-  c.height=Math.max(1,Math.round(img.height*f));
-  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-  img.close();
-  return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('画像を変換できません')),'image/jpeg',.84))
-}
 export function bindEditor(){
   const panel=$('app');
   panel.oninput=e=>{
@@ -133,7 +138,7 @@ export function bindEditor(){
   };
   if($('epic'))$('epic').onchange=async e=>{
     try{
-      pendingPhoto=await photo(e.target.files[0]);
+      pendingPhoto=await compressed(e.target.files[0]);
       $('picstatus').textContent='写真を選択済み'
     }catch(e){
       notice(e.message)
@@ -149,6 +154,25 @@ export function bindEditor(){
 }
 let batch;
 export async function editAction(a,id){
+  if(a==='url-fetch'){
+    capture();d.extracted=null;d.error='';const url=webURL(d.url);if(!url)throw Error('有効なURLを入力してください');
+    try{d.extracted=await fetchRecipe(url)}catch{d.error='直接取得できませんでした。下のボタンでURLを含む抽出文をコピーし、AI登録に進めます。'}
+    await flushDraft();S.draw();return true
+  }
+  if(a==='url-ai'){
+    capture();const url=webURL(d.url);if(!url)throw Error('有効なURLを入力してください');
+    d.mode='json';await flushDraft();S.draw();
+    await copy('出典 '+url+' の利用条件に従い、取得可能な料理情報をrecipe-lab-v1 JSONで返してください。アクセス不能なら推測しない。name,servings,ingredients[{name,amount,unit}],steps[{instruction}],source:{url,description},photoInfo:{url,sourceURL,site,kind:"参考写真",remote:true}を含める。掲載栄養値を優先し、nutritionはレシピ全量に換算。kcal,protein,fat,carbohydrate,sugar,fiber,salt。不明はnull。');return true
+  }
+  if(a==='url-use'){
+    capture();const r=d.extracted;if(!r)throw Error('URLを再取得してください');const servings=nval('import-serv');if(!(servings>0))throw Error('人数を指定してください');
+    if((d.r.name||d.edit)&&!confirm('取得結果で手動登録の下書きを置き換えますか？'))return true;
+    const basis=val('import-basis');r.servings=servings;r.published.basis=basis;
+    r.nutrition={source:r.source.description,calculationStatus:basis==='unknown'?'unknown':'reported'};
+    if(basis!=='unknown')for(const [k,v] of Object.entries(r.published.values))r.nutrition[k]=v*(basis==='portion'?servings:1);
+    if(!r.ingredients.length)r.ingredients=blank().ingredients;if(!r.steps.length)r.steps=blank().steps;
+    d.r=r;d.mode='manual';d.edit=false;pendingPhoto=undefined;await flushDraft();S.draw();return true
+  }
   if(a==='apply-master'){
     capture();
     const r=d.r;
@@ -214,7 +238,7 @@ export async function editAction(a,id){
     let dup=0;
     const html=batch.map((b,i)=>{
       if(b.error)return '<p>'+h(b.error)+'</p>';
-      const r=b.r,old=known.find(x=>x.id===r.id||signature(x)===signature(r));
+      const r=b.r,old=known.find(x=>x.id===r.id)??known.find(x=>duplicate(x,r));
       known.push(r);
       if(old)dup++;
       return '<fieldset><legend>'+h(r.name)+'</legend><p>'+r.servings+'人分 ／ '+r.ingredients.length+'材料 ／ '+r.steps.length+'工程</p><p>'
@@ -225,9 +249,9 @@ export async function editAction(a,id){
     return true
   }
   if(a==='save-import'){
-    const rows=batch.flatMap((b,i)=>b.r?[{r:b.r,mode:val('dup'+i)||'skip',expected:d.edit&&d.mode==='manual'&&val('dup'+i)==='update'?d.r.revision:undefined}]:[]);
+    const rows=batch.flatMap((b,i)=>b.r?[{r:b.r,preservePersonal:!d.edit,mode:val('dup'+i)||'skip',expected:d.edit&&d.mode==='manual'&&val('dup'+i)==='update'?d.r.revision:undefined}]:[]);
     const extras=[['drafts','delete','editor']];
-    if(d.mode==='manual'&&pendingPhoto)rows[0].photo=pendingPhoto;
+    if(d.mode==='manual'&&pendingPhoto){rows[0].photo=pendingPhoto;rows[0].r.photoInfo={kind:'実物写真',remote:false}}
     await saveQueue;
     await saveBatch(rows,extras);
     d=undefined;

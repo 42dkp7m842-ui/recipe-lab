@@ -1,3 +1,5 @@
+import {photoDialog,savePhoto} from './photos.mjs';
+import {sourceLink} from './external.mjs';
 import {S,h,$,val,nval,ck,btn,input,select,area,check,modal,close,notice,refresh,copy,section,empty,setting,pref,change,art,link,go,current,live} from './ui.mjs';
 import {fields,ratings,fmt,scale,adjust,uid,today,amountText,copyMeal,remaining,convert,norm,foodName} from './core.mjs';
 import {saveBatch,write} from './db.mjs';
@@ -17,12 +19,12 @@ export function detail(){
   if(!r||r.deletedAt)return empty('レシピが見つかりません。');
   const logs=S.data.cookLogs.filter(l=>l.recipeId===r.id);
   return link('一覧へ戻る','recipes')+'<div class="section"><small>'+h(r.category.join(' ／ '))+'</small><h1>'+h(r.name)+'</h1></div>'
-    +art(r,true)+'<div class="chips section">'
+    +'<button class="photo-edit" data-act="photo-edit" aria-label="写真を登録・変更">'+art(r,true)+'</button>'+(sourceLink(r)?'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+h(sourceLink(r))+'">'+h(r.source.description||'出典サイト')+'を開く</a>':'')+'<div class="chips section">'
     +btn('調理開始・再開','start-cook','','primary')
     +btn('カロミルコピー','calcopy')
     +btn(r.favorite?'お気に入り済み':'お気に入り','favorite',r.id)
     +btn('献立に追加','plan-new',r.id)+'</div>'
-    +section('栄養成分',nutrition(r))
+    +section('栄養成分',nutrition(r),btn('栄養補完プロンプト','nut-prompt'))
     +'<p class="meta">1食の原価 '+(r.costJPY!=null?fmt(r.costJPY/r.servings)+'円':r.costSubtotal!=null?'既知分 '+fmt(r.costSubtotal/r.servings)+'円 ／ 未計測 '+h(r.costMissing)+'材料':'未計測')+'</p>'
     +section('材料','<div class="panel">'+input('表示人数（基準 '+r.servings+'人分）','serv',S.portions,'number','min=".01" step="any"')+'<small>調理時間 '
     +h(r.cookingTimeMinutes??'不明')+'分 ／ '
@@ -85,7 +87,10 @@ export function tick(){
 }
 export async function detailAction(a,id){
   const r=current(id||S.id);
-  if(a==='favorite'){
+  if(a==='photo-edit')photoDialog(current());
+ else if(a==='photo-save')await savePhoto();
+ else if(a==='nut-prompt')await copy('次のレシピの未計測栄養素を根拠付きで推定し、既存の掲載値は維持してください。推定はestimated:true、根拠不足はnull。nutritionは基準人数分の全量。recipe-lab-v1 JSONのみ。\n'+JSON.stringify(working()));
+ else if(a==='favorite'){
     await saveBatch([{r:{...r,favorite:!r.favorite},mode:'update',expected:r.revision}]);
     await refresh();
     S.draw()
@@ -137,7 +142,7 @@ export async function detailAction(a,id){
   }
  else if(a==='remove-photo'){
     if(confirm('このレシピの写真を削除しますか？')){
-      await write(S.data.images.filter(x=>x.recipeId===S.id).map(x=>['images','delete',x.id]));
+      await saveBatch([{r:{...current(),photoInfo:null},mode:'update',expected:current().revision}],S.data.images.filter(x=>x.recipeId===S.id).map(x=>['images','delete',x.id]));
       await refresh();
       S.draw()
     }

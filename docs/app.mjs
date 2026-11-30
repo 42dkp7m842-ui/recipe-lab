@@ -42,6 +42,11 @@ function draw(){
     go('recipes')
   }
 }
+document.addEventListener('error',event=>{
+  const img=event.target;if(img?.matches?.('img[data-recipe-photo]')&&!img.src.endsWith('/assets/dish.svg')){
+    img.src='./assets/dish.svg';img.style.transform='none';img.nextElementSibling.textContent='写真を表示できません・詳細で変更'
+  }
+},true);
 S.draw=draw;
 let busy=false;
 document.addEventListener('click',async e=>{

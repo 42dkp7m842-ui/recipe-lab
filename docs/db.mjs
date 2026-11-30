@@ -1,3 +1,4 @@
+import {duplicate} from './external.mjs';
 import {recipe,today,uid,signature} from './core.mjs';
 export const stores=['recipes','foods','images','cookLogs','mealPlans','pantry','shoppingLists','revisions','settings','drafts'];
 let db;
@@ -39,15 +40,19 @@ export async function saveBatch(rows,extra=[]){
   const t=db.transaction([...new Set(['recipes','revisions',...(rows.some(row=>row.photo)?['images']:[]),...extra.map(x=>x[0])])],'readwrite'),end=done(t);
   try{
     const rs=t.objectStore('recipes'),existing=await req(rs.getAll());
-    for(const {r:input,mode='skip',expected,photo} of rows){
+    for(const {r:input,mode='skip',expected,photo,preservePersonal} of rows){
       let r=structuredClone(input);
-      const prev=existing.find(x=>x.id===r.id)??existing.find(x=>signature(x)===signature(r));
+      const prev=existing.find(x=>x.id===r.id)??existing.find(x=>duplicate(x,r));
       if(prev&&mode==='skip')continue;
       if(expected!=null&&expected!==(prev?.revision??0))throw Error('別の画面で変更されました。読み込み直してください');
       if(prev&&mode==='copy')r.id=uid();
       const old=prev&&mode==='update'?prev:null;
       if(old){
         r.id=old.id;
+        if(preservePersonal){
+          for(const key of ['rating','favorite','deletedAt'])if(key in old)r[key]=old[key];
+          if(!photo)r.photoInfo=old.photoInfo;
+        }
         t.objectStore('revisions').add({id:uid(),recipeId:old.id,snapshot:old,createdAt:new Date().toISOString()})
       }
       r.createdAt=old?.createdAt??r.createdAt??today();
@@ -120,7 +125,7 @@ export async function validateBackup(v){
       }
       if(s==='settings')validateSetting(x);
       if(s==='shoppingLists'&&(x.checked!=null&&(!Array.isArray(x.checked)||x.checked.some(k=>typeof k!=='string'))||x.manual!=null&&(!Array.isArray(x.manual)||x.manual.some(i=>!i||typeof i.name!=='string'||typeof i.unit!=='string'))))throw Error('買い物データが不正です');
-      if(s==='drafts'&&x.id==='editor'&&(!x.payload||!['json','manual'].includes(x.payload.mode)||!Array.isArray(x.payload.r?.ingredients)||!Array.isArray(x.payload.r?.steps)||!x.payload.r.nutrition||!x.payload.r.rating))throw Error('下書きの形式が不正です');
+      if(s==='drafts'&&x.id==='editor'&&(!x.payload||!['json','manual','url'].includes(x.payload.mode)||!Array.isArray(x.payload.r?.ingredients)||!Array.isArray(x.payload.r?.steps)||!x.payload.r.nutrition||!x.payload.r.rating))throw Error('下書きの形式が不正です');
       if(s==='images'){
         if(typeof x.data!=='string'||!/^data:image\/(jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(x.data))throw Error('画像の形式が不正です');
         const [head,b64]=x.data.split(',');

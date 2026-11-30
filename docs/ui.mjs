@@ -1,3 +1,4 @@
+import {webURL} from './external.mjs';
 import {all,write} from './db.mjs';
 export const S={data:{},f:{},page:1,portions:1,amounts:{},basis:'portion',scroll:0};
 export const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -72,11 +73,16 @@ let urls=new Map();
 export function art(r,detail=false){
   const pic=S.data.images.find(x=>x.recipeId===r.id);
   let src='./assets/dish.svg';
-  if(pic){
+  const info=r.photoInfo??{},external=webURL(info.url);
+  if(pic&&!info.remote){
     if(!urls.has(pic.id))urls.set(pic.id,URL.createObjectURL(pic.blob));
     src=urls.get(pic.id)
-  }
-  return '<div class="'+(detail?'detailart':'art')+'"><img alt="'+(pic?h(r.name):'料理の線画')+'" loading="lazy" src="'+src+'">'+(pic?'':'<small>'+h(r.category.at(-1)??'レシピ')+' ／ 写真未登録</small>')+'</div>'
+  }else if(external)src=external;
+  const label=src==='./assets/dish.svg'?'写真未登録':info.kind??'実物写真';
+  const pos=(k,def,max)=>Number.isFinite(info[k])?Math.max(0,Math.min(max,info[k])):def;
+  const position=pos('x',50,100)+'% '+pos('y',50,100)+'%';
+  return '<div class="'+(detail?'detailart':'art')+'"><img referrerpolicy="no-referrer" data-recipe-photo alt="'+h(r.name)+'" loading="lazy" src="'+h(src)+'" style="object-position:'+position+';transform-origin:'+position+';transform:scale('+Math.max(1,pos('zoom',100,250)/100)+')"><small>'+h(label)+'</small></div>'
+
 }
 export function clearImages(){
   for(const u of urls.values())URL.revokeObjectURL(u);

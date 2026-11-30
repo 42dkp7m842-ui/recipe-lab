@@ -71,11 +71,20 @@ export function editor(){
     +btn('AI登録','mode','json',d.mode==='json'?'active':'')
     +btn('食材マスター','foods')
     +btn('下書きを破棄','discard')+'</div>'
-    +section(d.mode==='manual'?(d.edit?'レシピを編集':'材料と作り方'):d.mode==='url'?'レシピサイトから取得':'JSONを取り込む','<div class="panel">'+(d.mode==='url'?urlPanel():d.mode==='manual'?contents():'<div class="stack">'+btn('ChatGPT用プロンプトをコピー','prompt')+chatGPTLink+area('JSONを貼り付け','raw',d.raw)
+    +section(d.mode==='manual'?(d.edit?'レシピを編集':'材料と作り方'):d.mode==='url'?'レシピサイトから取得':'JSONを取り込む','<div class="panel">'+(d.mode==='url'?urlPanel():d.mode==='manual'?contents():'<div class="stack">'+(d.url?'<small>出典：'+h(d.url)+'</small>':'')
+    +'<p>① 指示文をコピーしChatGPTへ送信 → ② ChatGPTの回答のJSONをコピー → ③ ここに貼り付けて確認</p>'
+    +btn(d.url?'URLの抽出指示文をコピー':'ChatGPT用プロンプトをコピー','prompt')+chatGPTLink
+    +area('ChatGPTの回答JSON（指示文ではありません）','raw',d.raw)
+    +(d.jsonError?'<p role="alert">'+h(d.jsonError)+'</p>':'')
+    +btn('貼り付け欄をクリア','clear-json')
     +input('JSONファイル','jsonfile','','file','accept=".json,application/json"')
     +btn('取込内容を確認','preview','','primary')+'</div>')+'</div>')
 }
 const split=v=>v.split(/[,、]/).map(s=>s.trim()).filter(Boolean);
+function urlPrompt(url){
+  return '以下のURLを開き、掲載サイトの利用条件に従って確認できるレシピ情報を抽出してください。出典URL：'+url+
+    '\n回答はrecipe-lab-v1の有効なJSONオブジェクト1個のみ。説明やMarkdownは付けない。schema:"recipe-lab-v1", schemaVersion:1, name, servings（正の数）, ingredients（name, amount:数値またはnull, unit:文字列）, steps（instruction）, cookingTimeMinutes, source（url,description）, photoInfo（url,sourceURL,site,kind:"参考写真",remote:true）, nutritionBasis:"recipeTotal", nutrition（kcal,protein,fat,carbohydrate,sugar,fiber,salt）を含める。掲載栄養値を優先し、全量へ換算。栄養値はkcal以外g。不明はnull、推測で補わない。閲覧不能または料理名・人数・材料・工程を確認できない場合は、{"error":"確認できなかった理由"} のJSONのみを返す。';
+}
 function urlPanel(){
   const r=d.extracted;
   return '<div class="stack">'+input('レシピページのURL','page-url',d.url,'url')+btn('取得する','url-fetch','','primary')+'<small>掲載サイトの利用条件に従ってください。公開ページが直接取得を許可する場合に読み込みます。</small>'
@@ -86,13 +95,13 @@ function urlPanel(){
       +'<p>掲載栄養値　'+(Object.entries(r.published.values).map(([k,v])=>fields[k]+' '+v+(k==='kcal'?'kcal':'g')).join(' ／ ')||'記載なし')+'</p>'
       +select('掲載栄養値の対象（'+(r.published.size||'単位記載なし')+'）','import-basis',[['unknown','基準不明・計算に使用しない'],['portion','1人前'],['total','レシピ全量']],r.published.basis)
       +btn('内容を編集して登録','url-use','','primary'):'')
-    +btn('ChatGPT用の抽出文をコピーしてAI登録へ','url-ai')+chatGPTLink+'</div>'
+    +btn('ChatGPTで取得する（指示文をコピー）','url-ai')+chatGPTLink+'</div>'
 }
 function capture(){
   if(!d)return;
   if($('page-url')){if(d.url!==val('page-url')){d.extracted=null;d.error=''}d.url=val('page-url');return}
   if($('raw')){
-    d.raw=val('raw');
+    if(d.raw!==val('raw')){d.raw=val('raw');d.jsonError='';}
     return
   }
   if(!$('ename'))return;
@@ -148,7 +157,7 @@ export function bindEditor(){
     const f=e.target.files[0];
     if(!f)return;
     if(f.size>10e6)return notice('10MBまでです');
-    $('raw').value=d.raw=await f.text();
+    $('raw').value=d.raw=await f.text();d.jsonError='';
     await flushDraft()
   }
 }
@@ -156,13 +165,15 @@ let batch;
 export async function editAction(a,id){
   if(a==='url-fetch'){
     capture();d.extracted=null;d.error='';const url=webURL(d.url);if(!url)throw Error('有効なURLを入力してください');
-    try{d.extracted=await fetchRecipe(url)}catch{d.error='直接取得できませんでした。下のボタンでURLを含む抽出文をコピーし、AI登録に進めます。'}
+    try{d.extracted=await fetchRecipe(url)}catch{d.error='サイトからの直接取得が許可されていないか、取得に失敗しました。ChatGPT経由で登録できます。'}
     await flushDraft();S.draw();return true
   }
   if(a==='url-ai'){
     capture();const url=webURL(d.url);if(!url)throw Error('有効なURLを入力してください');
-    d.mode='json';await flushDraft();S.draw();
-    await copy('出典 '+url+' の利用条件に従い、取得可能な料理情報をrecipe-lab-v1 JSONで返してください。アクセス不能なら推測しない。name,servings,ingredients[{name,amount,unit}],steps[{instruction}],source:{url,description},photoInfo:{url,sourceURL,site,kind:"参考写真",remote:true}を含める。掲載栄養値を優先し、nutritionはレシピ全量に換算。kcal,protein,fat,carbohydrate,sugar,fiber,salt。不明はnull。',true);return true
+    if(/^(出典|指定した料理|次のレシピ|以下のURL)/.test((d.raw??'').trim()))d.raw='';
+    d.jsonError='';d.mode='json';S.draw();
+    await copy(urlPrompt(url),true);
+    await flushDraft();return true
   }
   if(a==='url-use'){
     capture();const r=d.extracted;if(!r)throw Error('URLを再取得してください');const servings=nval('import-serv');if(!(servings>0))throw Error('人数を指定してください');
@@ -200,7 +211,17 @@ export async function editAction(a,id){
     notice('既知原価 '+Math.round(total)+'円 ／ 未計測 '+missing+'材料');
     return true
   }
+  if(a==='clear-json'){
+    capture();
+    if(!d.raw||confirm('貼り付け欄だけをクリアしますか？')){
+      d.raw='';d.jsonError='';S.draw();await flushDraft()
+    }
+    return true
+  }
   if(a==='prompt'){
+    capture();
+    const url=webURL(d.url);
+    if(url){await copy(urlPrompt(url),true);return true}
     await copy('指定した料理のみを recipe-lab-v1 / schemaVersion:1 のJSONで出力。idは指定値かnull、name、servingsは正の基準人数。ingredientsにname,amount,unit,optional,nutrition（使用量の成分）、stepsにinstruction,durationSeconds。nutritionBasisはrecipeTotal、nutritionは全量のkcal/protein/fat/carbohydrate/sugar/fiber/salt、kcal以外g。不明null、確認済みゼロのみ0、概算estimated:true、根拠source。category,tags,任意評価rating、全量costJPYを含め、推測で埋めない。JSONのみ。',true);
     return true
   }
@@ -233,7 +254,10 @@ export async function editAction(a,id){
   if(a==='preview'){
     capture();
     await flushDraft();
-    batch=d.mode==='json'?parseImport(d.raw):[{r:recipe(d.r)}];
+    if(d.mode==='json'){
+      try{batch=parseImport(d.raw);d.jsonError=''}
+      catch(err){batch=undefined;d.jsonError=err.message;S.draw();await flushDraft();return true}
+    }else batch=[{r:recipe(d.r)}];
     const known=[...S.data.recipes];
     let dup=0;
     const html=batch.map((b,i)=>{

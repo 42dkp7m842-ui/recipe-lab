@@ -52,6 +52,8 @@ export async function saveBatch(rows,extra=[]){
         if(preservePersonal){
           for(const key of ['rating','favorite','deletedAt'])if(key in old)r[key]=old[key];
           if(!photo&&!photoChanged)r.photoInfo=old.photoInfo;
+          if(r.costBreakdown==null&&old.costBreakdown!=null&&signature(r)===signature(old))r.costBreakdown=old.costBreakdown;
+          if(r.costJPY==null&&old.costJPY!=null&&signature(r)===signature(old))r.costJPY=old.costJPY;
         }
         t.objectStore('revisions').add({id:uid(),recipeId:old.id,snapshot:old,createdAt:new Date().toISOString()})
       }

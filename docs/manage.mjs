@@ -1,6 +1,6 @@
 import {S,h,$,val,nval,ck,btn,input,select,area,check,modal,close,notice,refresh,commit,download,copy,section,empty,setting,pref,live,change,current,clearImages} from './ui.mjs';
 import {backup,validateBackup,restore,stores,saveBatch,write} from './db.mjs';
-import {fields,fmt,scale,uid,today,norm} from './core.mjs';
+import {fields,fmt,scale,uid,today,norm,totalCost} from './core.mjs';
 import {resetEditor} from './editor.mjs';
 const labels=['レシピ','食材','写真','調理履歴','献立','在庫','買い物','編集履歴','設定','下書き'];
 export function appearance(){
@@ -74,7 +74,7 @@ function analysis(){
     const valid=nums.filter(v=>v!=null);
     return {average:valid.length?valid.reduce((a,v)=>a+v,0)/valid.length:null,missing:nums.length-valid.length}
   };
-  return {count:logs.length,months,ingredients:Object.entries(freq).sort((a,b)=>b[1]-a[1]),cost:avg(logs.map(l=>l.snapshot.costJPY==null?null:l.snapshot.costJPY/l.snapshot.servings)),nutrition:Object.fromEntries(Object.keys(fields).map(k=>[k,avg(logs.map(l=>scale(l.snapshot,1)[k]))])),top:logs.filter(l=>l.ratings?.taste!=null).sort((a,b)=>b.ratings.taste-a.ratings.taste).slice(0,5).map(l=>({name:l.snapshot.name,value:l.ratings.taste})),logs:logs.map(l=>({date:l.date,name:l.snapshot.name,servings:l.servings,ratings:l.ratings,notes:l.notes}))}
+  return {count:logs.length,months,ingredients:Object.entries(freq).sort((a,b)=>b[1]-a[1]),cost:avg(logs.map(l=>totalCost(l.snapshot)==null?null:totalCost(l.snapshot)/l.snapshot.servings)),nutrition:Object.fromEntries(Object.keys(fields).map(k=>[k,avg(logs.map(l=>scale(l.snapshot,1)[k]))])),top:logs.filter(l=>l.ratings?.taste!=null).sort((a,b)=>b.ratings.taste-a.ratings.taste).slice(0,5).map(l=>({name:l.snapshot.name,value:l.ratings.taste})),logs:logs.map(l=>({date:l.date,name:l.snapshot.name,servings:l.servings,ratings:l.ratings,notes:l.notes}))}
 }
 export async function manageAction(a,id){
   if(a==='targets'){

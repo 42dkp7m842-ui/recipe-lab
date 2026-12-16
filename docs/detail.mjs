@@ -72,9 +72,10 @@ function costPanel(r){
 function costDialog(r){
  const c=r.costBreakdown??{};
  modal('調理原価（基準 '+r.servings+'人分）',input('原材料費の合計（円）','cost-raw',r.costJPY,'number','min="0" step="any"')+
+ '<details><summary>食材別原価（任意材料を除く）</summary>'+r.ingredients.map((i,n)=>input(i.name+(i.optional?'（任意）':'')+'・登録分量の円','cost-ing'+n,i.costJPY,'number','min="0" step="any"')).join('')+btn('食材マスターから価格を取得','cost-master')+btn('食材別原価を合計','cost-sum')+'</details>'+
  Object.entries(costKeys).map(([k,l])=>input(l+'（円）','cost-'+k,c[k],'number','min="0" step="any"')).join('')+
  input('完成重量（g）','cost-grams',c.finishedGrams,'number','min="0" step="any"')+
- '<details><summary>電気代の計算補助</summary>'+input('平均消費電力（W）','cost-watts',800,'number','min="0" step="any"')+input('使用時間（分）','cost-minutes',r.cookingTimeMinutes,'number','min="0" step="any"')+input('電力単価（円/kWh）','cost-rate',31,'number','min="0" step="any"')+btn('電気代に計算結果を入力','cost-calc')+'</details><small>平均消費電力は機種・加熱方式に合わせて変更してください。</small>'+btn('保存','cost-save','','primary'));
+ '<details><summary>電気代の計算補助</summary>'+input('平均消費電力（W）','cost-watts',800,'number','min="0" step="any"')+input('使用時間（分）','cost-minutes',r.cookingTimeMinutes,'number','min="0" step="any"')+input('電力単価（円/kWh）','cost-rate',31,'number','min="0" step="any"')+btn('電気代に計算結果を入力','cost-calc')+'</details><details><summary>ガス代の計算補助</summary>'+input('平均ガス消費量（m³/h）','cost-gas-rate',0.2,'number','min="0" step="any"')+input('使用時間（分）','cost-gas-min',r.cookingTimeMinutes,'number','min="0" step="any"')+input('ガス単価（円/m³）','cost-gas-unit',160,'number','min="0" step="any"')+btn('ガス代に計算結果を入力','cost-gas-calc')+'</details><details><summary>水道代の計算補助</summary>'+input('使用水量（L）','cost-liters',10,'number','min="0" step="any"')+input('上下水道単価（円/m³）','cost-water-unit',300,'number','min="0" step="any"')+btn('水道代に計算結果を入力','cost-water-calc')+'</details><small>平均消費電力は機種・加熱方式に合わせて変更してください。</small>'+btn('保存','cost-save','','primary'));
 }
 function costNumber(id){const v=nval(id);if(v!=null&&(!Number.isFinite(v)||v<0||v>1e8))throw Error('原価・使用量は0以上の有効な数値を入力してください');return v;}
 export function detail(){
@@ -152,7 +153,19 @@ export async function detailAction(a,id){
   const r=current(id||S.id);
   if(a==='cost-edit'){if(Object.keys(S.amounts).length)throw Error('分量の試算を終了してから原価を編集してください');costDialog(current());}
  else if(a==='cost-calc'){const vs=['cost-watts','cost-minutes','cost-rate'].map(costNumber);if(vs.some(v=>v==null))throw Error('電力・時間・単価を入力してください');$('cost-electricity').value=String(Math.round(vs[0]/1000*vs[1]/60*vs[2]*100)/100);}
- else if(a==='cost-save'){const base=current();const costBreakdown=Object.fromEntries(Object.keys(costKeys).map(k=>[k,costNumber('cost-'+k)]));costBreakdown.finishedGrams=costNumber('cost-grams');await saveBatch([{r:{...base,costJPY:costNumber('cost-raw'),costBreakdown},mode:'update',expected:base.revision}]);await refresh();close();S.draw();notice('調理原価を保存しました');}
+ else if(a==='cost-master'||a==='cost-sum'){
+ const base=current();
+ if(a==='cost-master')base.ingredients.forEach((i,n)=>{const f=S.data.foods.find(x=>[x.name,...(x.aliases??[])].some(name=>norm(name)===norm(i.name)));const used=f?convert(i.amount,i.unit,f.basisUnit,i.conversion):null;if(f&&used!=null&&f.price!=null&&f.basisAmount>0)$('cost-ing'+n).value=String(Math.round(f.price*used/f.basisAmount*100)/100);});
+ const values=base.ingredients.map((i,n)=>i.optional?0:costNumber('cost-ing'+n));
+ $('cost-raw').value=values.some(v=>v==null)?'':String(Math.round(values.reduce((a,b)=>a+b,0)*100)/100);
+ if(values.some(v=>v==null))notice('未設定の必須食材があります');
+ }
+ else if(a==='cost-gas-calc'||a==='cost-water-calc'){
+ const gas=a==='cost-gas-calc',vs=(gas?['cost-gas-rate','cost-gas-min','cost-gas-unit']:['cost-liters','cost-water-unit']).map(costNumber);
+ if(vs.some(v=>v==null))throw Error('使用量・時間・単価を入力してください');
+ $('cost-'+(gas?'gas':'water')).value=String(Math.round((gas?vs[0]*vs[1]/60*vs[2]:vs[0]/1000*vs[1])*100)/100);
+ }
+ else if(a==='cost-save'){const base=current();const costBreakdown=Object.fromEntries(Object.keys(costKeys).map(k=>[k,costNumber('cost-'+k)]));costBreakdown.finishedGrams=costNumber('cost-grams');await saveBatch([{r:{...base,ingredients:base.ingredients.map((i,n)=>({...i,costJPY:costNumber('cost-ing'+n)})),costJPY:costNumber('cost-raw'),costBreakdown},mode:'update',expected:base.revision}]);await refresh();close();S.draw();notice('調理原価を保存しました');}
  else if(a==='photo-edit')photoDialog(current());
  else if(a==='photo-save')await savePhoto();
  else if(a==='nut-prompt')await copy(nutritionPrompt(originalForNutrition()),true);

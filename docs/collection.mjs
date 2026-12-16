@@ -31,8 +31,8 @@ export function home(){
     +section('お気に入り','<div class="panel">'+(links(favs.slice(0,4))||empty('ハートを押すとここに保存されます。'))+'</div>')+'</div></div>'
     +section('最近見たレシピ',links(setting('recent',[]).map(id=>rs.find(r=>r.id===id)).filter(Boolean))||empty('開いたレシピがここに並びます。'))
 }
-const ranges={...fields,time:'調理時間（分）',cost:'原価（円／食）',rating:'味の評価'};
-const sorts=[['related','関連度'],['createdAt','新着'],['updatedAt','更新日'],['kcal:asc','低カロリー'],['kcal:desc','高カロリー'],['protein:desc','高タンパク'],['time:asc','時短'],['cost:asc','低原価'],['rating:desc','高評価'],['count:desc','調理回数']];
+const ranges={...fields,time:'調理時間（分）',cost:'光熱費込み原価（円／食）',rating:'味の評価'};
+const sorts=[['related','関連度'],['createdAt','新着'],['updatedAt','更新日'],['kcal:asc','低カロリー'],['kcal:desc','高カロリー'],['protein:desc','高タンパク'],['time:asc','時短'],['cost:asc','低原価（光熱費込み）'],['rating:desc','高評価'],['count:desc','調理回数']];
 const textFilters={include:'含む食材',exclude:'除外する食材',method:'調理法',genre:'ジャンル',type:'料理区分',goal:'目的',slot:'食事区分'};
 function chips(){
   const f=S.f,out=[];

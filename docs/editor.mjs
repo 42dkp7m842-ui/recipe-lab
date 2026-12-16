@@ -33,7 +33,7 @@ function ingRow(i,n){
   return '<fieldset><legend>材料 '+(n+1)+'</legend>'+input('食材名','in'+n,i.name,'text','list="foods"')+'<div class="formgrid">'
     +input('使用量','ia'+n,i.amount,'number','step="any" min="0"')
     +input('単位','iu'+n,i.unit)+'</div>'
-    +check('任意の材料','io'+n,i.optional)+'<div class="row">'
+    +input('登録分量の原材料費（円）','ic'+n,i.costJPY,'number','min="0" step="any"')+check('任意の材料','io'+n,i.optional)+'<div class="row">'
     +btn('上へ','ing-up',n)
     +btn('下へ','ing-down',n)
     +btn('削除','ing-del',n)+'</div></fieldset>'
@@ -57,7 +57,8 @@ function contents(){
     +btn('削除','step-del',n)+'</div></fieldset>').join('')
     +btn('＋ 工程を追加','step-add')+'<details><summary>栄養・原価・評価</summary><div class="formgrid">'
     +Object.entries(fields).map(([k,l])=>input(l+'（全量・'+(k==='kcal'?'kcal':'g')+'）','nut'+k,r.nutrition[k],'number','step="any" min="0"')).join('')
-    +input('原価（全量・円）','ecost',r.costJPY,'number','step="any" min="0"')
+    +input('原材料費（全量・円）','ecost',r.costJPY,'number','step="any" min="0"')+
+    Object.entries({electricity:'電気代（円）',gas:'ガス代（円）',water:'水道代（円）',finishedGrams:'完成重量（g）'}).map(([k,l])=>input(l,'ecost-'+k,r.costBreakdown?.[k],'number','step="any" min="0"')).join('')
     +Object.entries(ratings).map(([k,l])=>select(l,'rate'+k,[['','未評価'],1,2,3,4,5],r.rating[k])).join('')+'</div>'
     +check('栄養値は概算','est',r.nutrition.estimated)
     +input('栄養値の根拠','esource',r.nutrition.source)+'</details>'
@@ -83,7 +84,7 @@ export function editor(){
 const split=v=>v.split(/[,、]/).map(s=>s.trim()).filter(Boolean);
 function urlPrompt(url){
   return '以下のURLを開き、掲載サイトの利用条件に従って確認できるレシピ情報を抽出してください。出典URL：'+url+
-    '\n回答はrecipe-lab-v1の有効なJSONオブジェクト1個をjson指定のコードブロック1個に入れる。コードブロックの外に説明を書かない。改行末尾のバックスラッシュ、HTMLエンティティ、URLのコロンのエスケープは入れない。schema:"recipe-lab-v1", schemaVersion:1, name, servings（掲載人数が明記されていれば正の数、不明ならnull。人数不明でも必ず取得済み情報を返す）, ingredients（name, amount:数値またはnull, unit:文字列）, steps（instruction）, cookingTimeMinutes, source（url,description）, photoInfo（url,sourceURL,site,kind:"参考写真",remote:true）, nutritionBasis:"recipeTotal", nutrition（kcal,protein,fat,carbohydrate,sugar,fiber,salt）を含める。photoInfo.urlには対象料理のRecipe.image、OGP、または対応する動画サムネイルで確認できた画像の直接URLを入れる。ページURLはsourceURLに入れ、画像URLを確認できないときは推測せずnullにする。掲載栄養値を優先し、全量と確認できる値のみnutritionに入れる。1人前の値しかなく人数不明の場合は全量へ換算せずnullとし、元の値と単位をnotesに記録する。栄養値はkcal以外g。不明はnull、推測で補わない。人数・栄養・写真・所要時間の欠落で抽出を中止しない。閲覧不能または料理名・材料・工程を確認できずレシピとして成立しない場合のみ、{"error":"確認できなかった理由"} のJSONを同じコードブロック形式で返す。';
+    '\n回答はrecipe-lab-v1の有効なJSONオブジェクト1個をjson指定のコードブロック1個に入れる。コードブロックの外に説明を書かない。改行末尾のバックスラッシュ、HTMLエンティティ、URLのコロンのエスケープは入れない。schema:"recipe-lab-v1", schemaVersion:1, name, servings（掲載人数が明記されていれば正の数、不明ならnull。人数不明でも必ず取得済み情報を返す）, ingredients（name, amount:数値またはnull, unit:文字列）, steps（instruction）, cookingTimeMinutes, source（url,description）, photoInfo（url,sourceURL,site,kind:"参考写真",remote:true）, nutritionBasis:"recipeTotal", nutrition（kcal,protein,fat,carbohydrate,sugar,fiber,salt）を含める。photoInfo.urlには対象料理のRecipe.image、OGP、または対応する動画サムネイルで確認できた画像の直接URLを入れる。ページURLはsourceURLに入れ、画像URLを確認できないときは推測せずnullにする。原価は税込円の概算で、材料ごとにcostJPY（登録分量の原材料費）、レシピ全量の原材料費をcostJPY、costBreakdownにelectricity（電気代）、gas（ガス代）、water（水道代）、finishedGrams（調理後重量g）を入れる。使用しない光熱費のみ0、不明はnull。価格・使用時間・単価の仮定と出典はnotesに明記。掲載栄養値を優先し、全量と確認できる値のみnutritionに入れる。1人前の値しかなく人数不明の場合は全量へ換算せずnullとし、元の値と単位をnotesに記録する。栄養値はkcal以外g。不明はnull、推測で補わない。人数・栄養・写真・所要時間の欠落で抽出を中止しない。閲覧不能または料理名・材料・工程を確認できずレシピとして成立しない場合のみ、{"error":"確認できなかった理由"} のJSONを同じコードブロック形式で返す。';
 }
 function urlPanel(){
   const r=d.extracted;
@@ -113,21 +114,22 @@ function capture(){
   r.tags=split(val('etag'));
   r.cookingMethods=split(val('emethod'));
   r.costJPY=nval('ecost');
+  r.costBreakdown=Object.fromEntries(['electricity','gas','water','finishedGrams'].map(k=>[k,nval('ecost-'+k)]));
   r.notes=val('enotes');
   for(const k in fields)r.nutrition[k]=nval('nut'+k);
   r.nutrition.estimated=ck('est');
   r.nutrition.source=val('esource');
   for(const k in ratings)r.rating[k]=nval('rate'+k);
-  r.ingredients.forEach((i,n)=>Object.assign(i,{name:val('in'+n),amount:nval('ia'+n),unit:val('iu'+n),optional:ck('io'+n)}));
+  r.ingredients.forEach((i,n)=>Object.assign(i,{name:val('in'+n),amount:nval('ia'+n),unit:val('iu'+n),optional:ck('io'+n),costJPY:nval('ic'+n)}));
   r.steps.forEach((s,n)=>Object.assign(s,{instruction:val('step'+n),durationSeconds:nval('dur'+n)}))
 }
 function updateTotals(){
   const r=d.r;
   const calc=adjust({...r,nutrition:r.nutrition,ingredients:r.ingredients.map(i=>({...i,nutrition:i.nutrition??{}}))},{});
-  r.nutrition=calc.nutrition;r.costJPY=null;delete r.costSubtotal;delete r.costMissing;
+  r.nutrition=calc.nutrition;r.costJPY=calc.costJPY; r.costBreakdown=null;for(const k of ['electricity','gas','water','finishedGrams'])if($('ecost-'+k))$('ecost-'+k).value='';delete r.costSubtotal;delete r.costMissing;
   for(const k in fields)if($('nut'+k))$('nut'+k).value=r.nutrition[k]??'';
   if($('est'))$('est').checked=true;
-  if($('ecost'))$('ecost').value='';
+  if($('ecost'))$('ecost').value=r.costJPY??'';
   if($('esource'))$('esource').value=r.nutrition.source;
 }
 export function bindEditor(){
@@ -138,8 +140,10 @@ export function bindEditor(){
     capture();
     if(before){
       const i=d.r.ingredients[Number(ingredient[2])];
-      if(before.name!==i.name||before.unit!==i.unit){i.nutrition={};delete i.conversion;delete i.referenceNutrition}
+      if(before.name!==i.name||before.unit!==i.unit){i.nutrition={};delete i.conversion;delete i.referenceNutrition;i.costJPY=null}
       else if(before.amount!==i.amount&&i.nutrition){for(const k in fields)i.nutrition[k]=before.amount>0&&i.amount!=null&&i.nutrition[k]!=null?i.nutrition[k]*i.amount/before.amount:null}
+      if(before.amount!==i.amount&&before.name===i.name&&before.unit===i.unit)i.costJPY=before.amount>0&&before.costJPY!=null&&i.amount!=null?before.costJPY*i.amount/before.amount:null;
+      if($('ic'+ingredient[2]))$('ic'+ingredient[2]).value=i.costJPY??'';
       updateTotals();
     }
     clearTimeout(waiting);
@@ -222,7 +226,7 @@ export async function editAction(a,id){
     capture();
     const url=webURL(d.url);
     if(url){await copy(urlPrompt(url),true);return true}
-    await copy('指定した料理のみを recipe-lab-v1 / schemaVersion:1 のJSONで出力。idは指定値かnull、name、servingsは正の基準人数、不明ならnull（人数不明だけで抽出を中止しない）。ingredientsにname,amount,unit,optional,nutrition（使用量の成分）、stepsにinstruction,durationSeconds。nutritionBasisはrecipeTotal、nutritionは全量のkcal/protein/fat/carbohydrate/sugar/fiber/salt、kcal以外g。不明null、確認済みゼロのみ0、概算estimated:true、根拠source。category,tags,任意評価rating、全量costJPYを含め、推測で埋めない。有効なJSONをjson指定のコードブロック1個に入れ、外に説明を書かない。',true);
+    await copy('指定した料理のみを recipe-lab-v1 / schemaVersion:1 のJSONで出力。idは指定値かnull、name、servingsは正の基準人数、不明ならnull（人数不明だけで抽出を中止しない）。ingredientsにname,amount,unit,optional,nutrition（使用量の成分）、stepsにinstruction,durationSeconds。nutritionBasisはrecipeTotal、nutritionは全量のkcal/protein/fat/carbohydrate/sugar/fiber/salt、kcal以外g。不明null、確認済みゼロのみ0、概算estimated:true、根拠source。category,tags,任意評価rating、全量costJPYを含める。原価は税込円の概算で、材料ごとにcostJPY（登録分量の原材料費）、レシピ全量の原材料費をcostJPY、costBreakdownにelectricity（電気代）、gas（ガス代）、water（水道代）、finishedGrams（調理後重量g）を入れる。使用しない光熱費のみ0、不明はnull。価格・使用時間・単価の仮定と出典はnotesに明記。栄養値は根拠なく埋めない。有効なJSONをjson指定のコードブロック1個に入れ、外に説明を書かない。',true);
     return true
   }
   if(a==='discard'){
@@ -268,7 +272,7 @@ export async function editAction(a,id){
       return '<fieldset><legend>'+h(r.name)+'</legend><p>'+(r.servings==null?'掲載人数：不明':h(r.servings)+'人分')+' ／ '+r.ingredients.length+'材料 ／ '+r.steps.length+'工程</p>'
         +'<p>'
         +r.ingredients.map(i=>h(i.name)+' '+h(i.amount??'')+h(i.unit)).join('、')+'</p><p>'
-        +r.steps.map(s=>h(s.instruction)).join(' → ')+'</p>'+photoPanel(i)
+        +r.steps.map(s=>h(s.instruction)).join(' → ')+'</p><p>原材料費：'+h(r.costJPY??'未設定')+' ／ 電気代：'+h(r.costBreakdown?.electricity??'未設定')+' ／ ガス代：'+h(r.costBreakdown?.gas??'未設定')+' ／ 水道代：'+h(r.costBreakdown?.water??'未設定')+'（円）</p>'+photoPanel(i)
         +(r.servings==null?'<p>人数が不明です。材料全量を何人で食べるか指定してください（出典の人数ではありません）。</p>'+input('基準人数（必須）','ai-serv'+i,'','number','step="any" min=".01" required'):'')
         +'<p>'+Object.entries(fields).map(([k,l])=>l+' '+h(r.nutrition[k]??'不明')+(r.nutrition[k]==null?'':k==='kcal'?'kcal':'g')).join(' ／ ')+'</p>'+(old?select('重複候補','dup'+i,[['skip','スキップ'],['update','更新'],['copy','別レシピとして保存']],d.edit&&d.mode==='manual'?'update':'skip'):'')+'</fieldset>'
     }).join('');

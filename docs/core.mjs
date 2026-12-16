@@ -17,6 +17,11 @@ function nutrient(v={},p){
   if(!v||typeof v!=='object'||Array.isArray(v))fail(p);
   return {...v,...Object.fromEntries(Object.keys(fields).map(k=>[k,number(v[k],p+'.'+k)]))}
 }
+export function totalCost(r){
+ const c=r.costBreakdown;
+ if(r.costJPY==null||!c||['electricity','gas','water'].some(k=>c[k]==null))return null;
+ return r.costJPY+c.electricity+c.gas+c.water;
+}
 export function recipe(v,{allowMissingServings=false}={}){
   if(!v||typeof v!=='object')fail('recipe');
   if(v.schemaVersion!=null&&v.schemaVersion!==1)fail('schemaVersion');
@@ -28,7 +33,7 @@ export function recipe(v,{allowMissingServings=false}={}){
     const p='ingredients['+n+']';
     if(i.nutritionBasis&&i.nutritionBasis!=='ingredientAmount')fail(p+'.nutritionBasis');
     if(i.conversion&&(!number(i.conversion.amount,p)||!number(i.conversion.equivalentAmount,p)))fail(p+'.conversion');
-    return {...i,name:string(i.name,p+'.name'),amount:number(i.amount,p+'.amount'),unit:string(i.unit??'適量',p+'.unit'),optional:i.optional===true,nutritionBasis:'ingredientAmount',nutrition:nutrient(i.nutrition??{kcal:i.kcal},p+'.nutrition')}
+    return {...i,name:string(i.name,p+'.name'),amount:number(i.amount,p+'.amount'),unit:string(i.unit??'適量',p+'.unit'),optional:i.optional===true,costJPY:number(i.costJPY,p+'.costJPY'),nutritionBasis:'ingredientAmount',nutrition:nutrient(i.nutrition??{kcal:i.kcal},p+'.nutrition')}
   });
   r.steps=v.steps.map((s,n)=>{
     if(typeof s==='string')s={instruction:s};
@@ -44,6 +49,11 @@ export function recipe(v,{allowMissingServings=false}={}){
   r.nutritionBasis='recipeTotal';
   r.nutrition=nutrient(v.nutrition??{},'nutrition');
   r.costJPY=number(v.costJPY,'costJPY');
+  if(r.costJPY==null&&r.ingredients.some(i=>!i.optional)&&r.ingredients.filter(i=>!i.optional).every(i=>i.costJPY!=null))r.costJPY=r.ingredients.filter(i=>!i.optional).reduce((a,i)=>a+i.costJPY,0);
+  if(v.costBreakdown!=null){
+    if(typeof v.costBreakdown!=='object'||Array.isArray(v.costBreakdown))fail('costBreakdown');
+    r.costBreakdown=Object.fromEntries(['electricity','gas','water','finishedGrams'].map(k=>[k,number(v.costBreakdown[k],'costBreakdown.'+k)]));
+  }
   r.cookingTimeMinutes=number(v.cookingTimeMinutes,'cookingTimeMinutes');
   r.rating={};
   for(const k in ratings){
@@ -95,6 +105,7 @@ export function adjust(r,amounts){
     let a=amounts[n];
     if(a===undefined||a===i.amount)return;
     for(const k in fields)i.nutrition[k]=i.amount>0&&i.nutrition[k]!=null&&a!=null?i.nutrition[k]*a/i.amount:null;
+    i.costJPY=i.amount>0&&i.costJPY!=null&&a!=null?i.costJPY*a/i.amount:null;
     i.amount=a
   });
   const sub={};
@@ -104,7 +115,9 @@ export function adjust(r,amounts){
     x.nutrition[k]=!vals.length||vals.some(v=>v==null)?null:sub[k]
   }
   x.nutrition={...x.nutrition,knownSubtotal:sub,estimated:true,calculationStatus:Object.keys(fields).some(k=>x.nutrition[k]==null)?'partial':'complete',source:'必須材料の登録分量から再計算'};
-  x.costJPY=null;
+  const required=x.ingredients.filter(i=>!i.optional);
+  x.costJPY=required.length&&required.every(i=>i.costJPY!=null)?required.reduce((a,i)=>a+i.costJPY,0):null;
+  if(Object.keys(amounts).length)x.costBreakdown=null;
   return x
 }
 export function convert(amount,from,to,c){
@@ -131,7 +144,7 @@ export function search(rs,f={},foods=[],logs=[]){
     return s
   };
   const words=t=>canonical(t).split(/[\s、,]+/).filter(Boolean),q=words(f.q),score=r=>norm(r.name)===norm(f.q)?0:norm(r.name).startsWith(norm(f.q))?1:2;
-  const num=(r,k)=>k==='time'?r.cookingTimeMinutes:k==='cost'?r.costJPY==null?null:r.costJPY/r.servings:k==='rating'?r.rating?.taste:k==='count'?logs.filter(l=>l.recipeId===r.id).length:scale(r,1)[k];
+  const num=(r,k)=>k==='time'?r.cookingTimeMinutes:k==='cost'?totalCost(r)==null?null:totalCost(r)/r.servings:k==='rating'?r.rating?.taste:k==='count'?logs.filter(l=>l.recipeId===r.id).length:scale(r,1)[k];
   const out=rs.filter(r=>{
     if(r.deletedAt||f.favorite&&!r.favorite)return false;
     const ing=canonical(r.ingredients.map(i=>[i.name,i.brand,i.productName,...(Array.isArray(i.aliases)?i.aliases:[])].join(' ')).join(' ')),hay=canonical([r.name,...r.category,...r.tags,...r.aliases,...r.cookingMethods,ing,f.notes?r.notes:'',f.notes?r.steps.map(s=>s.instruction).join(' '):''].join(' '));

@@ -166,3 +166,15 @@ nav a[href="#add"][aria-current=page] .icon{outline:2px solid var(--brand);outli
  .genre-heading,.genre-static-heading{padding:10px 12px;min-height:48px}
  .genre-more button{width:100%}
 }
+
+/* Ingredient purposes keep preparation groups and portions easy to scan. */
+.ingredient-groups{display:grid;gap:14px;margin:14px 0}
+.ingredient-purpose-group{min-width:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--card)}
+.ingredient-purpose-group h3{font-size:.91rem;line-height:1.5;margin:0;padding:9px 12px;background:var(--tint);color:var(--brand);font-weight:700;overflow-wrap:anywhere}
+.ingredient-purpose-row,.ingredient-purpose-group label.check{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink);font-size:.94rem}
+.ingredient-purpose-row:last-child{border-bottom:0}
+.ingredient-purpose-row input{flex:none;margin:0}
+.ingredient-name{min-width:0;flex:1;overflow-wrap:anywhere}
+.ingredient-name small{display:inline-block;margin-left:.3rem}
+.ingredient-amount{flex:0 1 auto;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:45%}
+.ingredient-tools{margin-top:12px}

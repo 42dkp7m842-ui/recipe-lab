@@ -1,4 +1,5 @@
 import {duplicate,fetchRecipe,webURL} from './external.mjs';
+import {ingredientPurpose} from './ingredients.mjs';
 import {compressed,photoPanel,bindPhotoPanel} from './photos.mjs';
 import {S,h,$,val,nval,btn,input,select,area,check,ck,modal,close,notice,refresh,go,setting,copy,chatGPTLink,section,empty} from './ui.mjs';
 import {adjust,convert,norm,recipe,parseImport,fields,ratings,uid,signature,today} from './core.mjs';
@@ -33,6 +34,7 @@ function ingRow(i,n){
   return '<fieldset><legend>材料 '+(n+1)+'</legend>'+input('食材名','in'+n,i.name,'text','list="foods"')+'<div class="formgrid">'
     +input('使用量','ia'+n,i.amount,'number','step="any" min="0"')
     +input('単位','iu'+n,i.unit)+'</div>'
+    +input('用途（任意）','ip'+n,i.purpose??'','text','maxlength="80" placeholder="'+h(ingredientPurpose(d.r,n))+'"')
     +input('登録分量の原材料費（円）','ic'+n,i.costJPY,'number','min="0" step="any"')+check('任意の材料','io'+n,i.optional)+'<div class="row">'
     +btn('上へ','ing-up',n)
     +btn('下へ','ing-down',n)
@@ -84,7 +86,7 @@ export function editor(){
 const split=v=>v.split(/[,、]/).map(s=>s.trim()).filter(Boolean);
 function urlPrompt(url){
   return '以下のURLを開き、掲載サイトの利用条件に従って確認できるレシピ情報を抽出してください。出典URL：'+url+
-    '\n回答はrecipe-lab-v1の有効なJSONオブジェクト1個をjson指定のコードブロック1個に入れる。コードブロックの外に説明を書かない。改行末尾のバックスラッシュ、HTMLエンティティ、URLのコロンのエスケープは入れない。schema:"recipe-lab-v1", schemaVersion:1, name, servings（掲載人数が明記されていれば正の数、不明ならnull。人数不明でも必ず取得済み情報を返す）, ingredients（name, amount:数値またはnull, unit:文字列）, steps（instruction）, cookingTimeMinutes, source（url,description）, photoInfo（url,sourceURL,site,kind:"参考写真",remote:true）, nutritionBasis:"recipeTotal", nutrition（kcal,protein,fat,carbohydrate,sugar,fiber,salt）を含める。photoInfo.urlには対象料理のRecipe.image、OGP、または対応する動画サムネイルで確認できた画像の直接URLを入れる。ページURLはsourceURLに入れ、画像URLを確認できないときは推測せずnullにする。原価は税込円の概算で、材料ごとにcostJPY（登録分量の原材料費）、レシピ全量の原材料費をcostJPY、costBreakdownにelectricity（電気代）、gas（ガス代）、water（水道代）、finishedGrams（調理後重量g）を入れる。使用しない光熱費のみ0、不明はnull。価格・使用時間・単価の仮定と出典はnotesに明記。掲載栄養値を優先し、全量と確認できる値のみnutritionに入れる。1人前の値しかなく人数不明の場合は全量へ換算せずnullとし、元の値と単位をnotesに記録する。栄養値はkcal以外g。不明はnull、推測で補わない。人数・栄養・写真・所要時間の欠落で抽出を中止しない。閲覧不能または料理名・材料・工程を確認できずレシピとして成立しない場合のみ、{"error":"確認できなかった理由"} のJSONを同じコードブロック形式で返す。';
+    '\n回答はrecipe-lab-v1の有効なJSONオブジェクト1個をjson指定のコードブロック1個に入れる。コードブロックの外に説明を書かない。改行末尾のバックスラッシュ、HTMLエンティティ、URLのコロンのエスケープは入れない。schema:"recipe-lab-v1", schemaVersion:1, name, servings（掲載人数が明記されていれば正の数、不明ならnull。人数不明でも必ず取得済み情報を返す）, ingredients（name, amount:数値またはnull, unit:文字列, purpose:用途グループ。例：下味用、具材用、たれ用、仕上げ用。不明ならnull。同じ用途は同じ文字列）, steps（instruction）, cookingTimeMinutes, source（url,description）, photoInfo（url,sourceURL,site,kind:"参考写真",remote:true）, nutritionBasis:"recipeTotal", nutrition（kcal,protein,fat,carbohydrate,sugar,fiber,salt）を含める。photoInfo.urlには対象料理のRecipe.image、OGP、または対応する動画サムネイルで確認できた画像の直接URLを入れる。ページURLはsourceURLに入れ、画像URLを確認できないときは推測せずnullにする。原価は税込円の概算で、材料ごとにcostJPY（登録分量の原材料費）、レシピ全量の原材料費をcostJPY、costBreakdownにelectricity（電気代）、gas（ガス代）、water（水道代）、finishedGrams（調理後重量g）を入れる。使用しない光熱費のみ0、不明はnull。価格・使用時間・単価の仮定と出典はnotesに明記。掲載栄養値を優先し、全量と確認できる値のみnutritionに入れる。1人前の値しかなく人数不明の場合は全量へ換算せずnullとし、元の値と単位をnotesに記録する。栄養値はkcal以外g。不明はnull、推測で補わない。人数・栄養・写真・所要時間の欠落で抽出を中止しない。閲覧不能または料理名・材料・工程を確認できずレシピとして成立しない場合のみ、{"error":"確認できなかった理由"} のJSONを同じコードブロック形式で返す。';
 }
 function urlPanel(){
   const r=d.extracted;
@@ -120,7 +122,7 @@ function capture(){
   r.nutrition.estimated=ck('est');
   r.nutrition.source=val('esource');
   for(const k in ratings)r.rating[k]=nval('rate'+k);
-  r.ingredients.forEach((i,n)=>Object.assign(i,{name:val('in'+n),amount:nval('ia'+n),unit:val('iu'+n),optional:ck('io'+n),costJPY:nval('ic'+n)}));
+  r.ingredients.forEach((i,n)=>Object.assign(i,{name:val('in'+n),amount:nval('ia'+n),unit:val('iu'+n),optional:ck('io'+n),costJPY:nval('ic'+n),purpose:val('ip'+n).trim()||undefined}));
   r.steps.forEach((s,n)=>Object.assign(s,{instruction:val('step'+n),durationSeconds:nval('dur'+n)}))
 }
 function updateTotals(){
@@ -226,7 +228,7 @@ export async function editAction(a,id){
     capture();
     const url=webURL(d.url);
     if(url){await copy(urlPrompt(url),true);return true}
-    await copy('指定した料理のみを recipe-lab-v1 / schemaVersion:1 のJSONで出力。idは指定値かnull、name、servingsは正の基準人数、不明ならnull（人数不明だけで抽出を中止しない）。ingredientsにname,amount,unit,optional,nutrition（使用量の成分）、stepsにinstruction,durationSeconds。nutritionBasisはrecipeTotal、nutritionは全量のkcal/protein/fat/carbohydrate/sugar/fiber/salt、kcal以外g。不明null、確認済みゼロのみ0、概算estimated:true、根拠source。category,tags,任意評価rating、全量costJPYを含める。原価は税込円の概算で、材料ごとにcostJPY（登録分量の原材料費）、レシピ全量の原材料費をcostJPY、costBreakdownにelectricity（電気代）、gas（ガス代）、water（水道代）、finishedGrams（調理後重量g）を入れる。使用しない光熱費のみ0、不明はnull。価格・使用時間・単価の仮定と出典はnotesに明記。栄養値は根拠なく埋めない。有効なJSONをjson指定のコードブロック1個に入れ、外に説明を書かない。',true);
+    await copy('指定した料理のみを recipe-lab-v1 / schemaVersion:1 のJSONで出力。idは指定値かnull、name、servingsは正の基準人数、不明ならnull（人数不明だけで抽出を中止しない）。ingredientsにname,amount,unit,optional,purpose（用途グループ。例：下味用、具材用、たれ用、仕上げ用。明確でなければnull。同じ用途は同じ文字列）,nutrition（使用量の成分）、stepsにinstruction,durationSeconds。nutritionBasisはrecipeTotal、nutritionは全量のkcal/protein/fat/carbohydrate/sugar/fiber/salt、kcal以外g。不明null、確認済みゼロのみ0、概算estimated:true、根拠source。category,tags,任意評価rating、全量costJPYを含める。原価は税込円の概算で、材料ごとにcostJPY（登録分量の原材料費）、レシピ全量の原材料費をcostJPY、costBreakdownにelectricity（電気代）、gas（ガス代）、water（水道代）、finishedGrams（調理後重量g）を入れる。使用しない光熱費のみ0、不明はnull。価格・使用時間・単価の仮定と出典はnotesに明記。栄養値は根拠なく埋めない。有効なJSONをjson指定のコードブロック1個に入れ、外に説明を書かない。',true);
     return true
   }
   if(a==='discard'){

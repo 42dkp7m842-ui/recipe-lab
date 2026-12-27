@@ -1,4 +1,5 @@
 import {photoDialog,savePhoto} from './photos.mjs';
+import {ingredientPurpose,ingredientPurposeGroups} from './ingredients.mjs';
 import {sourceLink} from './external.mjs';
 import {S,h,$,val,nval,ck,btn,input,select,area,check,modal,close,notice,refresh,copy,chatGPTLink,section,empty,setting,pref,change,art,link,go,current,live} from './ui.mjs';
 import {fields,ratings,fmt,scale,adjust,uid,today,amountText,copyMeal,remaining,convert,norm,foodName,parseImport} from './core.mjs';
@@ -78,6 +79,19 @@ function costDialog(r){
  '<details><summary>電気代の計算補助</summary>'+input('平均消費電力（W）','cost-watts',800,'number','min="0" step="any"')+input('使用時間（分）','cost-minutes',r.cookingTimeMinutes,'number','min="0" step="any"')+input('電力単価（円/kWh）','cost-rate',31,'number','min="0" step="any"')+btn('電気代に計算結果を入力','cost-calc')+'</details><details><summary>ガス代の計算補助</summary>'+input('平均ガス消費量（m³/h）','cost-gas-rate',0.2,'number','min="0" step="any"')+input('使用時間（分）','cost-gas-min',r.cookingTimeMinutes,'number','min="0" step="any"')+input('ガス単価（円/m³）','cost-gas-unit',160,'number','min="0" step="any"')+btn('ガス代に計算結果を入力','cost-gas-calc')+'</details><details><summary>水道代の計算補助</summary>'+input('使用水量（L）','cost-liters',10,'number','min="0" step="any"')+input('上下水道単価（円/m³）','cost-water-unit',300,'number','min="0" step="any"')+btn('水道代に計算結果を入力','cost-water-calc')+'</details><small>平均消費電力は機種・加熱方式に合わせて変更してください。</small>'+btn('保存','cost-save','','primary'));
 }
 function costNumber(id){const v=nval(id);if(v!=null&&(!Number.isFinite(v)||v<0||v>1e8))throw Error('原価・使用量は0以上の有効な数値を入力してください');return v;}
+function ingredientGroups(r,servings,ticks){
+  return '<div class="ingredient-groups">'+ingredientPurposeGroups(r).map(({purpose,items})=>
+    '<section class="ingredient-purpose-group"><h3>'+h(purpose)+'</h3>'+items.map(({ingredient:i,index:n})=>{
+      const body='<span class="ingredient-name"><strong>'+h(i.name)+'</strong>'+(i.optional?'<small>（任意）</small>':'')+'</span><span class="ingredient-amount">'+h(amountText(i,servings/r.servings))+'</span>';
+      return ticks?'<label class="check ingredient-purpose-row"><input type="checkbox" '+(S.ticked?.has(n)?'checked':'')+' data-tick="'+n+'">'+body+'</label>':'<div class="ingredient-purpose-row">'+body+'</div>';
+    }).join('')+'</section>').join('')+'</div>';
+}
+let purposeDraft;
+function purposeDialog(r){
+  purposeDraft={id:r.id,revision:r.revision,defaults:r.ingredients.map((_,n)=>ingredientPurpose(r,n))};
+  const opts=[...new Set([...purposeDraft.defaults,'主な材料','具材用','下味用','味付け用','たれ・ソース用','調理用油','衣・揚げ用','仕上げ用','食べる直前に加える','用途未指定'])];
+  modal('材料の用途を編集','<small>材料ごとに用途を入力してください。同じ用途はまとめて表示されます。空欄は自動分類に戻ります。分量や栄養値は変更しません。</small><datalist id="purpose-options">'+opts.map(p=>'<option value="'+h(p)+'"></option>').join('')+'</datalist>'+r.ingredients.map((i,n)=>input(i.name+' ／ '+amountText(i),'purpose'+n,typeof i.purpose==='string'?i.purpose:purposeDraft.defaults[n],'text','list="purpose-options" maxlength="80"')).join('')+btn('用途を保存','purpose-save','','primary'));
+}
 export function detail(){
   const r=working();
   if(!r||r.deletedAt)return empty('レシピが見つかりません。');
@@ -93,9 +107,7 @@ export function detail(){
     +section('材料','<div class="panel">'+input('表示人数（基準 '+r.servings+'人分）','serv',S.portions,'number','min=".01" step="any"')+'<small>調理時間 '
     +h(r.cookingTimeMinutes??'不明')+'分 ／ '
     +h(r.cookingMethods.join('・'))+'</small>'
-    +r.ingredients.map((i,n)=>'<label class="check line"><input type="checkbox" '+(S.ticked?.has(n)?'checked':'')+' data-tick="'+n+'"><strong>'
-    +h(i.name)+'</strong>'
-    +h(amountText(i,S.portions/r.servings))+(i.optional?'（任意）':'')+'</label>').join('')+'<div class="chips">'
+    +ingredientGroups(r,S.portions,true)+'<div class="chips ingredient-tools">'+btn('材料の用途を編集','purpose-edit')
     +btn('材料の分量を試算','trial')+(Object.keys(S.amounts).length?btn('試算を保存','apply-trial')+btn('アレンジとして保存','variant')+btn('元の分量へ','reset-trial'):'')+'</div></div>')
     +section('作り方','<ol class="panel" style="padding-left:2.5rem">'
     +r.steps.map(s=>'<li class="line">'+h(s.instruction)+'</li>').join('')+'</ol>')
@@ -142,7 +154,7 @@ export function cooking(){
     +btn('一時停止','timer-pause')
     +btn('リセット','timer-reset')+'</div><div id="timers"></div><small>残り時間は終了時刻から計算します。バックグラウンド通知・音は保証されません。</small>'+('wakeLock'in navigator?btn('画面を点灯したままにする','wake'):'<small>このブラウザは画面点灯の維持に未対応です。</small>')+'</div>')
     +section('材料（'+fmt(c.servings)+'人分）','<div class="panel">'
-    +r.ingredients.map(i=>'<p>'+h(i.name)+'　'+h(amountText(i,c.servings/r.servings))+'</p>').join('')+'</div>')
+    +ingredientGroups(r,c.servings,false)+'</div>')
 }
 export function tick(){
   if(!$('timers'))return;
@@ -151,7 +163,14 @@ export function tick(){
 }
 export async function detailAction(a,id){
   const r=current(id||S.id);
-  if(a==='cost-edit'){if(Object.keys(S.amounts).length)throw Error('分量の試算を終了してから原価を編集してください');costDialog(current());}
+  if(a==='purpose-edit'){if(Object.keys(S.amounts).length)throw Error('分量の試算を終了してから用途を編集してください');purposeDialog(current());}
+ else if(a==='purpose-save'){
+    const base=current(),draft=purposeDraft;
+    if(!draft||draft.id!==base.id||draft.revision!==base.revision)throw Error('レシピが変更されました。もう一度開いてください');
+    const ingredients=base.ingredients.map((i,n)=>{const x={...i},p=val('purpose'+n).trim();if(p)x.purpose=p;else{delete x.purpose;delete x.group;}return x;});
+    await saveBatch([{r:{...base,ingredients},mode:'update',expected:base.revision}]);purposeDraft=null;await refresh();close();S.draw();notice('材料の用途を保存しました');
+ }
+ else if(a==='cost-edit'){if(Object.keys(S.amounts).length)throw Error('分量の試算を終了してから原価を編集してください');costDialog(current());}
  else if(a==='cost-calc'){const vs=['cost-watts','cost-minutes','cost-rate'].map(costNumber);if(vs.some(v=>v==null))throw Error('電力・時間・単価を入力してください');$('cost-electricity').value=String(Math.round(vs[0]/1000*vs[1]/60*vs[2]*100)/100);}
  else if(a==='cost-master'||a==='cost-sum'){
  const base=current();

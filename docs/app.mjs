@@ -1,5 +1,5 @@
 import {S,$,val,h,go,refresh,notice,close,section,icon,btn,setting,pref,current,live} from './ui.mjs';
-import {search} from './core.mjs';
+import {search,recipeGenre} from './core.mjs';
 import {start,installRecipePack,installRecipePackPhotos} from './db.mjs';
 import {home,listing,bindList,remember,listAction} from './collection.mjs';
 import {detail,cooking,bindDetail,tick,releaseLock,detailAction} from './detail.mjs';
@@ -26,7 +26,7 @@ function draw(){
   $('app').oninput=null;
   const content=({home,recipes:listing,add:editor,plan:planner,settings,detail:()=>current()?detail():'レシピが見つかりません',cook:()=>current()?cooking():'レシピが見つかりません'})[route]??home;
   $('app').innerHTML='<header class="mast"><b>Recipe Lab</b><span>'+date.format(new Date())+'</span></header>'+(reg?.waiting?'<div class="panel">'+btn('新しいバージョンを適用','update')+'</div>':'')+ (route==='detail'&&innerWidth>=1024?'<div class="split"><div class="panel"><h2>レシピ一覧</h2>'
-    +search(live(),S.f,S.data.foods,S.data.cookLogs).slice(0,S.page*24).map(r=>'<p class="line"><a href="#detail/'+encodeURIComponent(r.id)+'">'+h(r.name)+'</a></p>').join('')+'</div><div>'
+    +search(live(),S.f,S.data.foods,S.data.cookLogs).filter(r=>!S.f.group||recipeGenre(r)===S.f.group).slice(0,S.page*24).map(r=>'<p class="line"><a href="#detail/'+encodeURIComponent(r.id)+'">'+h(r.name)+'</a></p>').join('')+'</div><div>'
     +content()+'</div></div>':content());
   if(route==='recipes')bindList();
   if(route==='detail')bindDetail();

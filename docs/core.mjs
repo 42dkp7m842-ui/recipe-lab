@@ -192,3 +192,71 @@ export function stock(i,pantry,foods=[]){
   return i.amount!=null&&sum>=i.amount?'在庫あり':vals.includes(null)||i.amount==null?'食材名一致／量未確認':'不足 '+fmt(i.amount-sum)+i.unit
 }
 export const remaining=(t,now=Date.now())=>Math.max(0,t.end?Math.ceil((t.end-now)/1000):t.left);
+
+
+/* A single browse genre per recipe, independent of editable recipe metadata. */
+const genreOrder=['おにぎり','ご飯・丼もの','麺類','パン・粉もの','肉料理','魚介料理','卵・豆腐料理','野菜・副菜','汁物・スープ','鍋料理','デザート・おやつ','飲み物','たれ・調味料','主菜・おかず','その他'];
+// Specific dish forms outrank ingredients (e.g. meat soboro onigiri).
+const formGenres=[
+ ['おにぎり',/おにぎり|おむすび|握り飯|にぎりめし|onigiri/i],
+ ['汁物・スープ',/汁物|味噌汁|みそ汁|お吸い物|豚汁|スープ|ポタージュ|けんちん汁/],
+ ['鍋料理',/鍋料理|水炊き|しゃぶしゃぶ|すき焼き|もつ鍋|キムチ鍋|寄せ鍋/],
+ ['麺類',/麺類|ラーメン|うどん|そば|蕎麦|そうめん|素麺|パスタ|スパゲッ?ティ|焼きそば|ビーフン|フォー|冷麺|つけ麺/],
+ ['パン・粉もの',/パン・粉もの|食パン|トースト|サンドイッチ|ホットサンド|ロールパン|ベーグル|ピザ|お好み焼き|たこ焼き|パンケーキ|ホットケーキ|クレープ|チヂミ/],
+ ['デザート・おやつ',/デザート|おやつ|スイーツ|お菓子|製菓|ケーキ|プリン|ゼリー|アイスクリーム|クッキー|ブラウニー|大福|団子|どら焼き|ムース|焼き芋/],
+ ['飲み物',/飲み物|ドリンク|スムージー|ジュース|シェイク|飲料/],
+ ['たれ・調味料',/たれ・調味料|ドレッシング|調味料|ソース・たれ|漬けだれ|合わせ調味料/],
+ ['ご飯・丼もの',/ご飯・丼もの|炊き込みご飯|混ぜご飯|ごはん|ご飯|ライス|丼|炒飯|チャーハン|リゾット|オムライス|カレーライス|カレー|雑炊|お粥|おかゆ|寿司|すし|パエリア|お茶漬け/],
+];
+const exactGenres=[
+ ['肉料理',/^(肉|肉料理|肉のおかず|鶏肉|豚肉|牛肉|鶏肉料理|豚肉料理|牛肉料理)$/],
+ ['魚介料理',/^(魚|魚料理|魚介|魚介料理|海鮮|魚介類|シーフード)$/],
+ ['卵・豆腐料理',/^(卵|卵料理|豆腐|豆腐料理|大豆料理|卵・豆腐料理)$/],
+ ['野菜・副菜',/^(野菜|野菜料理|野菜・副菜|サラダ|副菜|漬物|常備菜|きのこ料理)$/],
+ ['ご飯・丼もの',/^(米料理|ご飯もの|ごはんもの|丼物|丼もの)$/],
+ ['パン・粉もの',/^(パン|粉もの|粉物)$/],
+ ['麺類',/^(麺|麺類|ヌードル)$/],
+ ['汁物・スープ',/^(汁物・スープ|汁物)$/],
+ ['鍋料理',/^(鍋|鍋料理)$/],
+ ['たれ・調味料',/^(たれ|タレ|ソース|調味料|たれ・調味料)$/],
+];
+const nameGenres=[
+ ['肉料理',/鶏|牛肉|牛すじ|豚|ひき肉|挽き肉|合いびき|手羽|ささみ|肉そぼろ|ハンバーグ|ステーキ|唐揚げ|から揚げ|ローストビーフ|ベーコン|ソーセージ|鶏ハム|生姜焼き|しょうが焼き|焼肉|焼き肉|ハムカツ|メンチカツ|とんかつ|トンカツ|肉じゃが|餃子|ギョーザ|回鍋肉/],
+ ['魚介料理',/鮭|さけ|サーモン|鯖|さば|サバ|鯵|アジ|鰯|いわし|イワシ|鰤|ぶり|ブリ|まぐろ|マグロ|鮪|ツナ|しらす|じゃこ|帆立|ホタテ|ほたて|あさり|貝|海老|えび|エビ|いか|イカ|たこ|タコ|鰻|うなぎ|明太子|たらこ|タラコ|たら|タラ|かつお|カツオ|さんま|サンマ|シーフード|魚/],
+ ['卵・豆腐料理',/卵|玉子|たまご|豆腐|厚揚げ|納豆|大豆|豆乳|麻婆豆腐|オムレツ|だし巻き/],
+ ['野菜・副菜',/キャベツ|白菜|きゅうり|キュウリ|玉ねぎ|玉葱|たまねぎ|もやし|ブロッコリー|にんじん|人参|小松菜|ほうれん草|茄子|なす|ナス|ピーマン|パプリカ|大根|ごぼう|れんこん|かぼちゃ|南瓜|じゃがいも|さつまいも|きのこ|キノコ|しいたけ|しめじ|えのき|野菜|サラダ|お浸し|おひたし|浅漬け|ナムル|温野菜/],
+];
+const nonGenre=/^(減量|高タンパク|低カロリー|低糖質|糖質制限|ダイエット|簡単|手軽|時短|節約|作り置き|冷凍|冷凍保存|ストック|健康|ヘルシー|朝食|昼食|夕食|夜食|弁当|常備|油なし|電子レンジ|レンジ|和風|その他|無分類)$/;
+export function recipeGenre(r){
+  const name=String(r?.name??'').normalize('NFKC');
+  const categories=[...new Set([].concat(r?.category??[]).map(v=>String(v).normalize('NFKC').trim()).filter(Boolean))];
+  const tags=[].concat(r?.tags??[]).map(v=>String(v).normalize('NFKC').trim());
+  if(formGenres[0][1].test(name)||[...categories,...tags].some(v=>formGenres[0][1].test(v)))return 'おにぎり';
+  // A recognized explicit recipe category overrides title inference.
+  for(const v of categories){
+    const exact=exactGenres.find(([,rule])=>rule.test(v));
+    if(exact)return exact[0];
+    const form=formGenres.find(([,rule])=>rule.test(v));
+    if(form)return form[0];
+  }
+  const form=formGenres.find(([,rule])=>rule.test(name));
+  if(form)return form[0];
+  const meal=nameGenres.find(([,rule])=>rule.test(name));
+  if(meal)return meal[0];
+  if(categories.some(v=>/^(主食|米|ご飯|ごはん)$/.test(v)))return 'ご飯・丼もの';
+  if(categories.some(v=>/^(主菜|おかず|主菜・おかず)$/.test(v)))return '主菜・おかず';
+  // Keep a meaningful custom user category if no standard genre applies.
+  return categories.find(v=>!nonGenre.test(v))??'その他';
+}
+export function recipeGenreGroups(rows,{respectOrder=false}={}){
+  const groups=new Map();
+  for(const r of rows){
+    const label=recipeGenre(r);
+    if(!groups.has(label))groups.set(label,[]);
+    groups.get(label).push(r)
+  }
+  const rank=label=>label==='その他'?genreOrder.length+1:genreOrder.includes(label)?genreOrder.indexOf(label):genreOrder.length;
+  const entries=[...groups];
+  if(!respectOrder)entries.sort(([a],[b])=>rank(a)-rank(b)||a.localeCompare(b,'ja'));
+  return entries.map(([label,recipes])=>({label,recipes}))
+}

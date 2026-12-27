@@ -1,5 +1,5 @@
 import {S,h,$,val,nval,ck,btn,input,select,check,modal,close,notice,section,empty,setting,pref,live,change,icon,art,link,go} from './ui.mjs';
-import {fields,fmt,scale,search,today} from './core.mjs';
+import {fields,fmt,scale,search,today,recipeGenreGroups} from './core.mjs';
 const short={kcal:'kcal',protein:'P',fat:'F',carbohydrate:'C'};
 export function card(r){
   const n=scale(r,1),path='#detail/'+encodeURIComponent(r.id);
@@ -44,7 +44,7 @@ function chips(){
 export function listing(){
   return '<h1>レシピ一覧</h1><div class="stack"><div class="searchbox">'+icon('search')+'<input id="query" list="suggest" aria-label="検索" placeholder="料理名・食材・タグで検索" value="'
     +h(S.f.q)+'"></div><datalist id="suggest">'
-    +[...new Set([...setting('history',[]),...live().slice(0,20).map(r=>r.name)])].map(v=>'<option>'+h(v)+'</option>').join('')+'</datalist><div class="chips">'
+    +[...new Set([...setting('history',[]),...live().slice(0,20).map(r=>r.name)])].map(v=>'<option>'+h(v)+'</option>').join('')+'</datalist><div id="genre-nav"></div><div class="chips">'
     +btn('絞り込み（'+chips().length+'）','filter')
     +btn('検索を保存','save-search')
     +btn('保存条件・履歴','saved')
@@ -53,14 +53,42 @@ export function listing(){
     +select('並び順','sort',sorts,S.f.sort)
     +select('表示','layout',[['list','リスト'],['photo','写真グリッド'],['compact','コンパクト']],setting('layout','list'))+'</div><div id="results"></div></div>'
 }
+const collapsedGenres=new Set();
+const PREVIEW=4, PAGE=24;
+function genreChip(label,count,value){
+  const active=(S.f.group??'')===value;
+  return '<button class="genre-chip'+(active?' is-active':'')+'" type="button" data-act="genre-select" data-id="'+h(value)+'" aria-pressed="'+active+'"><span>'+h(label)+'</span><span class="genre-count">'+count+'</span></button>'
+}
 function results(){
-  const rs=search(live(),S.f,S.data.foods,S.data.cookLogs),mode=setting('layout','list');
-  $('results').innerHTML='<p class="meta">'+rs.length+'件</p><div class="'+(mode==='photo'?'grid photo':'stack '+mode)+'">'+(rs.slice(0,S.page*24).map(card).join('')||empty('現在の条件に一致するレシピはありません。条件を解除して再検索できます。'))+'</div>'+(rs.length>S.page*24?btn('さらに表示','more'):'')
+  const rs=search(live(),S.f,S.data.foods,S.data.cookLogs),mode=setting('layout','list'),groups=recipeGenreGroups(rs,{respectOrder:!!S.f.q?.trim()||!!(S.f.sort&&S.f.sort!=='related')});
+  const selected=S.f.group??'',chosen=selected?groups.filter(g=>g.label===selected):groups;
+  const visibleCount=chosen.reduce((n,g)=>n+g.recipes.length,0),isOverview=!selected&&groups.length>1;
+  const chips=[genreChip('すべて',rs.length,''),...groups.map(g=>genreChip(g.label,g.recipes.length,g.label))];
+  if(selected&&!groups.some(g=>g.label===selected))chips.push(genreChip(selected,0,selected));
+  $('genre-nav').innerHTML='<div class="genre-bar" role="group" aria-label="ジャンル"><div class="genre-bar-title">ジャンル</div><div class="genre-chips">'+chips.join('')+'</div></div>';
+  const layoutClass=mode==='photo'?'grid photo':'stack '+mode;
+  const html=chosen.map(({label,recipes})=>{
+    const collapsed=!selected&&collapsedGenres.has(label),limit=isOverview?PREVIEW:S.page*PAGE;
+    const heading=selected?'<h2 class="genre-static-heading">'+h(label)+'<span>'+recipes.length+'件</span></h2>':
+      '<h2><button type="button" class="genre-heading" data-act="genre-toggle" data-id="'+h(label)+'" aria-expanded="'+(!collapsed)+'"><span class="genre-heading-name">'+h(label)+'</span><span class="genre-heading-count">'+recipes.length+'件</span><span class="genre-chevron" aria-hidden="true"></span></button></h2>';
+    let body='';
+    if(!collapsed){
+      body='<div class="'+layoutClass+'">'+recipes.slice(0,limit).map(card).join('')+'</div>';
+      if(recipes.length>limit)body+='<div class="genre-more">'+(isOverview?btn(label+'をすべて見る（'+recipes.length+'件）','genre-select',label):btn('さらに表示','more'))+'</div>'
+    }
+    return '<section class="genre-section">'+heading+(collapsed?'':'<div class="genre-body">'+body+'</div>')+'</section>'
+  }).join('');
+  $('results').innerHTML='<div class="genre-results-meta"><p class="meta">'+visibleCount+'件'+(!selected&&groups.length?' ・ '+groups.length+'ジャンル':'')+'</p></div>'+(html||empty('この条件に一致するレシピはありません。ジャンルや検索条件を変更してください。'))
+}
+function focusGenre(action,id){
+  const el=[...document.querySelectorAll('[data-act="'+action+'"]')].find(b=>b.dataset.id===id);
+  if(el)el.focus({preventScroll:true})
 }
 export function bindList(){
   results();
   $('query').oninput=()=>{
     S.f.q=val('query');
+    collapsedGenres.clear();
     S.page=1;
     results()
   };
@@ -80,8 +108,19 @@ export async function remember(){
 }
 export async function listAction(a,id){
   const f=S.f;
-  if(a==='quick'){
-    S.f={};
+  if(a==='genre-select'){
+    if(id)f.group=id;else delete f.group;
+    collapsedGenres.clear();
+    S.page=1;results();
+    $('genre-nav')?.scrollIntoView({block:'nearest'});
+    focusGenre('genre-select',id)
+  }
+  else if(a==='genre-toggle'){
+    if(collapsedGenres.has(id))collapsedGenres.delete(id);else collapsedGenres.add(id);
+    results();focusGenre(a,id)
+  }
+  else if(a==='quick'){
+    S.f={};S.page=1;collapsedGenres.clear();
     const t=setting('thresholds',def),i=Number(id);
     if(i===3)S.f.method='レンジ';else if(i===5)S.f.favorite=true;else{
       const k=['kcal','protein','time','','cost'][i];
@@ -114,7 +153,7 @@ export async function listAction(a,id){
     f.cooked=val('fcooked');
     await pref('lastFilter',structuredClone(f));
     close();
-    S.page=1;
+    S.page=1;collapsedGenres.clear();
     S.draw()
   }
  else if(a==='save-search'){
@@ -140,7 +179,7 @@ export async function listAction(a,id){
     await listAction('saved')
   }
  else if(a==='clear'||a==='unfilter'){
-    if(a==='clear')S.f={};else if(id.startsWith('b-'))delete f.bounds[id.slice(2)];else delete f[id];
+    if(a==='clear'){S.f={};collapsedGenres.clear()}else if(id.startsWith('b-'))delete f.bounds[id.slice(2)];else delete f[id];
     S.page=1;
     S.draw()
   }

@@ -1,0 +1,4916 @@
+{
+  "schema": "recipe-lab-v1",
+  "schemaVersion": 1,
+  "recipes": [
+    {
+      "id": "ONIGIRI-20261228-soboro",
+      "name": "肉そぼろおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "常備おすすめ"
+      ],
+      "aliases": [
+        "肉そぼろ"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 15,
+      "cookingMethods": [
+        "フライパン"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "合いびき肉",
+          "amount": 180,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "おろし生姜",
+          "amount": 8,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 1.5,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "みりん",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "砂糖",
+          "amount": 2,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "フライパンに肉、生姜、醤油、みりん、砂糖を入れ、箸でほぐしながら中火で炒める。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "肉に十分火を通し、汁気がほぼなくなるまで煮詰める。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "甘辛く仕上げる。納豆、高菜、加熱した卵黄とも合う。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-salmon",
+      "name": "鮭フレークおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "常備おすすめ"
+      ],
+      "aliases": [
+        "鮭フレーク"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 15,
+      "cookingMethods": [
+        "フライパン"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "生鮭",
+          "amount": 180,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "酒",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "塩",
+          "amount": 1,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "鮭に酒を振ってフライパンに入れ、ふたをして両面を焼き、中まで十分に火を通す。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "皮と骨を丁寧に除き、身をほぐして塩を混ぜ、弱火で余分な水分を飛ばす。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "味が強い塩鮭なら塩を省く。鮭マヨにも転用できる。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-pork-kimchi",
+      "name": "豚キムチおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "常備おすすめ"
+      ],
+      "aliases": [
+        "豚キムチ"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 15,
+      "cookingMethods": [
+        "フライパン"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "豚こま切れ肉",
+          "amount": 150,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "白菜キムチ",
+          "amount": 80,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "ごま油",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "豚肉とキムチを細かく切り、フライパンにごま油を熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "豚肉を十分に加熱してからキムチと醤油を加え、汁気が少なくなるまで炒める。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "納豆を合わせる場合は食べる直前に。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-tuna-braise",
+      "name": "まぐろ角煮おにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "常備おすすめ"
+      ],
+      "aliases": [
+        "まぐろ角煮"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 20,
+      "cookingMethods": [
+        "煮込み"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "まぐろ（加熱用）",
+          "amount": 180,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "生姜",
+          "amount": 8,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 1.5,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "砂糖",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "酒",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "みりん",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "水",
+          "amount": 30,
+          "unit": "ml",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "まぐろを1cm角、生姜を千切りにする。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "調味料と水を鍋で煮立て、まぐろと生姜を入れて中心まで火を通す。弱火で汁気を飛ばす。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "葉とうがらしの佃煮と好相性。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-beef-tendon",
+      "name": "牛すじ煮込みおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "常備おすすめ"
+      ],
+      "aliases": [
+        "牛すじ煮込み"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 100,
+      "cookingMethods": [
+        "煮込み"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "牛すじ肉",
+          "amount": 220,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "生姜",
+          "amount": 10,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 1.5,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "砂糖",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "酒",
+          "amount": 2,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "みりん",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "水",
+          "amount": 500,
+          "unit": "ml",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "七味唐辛子",
+          "amount": null,
+          "unit": "適量",
+          "optional": true,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "牛すじを下ゆでしてアクを洗い、食べやすく切る。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "鍋に牛すじ、水、生姜、酒を入れ、柔らかくなるまで弱火で煮る。水が足りなければ追加する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "醤油、砂糖、みりんを加えて煮詰め、好みで七味を振る。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "カレーそぼろと合わせてもよい。柔らかさに応じて加熱時間を延長。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-takana",
+      "name": "高菜炒めおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "常備おすすめ"
+      ],
+      "aliases": [
+        "高菜炒め"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 8,
+      "cookingMethods": [
+        "フライパン"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "高菜漬け",
+          "amount": 120,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "ごま油",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "白いりごま",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "唐辛子（輪切り）",
+          "amount": null,
+          "unit": "適量",
+          "optional": true,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "高菜の水気を絞り、細かく刻む。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ごま油を熱し、高菜を炒めて水分を飛ばし、白ごまと好みで唐辛子を加える。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "明太子や肉そぼろと合わせられる。塩気が強ければ軽く水洗い。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-grilled-tarako",
+      "name": "焼きたらこおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "ストック候補"
+      ],
+      "aliases": [
+        "焼きたらこ"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 10,
+      "cookingMethods": [
+        "フライパン"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "たらこ",
+          "amount": 100,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "たらこをフライパンで弱めの中火で焼く。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "全体の色が変わり中心まで十分に火が通ったら、ほぐす。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "皮が気になる場合は取り除く。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-stamina-pork",
+      "name": "スタミナ焼肉おにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "ストック候補"
+      ],
+      "aliases": [
+        "スタミナ焼肉"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 15,
+      "cookingMethods": [
+        "フライパン"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "豚こま切れ肉",
+          "amount": 180,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "玉ねぎ",
+          "amount": 40,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "赤味噌",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "みりん",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "砂糖",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "ごま油",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "肉と玉ねぎを細かく刻み、赤味噌、醤油、みりん、砂糖を混ぜる。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ごま油で肉と玉ねぎを炒め、十分加熱したら調味料を加え、汁気を飛ばす。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "家庭向けににんにくの芽を玉ねぎで代用。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-bacon",
+      "name": "甘辛ベーコンおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "ストック候補"
+      ],
+      "aliases": [
+        "甘辛ベーコン"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 8,
+      "cookingMethods": [
+        "フライパン"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "ベーコン",
+          "amount": 100,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "みりん",
+          "amount": 2,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "黒胡椒",
+          "amount": null,
+          "unit": "適量",
+          "optional": true,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "ベーコンを細かく切り、中火で炒めて十分加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "醤油とみりんを加えて絡め、好みで黒胡椒を振る。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "チーズとの組み合わせがおすすめ。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-okaka",
+      "name": "おかかおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "ストック候補"
+      ],
+      "aliases": [
+        "おかか"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 5,
+      "cookingMethods": [
+        "フライパン"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "かつお節",
+          "amount": 15,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "みりん",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "白いりごま",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "全材料をフライパンに入れて混ぜる。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "弱火で加熱しながら汁気を飛ばし、しっとりしたふりかけ状にする。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "焦げないように混ぜ続ける。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-shirasu",
+      "name": "しらすおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "ストック候補"
+      ],
+      "aliases": [
+        "しらす"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 5,
+      "cookingMethods": [
+        "フライパン"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "釜揚げしらす",
+          "amount": 100,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "白いりごま",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "しらすを弱火で炒り、全体を温めて余分な水気を飛ばす。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "白いりごまを混ぜ、塩気を確認する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "塩の追加は通常不要。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-asari",
+      "name": "あさりの佃煮おにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "ストック候補"
+      ],
+      "aliases": [
+        "あさりの佃煮"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 15,
+      "cookingMethods": [
+        "煮込み"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "あさりのむき身",
+          "amount": 130,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "生姜",
+          "amount": 8,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "砂糖",
+          "amount": 2,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "みりん",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "酒",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "生姜を細切りにし、調味料を鍋で煮立てる。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "あさりを入れ、十分火を通してから汁が少なくなるまで煮詰める。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "冷凍あさりを使う場合は表示どおりに加熱。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-curry",
+      "name": "カレーそぼろおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "ストック候補"
+      ],
+      "aliases": [
+        "カレーそぼろ"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 15,
+      "cookingMethods": [
+        "フライパン"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "合いびき肉",
+          "amount": 150,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "玉ねぎ",
+          "amount": 60,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "カレー粉",
+          "amount": 2,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "ケチャップ",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "砂糖",
+          "amount": 0.5,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "油",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "玉ねぎをみじん切りにし、油で炒める。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ひき肉を加えて十分火を通し、調味料を入れて水分を飛ばす。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "水分少なめのドライカレー。牛すじとも相性がよい。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-shiso-miso",
+      "name": "しそ味噌おにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "ストック候補"
+      ],
+      "aliases": [
+        "しそ味噌"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 8,
+      "cookingMethods": [
+        "フライパン"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "味噌",
+          "amount": 60,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "大葉",
+          "amount": 8,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "砂糖",
+          "amount": 2,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "みりん",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "大葉を洗って水気をよく取り、細かく刻む。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "味噌、砂糖、みりんを弱火で練り、大葉を加えて全体を加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "塩気が強いので少量ずつ包む。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-peanut-miso",
+      "name": "ピーナッツ味噌おにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "ストック候補"
+      ],
+      "aliases": [
+        "ピーナッツ味噌"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 8,
+      "cookingMethods": [
+        "フライパン"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "無塩ローストピーナッツ",
+          "amount": 50,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "味噌",
+          "amount": 30,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "砂糖",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "みりん",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "ピーナッツを粗く刻む。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "味噌、砂糖、みりんを弱火で練り、ピーナッツを加えて絡める。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "落花生アレルギーに注意。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-nori",
+      "name": "海苔の佃煮おにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "ストック候補"
+      ],
+      "aliases": [
+        "海苔の佃煮"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 12,
+      "cookingMethods": [
+        "煮込み"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 4,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "水",
+          "amount": 100,
+          "unit": "ml",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "砂糖",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "みりん",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "焼き海苔をちぎって水に浸し、ほぐす。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "調味料を加えて弱火で煮詰め、ペースト状にする。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "納豆やクリームチーズと合わせてもよい。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-jako",
+      "name": "じゃこ生七味風おにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "ストック候補"
+      ],
+      "aliases": [
+        "じゃこ生七味風"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 8,
+      "cookingMethods": [
+        "フライパン"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "ちりめんじゃこ",
+          "amount": 50,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "生姜",
+          "amount": 5,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "ゆず皮",
+          "amount": 3,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "みりん",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "粉山椒",
+          "amount": null,
+          "unit": "適量",
+          "optional": true,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "七味唐辛子",
+          "amount": null,
+          "unit": "適量",
+          "optional": true,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "生姜、ゆず皮を細かく刻む。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "じゃこ、生姜、醤油、みりんを弱火で炒め、水気を飛ばす。ゆず皮、好みの山椒と七味を加えて軽く加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "ゆずは果皮をよく洗う。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-shiso-kombu",
+      "name": "しそ昆布おにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "ストック候補"
+      ],
+      "aliases": [
+        "しそ昆布"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 18,
+      "cookingMethods": [
+        "煮込み"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "乾燥刻み昆布",
+          "amount": 15,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "大葉",
+          "amount": 5,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 1.5,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "みりん",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "砂糖",
+          "amount": 2,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "水",
+          "amount": 100,
+          "unit": "ml",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "昆布を表示どおりに戻して水気を切り、大葉を細切りにする。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "昆布と水、調味料を弱火で煮て汁気を飛ばし、大葉を加えて加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "ストックする分は具材だけを清潔な浅い容器で速やかに冷まし、1個分ずつ密封して冷凍する。冷凍した具は食べるときに十分再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "明太マヨと合わせる場合は食べる直前に。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-karaage-mayo",
+      "name": "鶏唐揚げマヨおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "作り置き",
+        "小分け冷凍",
+        "ストック候補"
+      ],
+      "aliases": [
+        "鶏唐揚げマヨ"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 25,
+      "cookingMethods": [
+        "揚げ物"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 480,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 2,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "鶏もも肉",
+          "amount": 200,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "酒",
+          "amount": 1,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "おろし生姜",
+          "amount": 5,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "片栗粉",
+          "amount": 2,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "揚げ油",
+          "amount": null,
+          "unit": "適量",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "マヨネーズ",
+          "amount": 1.5,
+          "unit": "大さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "鶏肉を一口大に切り、醤油、酒、生姜で下味をつける。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "片栗粉をまぶして揚げ、中心まで十分に加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "油を切り、小さく刻む。マヨネーズは食べる直前に混ぜる。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "保存する場合はマヨネーズを加える前の唐揚げを小分け冷凍する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "冷凍した唐揚げは十分に再加熱し、食べる分にマヨネーズを混ぜる。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "唐揚げのみを小分け冷凍し、再加熱してからマヨネーズを混ぜる。\n具材ストック用。1食＝おにぎり1個。冷凍前に速やかに冷却し、加熱した具材は十分に再加熱する。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-egg-yolk",
+      "name": "卵黄醤油漬け風（加熱版）おにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "当日調理",
+        "具材別管理",
+        "食べる直前"
+      ],
+      "aliases": [
+        "卵黄醤油漬け風（加熱版）"
+      ],
+      "servings": 1,
+      "cookingTimeMinutes": 15,
+      "cookingMethods": [
+        "ゆでる"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 120,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 0.5,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "卵",
+          "amount": 1,
+          "unit": "個",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "みりん",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "卵を固ゆでにして黄身まで火を通し、殻をむいて黄身を取り出す。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "小鍋で醤油とみりんをひと煮立ちさせ、黄身を粗くつぶして和える。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "生卵黄の長時間保存は避け、家庭向けに固ゆでの安全を優先したアレンジ。余った白身も食べられる。\n当日調理用。作ったらすぐ食べ、常温に長く放置しない。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-tuna-mayo",
+      "name": "ツナマヨおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "当日調理",
+        "具材別管理",
+        "食べる直前"
+      ],
+      "aliases": [
+        "ツナマヨ"
+      ],
+      "servings": 1,
+      "cookingTimeMinutes": 5,
+      "cookingMethods": [
+        "和える"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 120,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 0.5,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "ツナ缶（水煮）",
+          "amount": 35,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "マヨネーズ",
+          "amount": 2,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 0.5,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "ツナの水気をよく切る。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "マヨネーズ、醤油と混ぜる。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "缶詰は未開封で常備し、食べる分だけ和える。\n当日調理用。作ったらすぐ食べ、常温に長く放置しない。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-salmon-mayo",
+      "name": "鮭マヨおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "当日調理",
+        "具材別管理",
+        "食べる直前"
+      ],
+      "aliases": [
+        "鮭マヨ"
+      ],
+      "servings": 1,
+      "cookingTimeMinutes": 5,
+      "cookingMethods": [
+        "和える"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 120,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 0.5,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "加熱済み鮭フレーク",
+          "amount": 30,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "マヨネーズ",
+          "amount": 2,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "柚子こしょう",
+          "amount": null,
+          "unit": "適量",
+          "optional": true,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "冷凍鮭フレークを使う場合は十分に再加熱する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "鮭とマヨネーズを混ぜ、好みで柚子こしょうを加える。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "鮭フレークのみをストックし、マヨネーズはその都度加える。\n当日調理用。作ったらすぐ食べ、常温に長く放置しない。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-mentai-cheese",
+      "name": "明太マヨクリームチーズおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "当日調理",
+        "具材別管理",
+        "食べる直前"
+      ],
+      "aliases": [
+        "明太マヨクリームチーズ"
+      ],
+      "servings": 1,
+      "cookingTimeMinutes": 5,
+      "cookingMethods": [
+        "和える"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 120,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 0.5,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "辛子明太子",
+          "amount": 20,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "クリームチーズ",
+          "amount": 15,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "マヨネーズ",
+          "amount": 1,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "明太子の薄皮を除き、クリームチーズとマヨネーズを混ぜる。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "明太子を加え、ざっくりと和える。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "明太子・乳製品は表示に従って冷蔵し、食べる直前に調理する。\n当日調理用。作ったらすぐ食べ、常温に長く放置しない。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-natto",
+      "name": "納豆おにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "当日調理",
+        "具材別管理",
+        "食べる直前"
+      ],
+      "aliases": [
+        "納豆"
+      ],
+      "servings": 1,
+      "cookingTimeMinutes": 5,
+      "cookingMethods": [
+        "和える"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 120,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 0.5,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "納豆",
+          "amount": 30,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 0.5,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "七味唐辛子",
+          "amount": null,
+          "unit": "適量",
+          "optional": true,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "納豆と醤油を混ぜる。好みで七味を足す。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "水分を入れすぎず、食べる分だけ準備する。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "未開封パックの期限・保存表示を守る。豚キムチと合わせてもよい。\n当日調理用。作ったらすぐ食べ、常温に長く放置しない。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "ONIGIRI-20261228-negitoro",
+      "name": "ねぎとろおにぎり",
+      "category": [
+        "主食",
+        "おにぎり",
+        "和食"
+      ],
+      "tags": [
+        "おにぎり",
+        "当日調理",
+        "具材別管理",
+        "食べる直前"
+      ],
+      "aliases": [
+        "ねぎとろ"
+      ],
+      "servings": 1,
+      "cookingTimeMinutes": 5,
+      "cookingMethods": [
+        "和える"
+      ],
+      "ingredients": [
+        {
+          "name": "ご飯（炊飯済み）",
+          "amount": 120,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "焼き海苔",
+          "amount": 0.5,
+          "unit": "枚",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "まぐろたたき（刺身用）",
+          "amount": 35,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "小ねぎ",
+          "amount": 5,
+          "unit": "g",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        },
+        {
+          "name": "醤油",
+          "amount": 0.5,
+          "unit": "小さじ",
+          "optional": false,
+          "nutritionBasis": "ingredientAmount",
+          "nutrition": {
+            "kcal": null,
+            "protein": null,
+            "fat": null,
+            "carbohydrate": null,
+            "sugar": null,
+            "fiber": null,
+            "salt": null,
+            "estimated": false,
+            "calculationStatus": "unknown",
+            "source": null
+          }
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "刺身用まぐろたたきを冷蔵庫から出し、洗って水気を切った小ねぎを刻む。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "まぐろと小ねぎ、醤油を食べる直前に和える。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "温かいご飯を1個分（120g）取り、清潔なラップに広げ、具を包んで軽く形を整える。焼き海苔を巻いてすぐ食べる。",
+          "durationSeconds": null
+        }
+      ],
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "carbohydrate": null,
+        "sugar": null,
+        "fiber": null,
+        "salt": null,
+        "estimated": false,
+        "calculationStatus": "unknown",
+        "source": null
+      },
+      "rating": {
+        "taste": null,
+        "ease": null,
+        "costPerformance": null,
+        "satisfaction": null
+      },
+      "costJPY": null,
+      "favorite": false,
+      "parentRecipeId": null,
+      "notes": "生魚は購入後の温度管理と消費期限を守る。作り置きや持ち歩きには使わず、作ってすぐ食べる。\n当日調理用。作ったらすぐ食べ、常温に長く放置しない。\n所要時間はご飯の炊飯・冷蔵冷凍時間を除く目安。栄養値と原価は未計測。",
+      "source": {
+        "type": "chat",
+        "description": "ぼんごのメニューから着想した家庭向けオリジナルレシピ（店の公式レシピではない）",
+        "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
+      },
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28"
+    }
+  ]
+}

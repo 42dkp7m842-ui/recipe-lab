@@ -27,17 +27,17 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     def data(s):return db('data.'+s)
     def has(text):expect(p.locator('#app')).to_contain_text(text)
     p.goto(url);has('最近追加したレシピ')
-    assert len(data('recipes'))==1
+    assert len(data('recipes'))==26
     p.reload();has('最近追加したレシピ')
     route('add');p.locator('[data-act=mode][data-id=json]').click()
     seed=(site/'assets/seed.json').read_text()
     p.locator('#raw').fill(seed);act('preview');expect(p.locator('dialog')).to_contain_text('重複 1件')
-    act('save-import');has('レシピ一覧');assert len(data('recipes'))==1
+    act('save-import');has('レシピ一覧');assert len(data('recipes'))==26
     print('T01 初回・再起動・重複スキップ PASS',flush=True)
     p.locator('#query').fill('きむち');p.locator('#sort').select_option('protein:desc')
     p.locator('.name a').first.click();has('栄養成分');p.locator('#serv').fill('2');p.locator('#serv').press('Tab')
     p.locator('[data-act=basis][data-id=all]').click();has('560')
-    act('trial');p.locator('#trial2').fill('50');act('trial-show');has('574');assert data('recipes')[0]['nutrition']['kcal']==280
+    act('trial');p.locator('#trial2').fill('50');act('trial-show');has('574');assert next(x for x in data('recipes') if x['id']=='R001')['nutrition']['kcal']==280
     act('reset-trial');act('favorite');route('recipes')
     assert p.locator('#query').input_value()=='きむち' and p.locator('#sort').input_value()=='protein:desc'
     print('T04/T05/T06 条件復帰・人数・試算 PASS',flush=True)
@@ -48,7 +48,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     p.locator('#epic').set_input_files(str(site/'assets/icon192.png'));expect(p.locator('#picstatus')).to_contain_text('選択済み')
     act('preview');act('save-import');has('レシピ一覧')
     p.reload();has('レシピ一覧');assert len(data('images'))==1
-    new=next(x for x in data('recipes') if x['id']!='R001');assert new['rating']['taste']==4
+    new=next(x for x in data('recipes') if x['name']=='テスト料理 <b>安全</b>');assert new['rating']['taste']==4
     route('detail/'+new['id']);has('<b>安全</b>');p.locator('summary',has_text='出典・編集・管理').click();act('edit');p.locator('#ename').fill('更新した料理');act('preview');act('save-import');has('レシピ一覧')
     route('detail/'+new['id']);has('更新した料理');p.locator('summary',has_text='出典・編集・管理').click();act('trash');has('レシピ一覧')
     route('settings');act('untrash');assert not next(x for x in data('recipes') if x['id']==new['id'])['deletedAt']

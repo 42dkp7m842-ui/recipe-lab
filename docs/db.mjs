@@ -20,6 +20,28 @@ export async function start(seed){
   db=await req(q);
   db.onversionchange=()=>db.close()
 }
+// Add a versioned recipe pack once, without overwriting personal recipes or trash.
+export async function installRecipePack(id,rows){
+  const normalized=rows.map(r=>recipe(r));
+  const t=db.transaction(['recipes','settings'],'readwrite'),end=done(t);
+  try{
+    const settings=t.objectStore('settings'),rs=t.objectStore('recipes');
+    if(!await req(settings.get(id))){
+      const existing=await req(rs.getAll());
+      for(const r of normalized){
+        if(existing.some(x=>duplicate(x,r)))continue;
+        const added={...r,revision:1};
+        rs.add(added);existing.push(added);
+      }
+      settings.add({id,value:true});
+    }
+  }catch(e){
+    t.abort();
+    await end.catch(()=>{});
+    throw e
+  }
+  await end
+}
 export async function all(){
   const t=db.transaction(stores);
   return Object.fromEntries(await Promise.all(stores.map(async s=>[s,await req(t.objectStore(s).getAll())])))

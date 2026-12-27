@@ -1,6 +1,6 @@
 import {S,$,val,h,go,refresh,notice,close,section,icon,btn,setting,pref,current,live} from './ui.mjs';
 import {search} from './core.mjs';
-import {start} from './db.mjs';
+import {start,installRecipePack} from './db.mjs';
 import {home,listing,bindList,remember,listAction} from './collection.mjs';
 import {detail,cooking,bindDetail,tick,releaseLock,detailAction} from './detail.mjs';
 import {editor,bindEditor,editAction,flushDraft} from './editor.mjs';
@@ -83,8 +83,15 @@ document.addEventListener('visibilitychange',()=>{
 });
 try{
   await start((await (await fetch('./assets/seed.json')).json()).recipes[0]);
+  let packError;
+  try{
+    const packResponse=await fetch('./assets/onigiri-pack-20261228.json');
+    if(!packResponse.ok)throw Error('おにぎりレシピの取得に失敗しました');
+    await installRecipePack('recipePack:onigiri:20261228',(await packResponse.json()).recipes);
+  }catch(e){packError=e}
   await refresh();
   draw();
+  if(packError)notice('おにぎりレシピの追加が未完了です。オンラインで再読み込みしてください。');
   setInterval(tick,500);
   matchMedia('(prefers-color-scheme:dark)').addEventListener('change',appearance);
   if('serviceWorker'in navigator){

@@ -1,6 +1,6 @@
 import {S,$,val,h,go,refresh,notice,close,section,icon,btn,setting,pref,current,live} from './ui.mjs';
 import {search} from './core.mjs';
-import {start,installRecipePack} from './db.mjs';
+import {start,installRecipePack,installRecipePackPhotos} from './db.mjs';
 import {home,listing,bindList,remember,listAction} from './collection.mjs';
 import {detail,cooking,bindDetail,tick,releaseLock,detailAction} from './detail.mjs';
 import {editor,bindEditor,editAction,flushDraft} from './editor.mjs';
@@ -87,7 +87,9 @@ try{
   try{
     const packResponse=await fetch('./assets/onigiri-pack-20261228.json');
     if(!packResponse.ok)throw Error('おにぎりレシピの取得に失敗しました');
-    await installRecipePack('recipePack:onigiri:20261228',(await packResponse.json()).recipes);
+    const rows=(await packResponse.json()).recipes;
+    await installRecipePack('recipePack:onigiri:20261228',rows);
+    await installRecipePackPhotos('recipePackPhotos:onigiri:20261228',rows);
   }catch(e){packError=e}
   await refresh();
   draw();

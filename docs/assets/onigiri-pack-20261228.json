@@ -206,7 +206,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/soboro.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-salmon",
@@ -374,7 +387,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/salmon.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-pork-kimchi",
@@ -561,7 +587,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/pork-kimchi.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-tuna-braise",
@@ -805,7 +844,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/tuna-braise.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-beef-tendon",
@@ -1072,7 +1124,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/beef-tendon.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-takana",
@@ -1259,7 +1324,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/takana.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-grilled-tarako",
@@ -1389,7 +1467,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/grilled-tarako.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-stamina-pork",
@@ -1633,7 +1724,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/stamina-pork.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-bacon",
@@ -1820,7 +1924,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/bacon.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-okaka",
@@ -2007,7 +2124,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/okaka.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-shirasu",
@@ -2156,7 +2286,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/shirasu.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-asari",
@@ -2381,7 +2524,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/asari.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-curry",
@@ -2625,7 +2781,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/curry.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-shiso-miso",
@@ -2812,7 +2981,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/shiso-miso.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-peanut-miso",
@@ -2999,7 +3181,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/peanut-miso.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-nori",
@@ -3205,7 +3400,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/nori.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-jako",
@@ -3449,7 +3657,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/jako.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-shiso-kombu",
@@ -3674,7 +3895,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/shiso-kombu.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-karaage-mayo",
@@ -3926,7 +4160,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/karaage-mayo.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-egg-yolk",
@@ -4090,7 +4337,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/egg-yolk.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-tuna-mayo",
@@ -4254,7 +4514,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/tuna-mayo.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-salmon-mayo",
@@ -4418,7 +4691,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/salmon-mayo.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-mentai-cheese",
@@ -4582,7 +4868,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/mentai-cheese.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-natto",
@@ -4746,7 +5045,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/natto.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "ONIGIRI-20261228-negitoro",
@@ -4910,7 +5222,20 @@
         "referenceUrl": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/frige.html"
       },
       "createdAt": "2026-12-28",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/onigiri-photos/negitoro.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-28T00:00:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     }
   ]
 }

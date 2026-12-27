@@ -42,6 +42,29 @@ export async function installRecipePack(id,rows){
   }
   await end
 }
+// A later photo pack must not replace a user's image, deleted recipe or recipe edits.
+export function recipePhotoUpdates(existing,images,rows){
+  const photos=new Map(rows.filter(r=>r.photoInfo?.url).map(r=>[r.id,r.photoInfo]));
+  const local=new Set(images.map(x=>x.recipeId));
+  return existing.filter(r=>photos.has(r.id)&&!r.deletedAt&&!r.photoInfo&&!local.has(r.id))
+    .map(r=>({...r,photoInfo:structuredClone(photos.get(r.id)),revision:(r.revision??0)+1}))
+}
+export async function installRecipePackPhotos(id,rows){
+  const t=db.transaction(['recipes','images','settings'],'readwrite'),end=done(t);
+  try{
+    const settings=t.objectStore('settings'),rs=t.objectStore('recipes');
+    if(!await req(settings.get(id))){
+      const [existing,imageRows]=await Promise.all([req(rs.getAll()),req(t.objectStore('images').getAll())]);
+      for(const r of recipePhotoUpdates(existing,imageRows,rows))rs.put(r);
+      settings.add({id,value:true})
+    }
+  }catch(e){
+    t.abort();
+    await end.catch(()=>{});
+    throw e
+  }
+  await end
+}
 export async function all(){
   const t=db.transaction(stores);
   return Object.fromEntries(await Promise.all(stores.map(async s=>[s,await req(t.objectStore(s).getAll())])))

@@ -91,6 +91,13 @@ try{
     await installRecipePack('recipePack:onigiri:20261228',rows);
     await installRecipePackPhotos('recipePackPhotos:onigiri:20261228',rows);
   }catch(e){packError=e}
+  // Install the independent specialist-shop collection once, preserving existing recipes.
+  try{
+    const response=await fetch('./assets/shop-onigiri-pack-20261228.json');
+    if(!response.ok)throw Error('専門店風おにぎりレシピの取得に失敗しました');
+    const rows=(await response.json()).recipes;
+    await installRecipePack('recipePack:shop-onigiri:20261228',rows);
+  }catch(e){packError=e}
   await refresh();
   draw();
   if(packError)notice('おにぎりレシピの追加が未完了です。オンラインで再読み込みしてください。');

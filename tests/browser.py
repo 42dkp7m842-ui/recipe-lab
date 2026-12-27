@@ -27,22 +27,22 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     def data(s):return db('data.'+s)
     def has(text):expect(p.locator('#app')).to_contain_text(text)
     p.goto(url);has('最近追加したレシピ')
-    assert len(data('recipes'))==26
+    assert len(data('recipes'))==48
     p.reload();has('最近追加したレシピ')
     route('add');p.locator('[data-act=mode][data-id=json]').click()
     seed=(site/'assets/seed.json').read_text()
     p.locator('#raw').fill(seed);act('preview');expect(p.locator('dialog')).to_contain_text('重複 1件')
-    act('save-import');has('レシピ一覧');assert len(data('recipes'))==26
+    act('save-import');has('レシピ一覧');assert len(data('recipes'))==48
     print('T01 初回・再起動・重複スキップ PASS',flush=True)
     genre=lambda name:p.locator('[data-act=genre-select][data-id="'+name+'"]')
-    expect(genre('おにぎり').first).to_contain_text('25')
+    expect(genre('おにぎり').first).to_contain_text('47')
     expect(p.locator('.genre-section')).to_have_count(2)
     p.locator('[data-act=genre-toggle][data-id="おにぎり"]').click()
     expect(p.locator('[data-act=genre-toggle][data-id="おにぎり"]')).to_have_attribute('aria-expanded','false')
     genre('おにぎり').first.click()
     expect(p.locator('.card')).to_have_count(24)
-    act('more');expect(p.locator('.card')).to_have_count(25)
-    assert len(set(p.locator('.card .name a').all_text_contents()))==25
+    act('more');expect(p.locator('.card')).to_have_count(47)
+    assert len(set(p.locator('.card .name a').all_text_contents()))==47
     genre('').first.click()
     expect(p.locator('.genre-section')).to_have_count(2)
     print('ジャンル別一覧・件数・折りたたみ・選択・ページ追加 PASS',flush=True)

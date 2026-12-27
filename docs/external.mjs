@@ -5,7 +5,9 @@ export function webURL(value, base){
 export function duplicate(a,b){
   const url=webURL(a.source?.url);
   const name=s=>s.normalize('NFKC').trim().toLowerCase();
-  return a.id===b.id||Boolean(url&&url===webURL(b.source?.url))||name(a.name)===name(b.name)
+  // Menu-inspired recipes may share a menu/index URL while representing different dishes.
+  const sharedRecipeURL=a.source?.type!=='menu-inspired'&&b.source?.type!=='menu-inspired'&&url&&url===webURL(b.source?.url);
+  return a.id===b.id||Boolean(sharedRecipeURL)||name(a.name)===name(b.name)
 }
 const text=v=>typeof v==='string'?v.trim():'';
 const types=o=>[].concat(o?.['@type']??[]).map(t=>String(t).split('/').pop());

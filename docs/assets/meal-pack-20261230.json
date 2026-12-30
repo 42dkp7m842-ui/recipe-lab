@@ -148,7 +148,20 @@
       "rating": {},
       "costJPY": null,
       "createdAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/meal-photos/salmon-miso-teriyaki.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-30T22:39:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     },
     {
       "id": "MEAL-20261230-hakusai-shimeji-moyashi",
@@ -263,7 +276,20 @@
       "rating": {},
       "costJPY": null,
       "createdAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "photoInfo": {
+        "url": "https://42dkp7m842-ui.github.io/recipe-lab/assets/meal-photos/hakusai-shimeji-moyashi.jpg",
+        "sourceURL": null,
+        "site": "Recipe Lab・AI生成（料理イメージ）",
+        "kind": "AI生成画像",
+        "remote": true,
+        "localSaved": false,
+        "aiGenerated": true,
+        "registeredAt": "2026-12-30T22:39:00+09:00",
+        "x": 50,
+        "y": 50,
+        "zoom": 100
+      }
     }
   ]
 }

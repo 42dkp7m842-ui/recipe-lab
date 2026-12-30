@@ -103,6 +103,7 @@ try{
     if(!response.ok)throw Error('レシピの取得に失敗しました');
     const rows=(await response.json()).recipes;
     await installRecipePack('recipePack:meal:20261230',rows);
+    await installRecipePackPhotos('recipePackPhotos:meal:20261230',rows);
   }catch(e){packError=e}
   await refresh();
   draw();

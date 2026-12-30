@@ -1,0 +1,269 @@
+{
+  "schema": "recipe-lab-v1",
+  "schemaVersion": 1,
+  "recipes": [
+    {
+      "id": "MEAL-20261230-salmon-miso-teriyaki",
+      "name": "和食店風 鮭の味噌照り焼き",
+      "category": [
+        "魚料理",
+        "主菜",
+        "和食"
+      ],
+      "tags": [
+        "鮭",
+        "味噌",
+        "照り焼き",
+        "作り置き",
+        "にんにく不使用"
+      ],
+      "aliases": [
+        "鮭の味噌照り焼き",
+        "鮭の甘辛味噌焼き"
+      ],
+      "servings": 7,
+      "cookingTimeMinutes": 30,
+      "cookingMethods": [
+        "フライパン",
+        "照り焼き"
+      ],
+      "ingredients": [
+        {
+          "name": "生鮭",
+          "amount": 7,
+          "unit": "切れ",
+          "purpose": "主菜",
+          "optional": false
+        },
+        {
+          "name": "長ねぎ",
+          "amount": 1.75,
+          "unit": "本",
+          "purpose": "焼き野菜・付け合わせ",
+          "optional": false
+        },
+        {
+          "name": "薄力粉",
+          "amount": null,
+          "unit": "適量",
+          "purpose": "鮭の衣",
+          "optional": false
+        },
+        {
+          "name": "塩",
+          "amount": null,
+          "unit": "少々",
+          "purpose": "鮭の下処理",
+          "optional": false
+        },
+        {
+          "name": "米油またはサラダ油",
+          "amount": 7,
+          "unit": "小さじ",
+          "purpose": "焼き油",
+          "optional": false
+        },
+        {
+          "name": "合わせ味噌",
+          "amount": 5.25,
+          "unit": "大さじ",
+          "purpose": "特製味噌だれ",
+          "optional": false
+        },
+        {
+          "name": "本みりん",
+          "amount": 7,
+          "unit": "大さじ",
+          "purpose": "特製味噌だれ",
+          "optional": false
+        },
+        {
+          "name": "料理酒",
+          "amount": 3.5,
+          "unit": "大さじ",
+          "purpose": "特製味噌だれ",
+          "optional": false
+        },
+        {
+          "name": "醤油",
+          "amount": 1.75,
+          "unit": "小さじ",
+          "purpose": "特製味噌だれ",
+          "optional": false
+        },
+        {
+          "name": "砂糖",
+          "amount": 3.5,
+          "unit": "小さじ",
+          "purpose": "特製味噌だれ",
+          "optional": false
+        },
+        {
+          "name": "すりおろし生姜",
+          "amount": 1.75,
+          "unit": "小さじ",
+          "purpose": "特製味噌だれ",
+          "optional": false
+        },
+        {
+          "name": "バター",
+          "amount": 17.5,
+          "unit": "g",
+          "purpose": "仕上げ（お好みで）",
+          "optional": true
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "鮭に塩少々を振り、10分置いて水気を拭き取る。長ねぎは食べやすい長さに切る。",
+          "durationSeconds": 600
+        },
+        {
+          "instruction": "味噌、本みりん、酒、醤油、砂糖、生姜を混ぜて味噌だれを作る。鮭に薄力粉を薄くまぶす。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "油を熱し、鮭を3切れと4切れの2回に分けて焼く。長ねぎも焼き色をつける。鮭を裏返して蓋をし、弱めの火で中心まで火を通す。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "余分な油を拭いて、各回の鮭の量に合わせて味噌だれを加える。弱火〜弱めの中火で煮絡め、スプーンで鮭にたれをかける。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "表面に光沢が出て、たれが緩くとろみ、フライパンに少し残る段階で火を止める。好みでバターを溶かして絡める。",
+          "durationSeconds": null
+        }
+      ],
+      "notes": "7切れ分（2切れ分の3.5倍）。1食分は1切れが目安。たれは焦げやすいので最後に加え、煮詰め切らない。白菜・しめじ・もやしの塩だし蒸しを添えると好相性。作り置きは速やかに冷まして冷蔵・冷凍し、食べる際は十分に再加熱する。栄養値・原価・評価は未計測。",
+      "source": {
+        "type": "original",
+        "description": "鮭の味噌照り焼きを参考にした家庭用独自配合",
+        "url": "https://oceans-nadia.com/user/10816/recipe/153290",
+        "officialRecipe": false
+      },
+      "schemaVersion": 1,
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {},
+      "rating": {},
+      "costJPY": null,
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "id": "MEAL-20261230-hakusai-shimeji-moyashi",
+      "name": "白菜・しめじ・もやしの塩だし蒸し",
+      "category": [
+        "副菜",
+        "野菜料理",
+        "和食"
+      ],
+      "tags": [
+        "白菜",
+        "しめじ",
+        "もやし",
+        "蒸し焼き",
+        "付け合わせ",
+        "にんにく不使用"
+      ],
+      "aliases": [
+        "白菜としめじともやしの塩だし蒸し",
+        "野菜の塩だし蒸し"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 10,
+      "cookingMethods": [
+        "フライパン",
+        "蒸し焼き"
+      ],
+      "ingredients": [
+        {
+          "name": "白菜",
+          "amount": 300,
+          "unit": "g",
+          "purpose": "野菜",
+          "optional": false
+        },
+        {
+          "name": "しめじ",
+          "amount": 1,
+          "unit": "パック",
+          "purpose": "野菜・きのこ",
+          "optional": false
+        },
+        {
+          "name": "もやし",
+          "amount": 1,
+          "unit": "袋",
+          "purpose": "野菜",
+          "optional": false
+        },
+        {
+          "name": "酒",
+          "amount": 2,
+          "unit": "大さじ",
+          "purpose": "蒸し焼き用",
+          "optional": false
+        },
+        {
+          "name": "顆粒和風だし",
+          "amount": 1,
+          "unit": "小さじ",
+          "purpose": "味付け",
+          "optional": false
+        },
+        {
+          "name": "塩",
+          "amount": null,
+          "unit": "ひとつまみ",
+          "purpose": "味付け",
+          "optional": false
+        },
+        {
+          "name": "ごま油",
+          "amount": 1,
+          "unit": "小さじ",
+          "purpose": "仕上げ",
+          "optional": false
+        },
+        {
+          "name": "黒こしょう",
+          "amount": null,
+          "unit": "少々",
+          "purpose": "仕上げ",
+          "optional": false
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "白菜をざく切りにして芯と葉に分け、しめじをほぐす。もやしを洗い水を切る。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "フライパンに白菜の芯、しめじ、白菜の葉、もやしの順で重ねる。底から浮かせる必要はない。",
+          "durationSeconds": null
+        },
+        {
+          "instruction": "塩と顆粒和風だしを野菜に直接振り、酒を回しかけて蓋をする。弱めの中火で5〜7分蒸し焼きにする。焦げそうなら水大さじ1〜2を加える。",
+          "durationSeconds": 360
+        },
+        {
+          "instruction": "蓋を外し余分な水分を飛ばす。ごま油と黒こしょうを混ぜて完成。",
+          "durationSeconds": null
+        }
+      ],
+      "notes": "3〜4人分。人数換算は4人分が基準。鮭の味噌照り焼きなど濃い味の主菜に合わせて薄味に。さっぱりさせるならレモン汁小さじ1、コクを出すならごま油をバター5gに変更、または白すりごま大さじ1を加えてもよい。栄養値・原価・評価は未計測。",
+      "source": {
+        "type": "original",
+        "description": "家庭用の独自配合"
+      },
+      "schemaVersion": 1,
+      "nutritionBasis": "recipeTotal",
+      "nutrition": {},
+      "rating": {},
+      "costJPY": null,
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

@@ -98,9 +98,15 @@ try{
     const rows=(await response.json()).recipes;
     await installRecipePack('recipePack:shop-onigiri:20261228',rows);
   }catch(e){packError=e}
+  try{
+    const response=await fetch('./assets/meal-pack-20261230.json');
+    if(!response.ok)throw Error('レシピの取得に失敗しました');
+    const rows=(await response.json()).recipes;
+    await installRecipePack('recipePack:meal:20261230',rows);
+  }catch(e){packError=e}
   await refresh();
   draw();
-  if(packError)notice('おにぎりレシピの追加が未完了です。オンラインで再読み込みしてください。');
+  if(packError)notice('レシピの追加が未完了です。オンラインで再読み込みしてください。');
   setInterval(tick,500);
   matchMedia('(prefers-color-scheme:dark)').addEventListener('change',appearance);
   if('serviceWorker'in navigator){

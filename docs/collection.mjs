@@ -20,10 +20,16 @@ const labels=()=>{
   return [t.kcal+' kcal以下','高タンパク',t.time+'分以内','レンジのみ',t.cost+'円以下','お気に入り']
 };
 const links=rs=>rs.map(r=>'<div class="line"><a href="#detail/'+encodeURIComponent(r.id)+'">'+h(r.name)+'</a></div>').join('');
+function quickMenu(rs){
+ const choices=rs.filter(r=>Number(r.cookingTimeMinutes)>0&&Number(r.cookingTimeMinutes)<=20).sort((a,b)=>Number(b.favorite)-Number(a.favorite)||a.cookingTimeMinutes-b.cookingTimeMinutes);
+ if(!choices.length)return '';
+ return section('20分以内で作れる料理','<div class="quick-meals">'+choices.slice(0,3).map(r=>'<a href="#detail/'+h(encodeURIComponent(r.id))+'">'+art(r)+'<div><small>'+h(r.cookingTimeMinutes)+'分 · '+r.ingredients.length+'種類の材料</small><b>'+h(r.name)+'</b></div></a>').join('')+'</div>',btn('時短レシピ一覧','twenty'))
+}
 export function home(){
   const rs=live(),recent=[...rs].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))),favs=rs.filter(r=>r.favorite),plans=S.data.mealPlans.filter(p=>p.localDate===today());
   return '<section class="hero"><div><small class="eyebrow">登録レシピ '+rs.length+' 件</small><h1>今日の料理を探す</h1><form class="searchbox" id="home-search">'
     +icon('search')+'<input id="hq" aria-label="レシピを検索" placeholder="料理名・食材から探す"><button>検索</button></form></div></section>'
+    +quickMenu(rs)
     +section('今日の献立','<div class="panel meal-dashboard">'+(plans.length?plans.map(p=>{const r=rs.find(x=>x.id===p.recipeId);return '<div class="meal-row"><small>'+h(p.slot)+'</small><b>'+(r?'<a href="#detail/'+h(encodeURIComponent(r.id))+'">'+h(p.snapshot.name)+'</a>':h(p.snapshot.name))+'</b></div>'}).join(''):'<p>まだ今日の献立がありません。登録済みレシピから食事を決めましょう。</p>')
     +link(plans.length?'献立を編集する':'献立を立てる','plan')+'</div>')
     +section('目的から探す','<div class="chips">'+labels().map((l,i)=>btn(l,'quick',i)).join('')+btn('冷蔵庫から探す','pantry')+'</div>')+'<div class="columns"><div>'
@@ -108,7 +114,9 @@ export async function remember(){
 }
 export async function listAction(a,id){
   const f=S.f;
-  if(a==='genre-select'){
+  if(a==='twenty'){
+    S.f={bounds:{time:[null,20]},sort:'time:asc'};S.page=1;collapsedGenres.clear();go('recipes')
+  }else if(a==='genre-select'){
     if(id)f.group=id;else delete f.group;
     collapsedGenres.clear();
     S.page=1;results();

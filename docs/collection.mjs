@@ -42,7 +42,7 @@ function chips(){
   return out
 }
 export function listing(){
-  return '<h1>レシピ一覧</h1><div class="stack"><div class="searchbox">'+icon('search')+'<input id="query" list="suggest" aria-label="検索" placeholder="料理名・食材・タグで検索" value="'
+  return '<h1>レシピ一覧</h1><div class="stack"><label class="recipe-search-label" for="query">レシピを検索</label><div class="searchbox">'+icon('search')+'<input id="query" type="search" list="suggest" aria-label="検索" placeholder="料理名・食材・タグで検索" value="'
     +h(S.f.q)+'"></div><datalist id="suggest">'
     +[...new Set([...setting('history',[]),...live().slice(0,20).map(r=>r.name)])].map(v=>'<option>'+h(v)+'</option>').join('')+'</datalist><div id="genre-nav"></div><div class="chips">'
     +btn('絞り込み（'+chips().length+'）','filter')

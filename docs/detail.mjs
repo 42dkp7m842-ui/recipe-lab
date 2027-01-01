@@ -96,14 +96,11 @@ export function detail(){
   const r=working();
   if(!r||r.deletedAt)return empty('レシピが見つかりません。');
   const logs=S.data.cookLogs.filter(l=>l.recipeId===r.id);
-  return link('一覧へ戻る','recipes')+'<div class="section"><small>'+h(r.category.join(' ／ '))+'</small><h1>'+h(r.name)+'</h1></div>'
+  return link('一覧へ戻る','recipes')+'<div class="section"><small>'+h(r.category.join(' ／ '))+'</small><h1>'+h(r.name)+'</h1><div class="recipe-detail-meta"><span>'+h(r.cookingTimeMinutes??'不明')+'分</span><span>基準 '+h(r.servings)+'人分</span><span>材料 '+r.ingredients.length+'種</span></div></div>'
     +'<button class="photo-edit" data-act="photo-edit" aria-label="写真を登録・変更">'+art(r,true)+'</button>'+(sourceLink(r)?'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+h(sourceLink(r))+'">'+h(r.source.description||'出典サイト')+'を開く</a>':'')+'<div class="detail-actions">'
     +btn('調理開始・再開','start-cook','','primary')
-    +btn('カロミルコピー','calcopy')
     +btn(r.favorite?'お気に入り済み':'お気に入り','favorite',r.id)
     +btn('献立に追加','plan-new',r.id)+'</div>'
-    +section('栄養成分',nutrition(r)+'<details class="ai-nutrition" '+(Object.keys(fields).some(k=>r.nutrition[k]==null)||r.ingredients.some(i=>Object.keys(fields).some(k=>i.nutrition?.[k]==null))?'open':'')+'><summary>AI栄養補完</summary><div class="stack"><small>1. プロンプトをコピーしてChatGPTに送信　2. 回答JSONを貼り付けて確認・反映</small><div class="chips">'+btn('指示文をコピー','nut-prompt')+chatGPTLink+btn('回答JSONを貼り付け','nut-import','','primary')+'</div></div></details>')
-    +costPanel(r)
     +section('材料','<div class="panel">'+input('表示人数（基準 '+r.servings+'人分）','serv',S.portions,'number','min=".01" step="any"')+'<small>調理時間 '
     +h(r.cookingTimeMinutes??'不明')+'分 ／ '
     +h(r.cookingMethods.join('・'))+'</small>'
@@ -111,6 +108,8 @@ export function detail(){
     +btn('材料の分量を試算','trial')+(Object.keys(S.amounts).length?btn('試算を保存','apply-trial')+btn('アレンジとして保存','variant')+btn('元の分量へ','reset-trial'):'')+'</div></div>')
     +section('作り方','<ol class="panel" style="padding-left:2.5rem">'
     +r.steps.map(s=>'<li class="line">'+h(s.instruction)+'</li>').join('')+'</ol>')
+    +section('栄養成分',nutrition(r)+btn('カロミルコピー','calcopy')+'<details class="ai-nutrition" '+(Object.keys(fields).some(k=>r.nutrition[k]==null)||r.ingredients.some(i=>Object.keys(fields).some(k=>i.nutrition?.[k]==null))?'open':'')+'><summary>AI栄養補完</summary><div class="stack"><small>1. プロンプトをコピーしてChatGPTに送信　2. 回答JSONを貼り付けて確認・反映</small><div class="chips">'+btn('指示文をコピー','nut-prompt')+chatGPTLink+btn('回答JSONを貼り付け','nut-import','','primary')+'</div></div></details>')
+    +costPanel(r)
     +section('メモ・調理履歴','<div class="panel">'+h(r.notes||'メモ未登録')
     +Object.entries(ratings).map(([k,l])=>'<div class="meta">'+l+'　'+h(r.rating[k]??'未評価')+'</div>').join('')
     +logs.map(l=>'<p class="line">'+h(l.date)+' ／ '+fmt(l.servings)+'人分　'+h(l.notes)+' '

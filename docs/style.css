@@ -221,3 +221,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid cur
 
 /* Product experience · 2027-01-01 */
 .meal-dashboard{display:grid;gap:12px}.meal-row{display:grid;grid-template-columns:minmax(62px,auto) 1fr;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent)}.meal-row small{font-size:13px}.meal-row b{line-height:1.5;min-width:0;overflow-wrap:anywhere}.meal-row a{text-decoration:underline;text-underline-offset:4px}.meal-dashboard>.btn{min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:700}.meal-dashboard>p{line-height:1.7;margin:0}
+
+/* Task flow refinement */
+.recipe-detail-meta{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px;margin:8px 0;font-weight:600}.recipe-search-label{font-size:14px;font-weight:650;margin-bottom:-6px}

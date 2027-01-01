@@ -218,3 +218,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid cur
 .ingredient-purpose-row label{min-width:0}
 .genre-chip{min-height:44px;line-height:1.35}
 @media(max-width:430px){.searchbox{gap:7px}.searchbox button{padding-inline:12px}.detail-actions{gap:7px}.detail-actions :is(button,a){font-size:13px}.ingredient-purpose-row{gap:8px}}
+
+/* Product experience · 2027-01-01 */
+.meal-dashboard{display:grid;gap:12px}.meal-row{display:grid;grid-template-columns:minmax(62px,auto) 1fr;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent)}.meal-row small{font-size:13px}.meal-row b{line-height:1.5;min-width:0;overflow-wrap:anywhere}.meal-row a{text-decoration:underline;text-underline-offset:4px}.meal-dashboard>.btn{min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:700}.meal-dashboard>p{line-height:1.7;margin:0}

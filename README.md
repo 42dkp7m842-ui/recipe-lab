@@ -16,3 +16,7 @@ GitHub Freeの専用公開リポジトリに本ソースを配置し、Settings 
 
 ## 構成と検証
 docs/core.mjs は栄養計算・検索・移行、db.mjs は10ストアのトランザクション・復元、他のESモジュールは画面ごとの操作です。外部JSON契約と20項目の受入基準は SPEC.md を参照してください。node --test tests/core.test.mjs で単体試験。tests/browser.py はPython PlaywrightとChromiumを備えた環境用。ブラウザ内の独立DB試験は python3 tests/prepare_fixture.py /tmp/recipe-test の後、そのディレクトリをローカルHTTPで配信して acceptance.html を開きます。試験用ディレクトリを本番に配置しないでください。
+
+
+### 2027-01-01 · 操作導線の改善
+ホーム検索の次に今日の献立を配置。目的別検索・最近追加したレシピ・お気に入りは従来どおり利用可能。 既存データ・保存方式は変更なし。

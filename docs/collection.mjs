@@ -24,10 +24,10 @@ export function home(){
   const rs=live(),recent=[...rs].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))),favs=rs.filter(r=>r.favorite),plans=S.data.mealPlans.filter(p=>p.localDate===today());
   return '<section class="hero"><div><small class="eyebrow">My recipe journal</small><h1>私のレシピ帳</h1><form class="searchbox" id="home-search">'
     +icon('search')+'<input id="hq" aria-label="レシピを検索" placeholder="料理名・食材から探す"><button>検索</button></form></div></section>'
-    +section('目的から探す','<div class="chips">'+labels().map((l,i)=>btn(l,'quick',i)).join('')+btn('冷蔵庫から探す','pantry')+'</div>')+'<div class="columns"><div>'
-    +section('最近追加したレシピ',recent.length?'<div class="grid">'+recent.slice(0,3).map(card).join('')+'</div>':link('最初のレシピを登録','add'),link('一覧を見る','recipes'))+'</div><div>'
     +section('今日の献立','<div class="panel">'+(plans.map(p=>'<p class="line"><small>'+h(p.slot)+'</small><br>'+h(p.snapshot.name)+'</p>').join('')||empty('今日の食事を計画しましょう。'))
     +link('献立を開く','plan')+'</div>')
+    +section('目的から探す','<div class="chips">'+labels().map((l,i)=>btn(l,'quick',i)).join('')+btn('冷蔵庫から探す','pantry')+'</div>')+'<div class="columns"><div>'
+    +section('最近追加したレシピ',recent.length?'<div class="grid">'+recent.slice(0,3).map(card).join('')+'</div>':link('最初のレシピを登録','add'),link('一覧を見る','recipes'))+'</div><div>'
     +section('お気に入り','<div class="panel">'+(links(favs.slice(0,4))||empty('ハートを押すとここに保存されます。'))+'</div>')+'</div></div>'
     +section('最近見たレシピ',links(setting('recent',[]).map(id=>rs.find(r=>r.id===id)).filter(Boolean))||empty('開いたレシピがここに並びます。'))
 }

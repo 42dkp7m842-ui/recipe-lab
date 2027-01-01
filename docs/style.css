@@ -199,3 +199,22 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 .ingredient-name{line-height:1.6}
 nav a[aria-current=page]{box-shadow:inset 0 -2px var(--brand)}
 @media(min-width:701px){nav a[aria-current=page]{box-shadow:inset 3px 0 var(--brand)}}
+
+/* 2027-01-01 · Accessible interaction / responsive polish */
+/* Readable action states; no motion for users who request it. */
+button:enabled:active,a[role="button"]:active{filter:brightness(.92)}
+button:disabled,[aria-disabled="true"]{cursor:not-allowed}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(pointer:coarse){
+ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=hidden]),select,textarea{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){button,a,summary{transition:none!important;animation:none!important}}
+
+.searchbox input{min-width:0;font-size:16px}
+.searchbox button{min-height:48px;flex-shrink:0}
+.card .name{font-size:15px;overflow-wrap:anywhere}
+.detail-actions :is(button,a){min-height:48px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.ingredient-purpose-row{line-height:1.65}
+.ingredient-purpose-row label{min-width:0}
+.genre-chip{min-height:44px;line-height:1.35}
+@media(max-width:430px){.searchbox{gap:7px}.searchbox button{padding-inline:12px}.detail-actions{gap:7px}.detail-actions :is(button,a){font-size:13px}.ingredient-purpose-row{gap:8px}}
